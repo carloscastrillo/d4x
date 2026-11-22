@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import json
+import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -38,6 +39,10 @@ def test_full_offline_benchmark_is_reproducible_and_evidence_is_consistent(tmp_p
         assert all(not r["result"]["terminated"] for r in records)
         assert set(records[0]["observation"]) == {"time_s", "ranges_m", "energy_fraction"}
         assert "truth_after" in records[0]
+        if row["policy"] == "random":
+            assert records[0]["result"]["proposed"][0] != pytest.approx(
+                records[0]["truth_before"][2] / math.pi
+            )
         initial_records[row["policy"], row["seed"]] = (
             records[0]["truth_before"],
             records[0]["observation"],

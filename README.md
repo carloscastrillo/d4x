@@ -61,6 +61,7 @@ not a physical radio-disconnection or deployment audit.
 
 Read the [session protocol](docs/session-01-plan.md),
 [architecture decision](docs/adr/0001-minimal-ground-simulation.md) and
-[results](experiments/session-01/RESULTS.md) for definitions, outcomes and limits.
+[reviewed results](experiments/session-01-reviewed/RESULTS.md) for definitions,
+outcomes and limits. The initial report is preserved with its RNG-coupling caveat.
 Energy is an uncalibrated synthetic proxy. Neither baseline learns; this is not
 a validated physical robot or a complete Gymnasium environment.

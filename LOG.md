@@ -63,3 +63,17 @@ This document records **verified progress**, not a speculative transcript. Entri
   are local under `experiments/runs/session-01-release/` and reproducible.
 - Next action: review/accept the baseline and reconcile issue completion on
   merge; continue with the existing scientific/safety tasks described above.
+
+## 2026-11-22 — Baseline review correction before session 02
+- TRA-31 / TRA-41: independent review found a P2 scientific-control defect:
+  scene and policy RNG objects used the same seed and replayed identical draws.
+  Reproduced the first random left command equalling initial heading / pi.
+- Corrected policy seed domain to `d4x-policy-v1:<seed>`; scene/config unchanged.
+  Regression verified failing before the fix, passing after it. All 18 tests,
+  ruff and mypy pass. No other material review findings.
+- Preserved the three original numerical artifacts under `session-01`; added
+  an explicit limitation annotation and a new `session-01-reviewed` run.
+  Corrected random mean coverage 4.7222%, contact attempts 14.4, energy 43.3088 J;
+  heuristic unchanged at 20.9722%, 0 and 51.6500 J (synthetic).
+- No learning, held-out claim or hardware work. Next slice adds the Gymnasium
+  contract and split/provenance dataset, dependent on this reviewed baseline.

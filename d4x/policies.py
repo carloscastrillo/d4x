@@ -9,7 +9,7 @@ class RandomPolicy:
     """Sample wheel commands independently and hold for ten steps."""
 
     def __init__(self, seed: int) -> None:
-        self.rng = random.Random(seed)
+        self.rng = random.Random(f"d4x-policy-v1:{seed}")
         self.steps = 0
         self.action: Action = (0.0, 0.0)
 

@@ -1,5 +1,10 @@
 # Session 01 — initial ground controls, 2026-11-22
 
+> Review correction: these numbers are preserved historical evidence. The
+> initial random policy replayed the scene RNG stream, coupling its first action
+> to heading. Use the [reviewed baseline](../session-01-reviewed/RESULTS.md) for
+> the corrected comparison. Original numeric artifacts are unchanged.
+
 Issues: TRA-31, TRA-32, TRA-38, TRA-39, TRA-41, TRA-42.
 Protocol: [`docs/session-01-plan.md`](../../docs/session-01-plan.md).
 Configuration: [`baseline.toml`](../baseline.toml), fixed before the first run.

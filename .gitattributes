@@ -2,3 +2,5 @@
 *.toml text eol=lf
 experiments/session-01/*.json text eol=lf
 experiments/session-01/*.csv text eol=lf
+experiments/session-01-reviewed/*.json text eol=lf
+experiments/session-01-reviewed/*.csv text eol=lf
