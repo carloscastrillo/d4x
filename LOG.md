@@ -118,3 +118,26 @@ This document records **verified progress**, not a speculative transcript. Entri
   baseline RNG correction and preserved historical numbers.
 - Source hashes and the compact manifest were checked against staged Git bytes.
   Working copy was clean after the implementation commit and branch publication.
+
+## 2026-11-22 — Final code review and authorized integration
+- Owner explicitly requested review and merge of PR #1 and PR #2, in order.
+  Authenticated GitHub account and private repository verified again; no pending
+  review threads or change requests on either PR.
+- PR #1 reviewed at `db2ab780353365df83cb31125c787b405f0b7690`: no material fixes
+  required. Exact-commit verification: 18 tests passed; an additional 10,000
+  steps across 50 scenes maintained finite state, bounded/decreasing energy,
+  arena containment and no obstacle penetration. Reviewed evidence hashes match.
+- PR #1 merged into main as `6f0557de98d2428f468c2df05e140b43dc3b5788`.
+  TRA-31/32/38/39/41/42 marked Done for the accepted software slice; no epics or
+  physical safety gates closed. Historic initial results remain annotated.
+- PR #2 reviewed at `27aed7fe47385e293c18dd237c436ce6f7ab7d2e`: no material fixes
+  required in Gymnasium lifecycle, data separation/provenance or integrity model.
+  Combined suite rerun: 35 tests passed (9.81 s), ruff lint/format and strict
+  mypy passed; persisted 12,000-transition dataset verified again.
+- PR #2 retargeted to main after PR #1 merge. This integration commit incorporates
+  the main ancestry and records review acceptance; simulator/dataset source and
+  frozen numerical artifacts are unchanged. Final merge follows CI at this head,
+  with the merge commit and issue closure recorded in GitHub/Linear.
+- Limits: software review does not demonstrate learned autonomy, physical
+  dynamics or hardware safety. TRA-33 FMEA remains open. After integration,
+  TRA-53 is the next scientific model experiment enabled by the dataset.

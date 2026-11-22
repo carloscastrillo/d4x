@@ -1,6 +1,7 @@
 # ADR 0002 — Gymnasium adapter and scene-disjoint transition data
 
-2026-11-22. Status: proposed in the dependent PR; TRA-43 / TRA-52.
+2026-11-22. Status: accepted after final code review for the simulation/data slice;
+TRA-43 / TRA-52. Owner authorized integration of PR #1 followed by PR #2.
 Supersedes the Gymnasium deferral in ADR 0001 for this collection interface.
 
 ## Context and decision
@@ -78,8 +79,9 @@ no held-out performance result is claimed. All three partitions share the same
 procedural generator, ideal sensors and fixed start position, so scene separation
 does not establish out-of-distribution generalization.
 
-The second PR depends on the reviewed first PR. Existing Linear blockers and
-pending acceptance are retained; software checks do not pass physical gates or
-resolve TRA-33's FMEA. After baseline/data acceptance, TRA-53 can compare a small
+The second PR was prepared against the first PR and retargeted to main after
+the baseline was reviewed and merged. Issue completion follows integration;
+software checks do not pass physical gates or resolve TRA-33's FMEA. After
+baseline/data acceptance, TRA-53 can compare a small
 predictive model to persistence/analytic controls on the frozen split, before
 adding representations or goals.
