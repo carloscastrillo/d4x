@@ -104,3 +104,17 @@ This document records **verified progress**, not a speculative transcript. Entri
   Neither the new adapter nor the data demonstrate learning or physical safety.
 - Next: review/accept PR #1 and this dependent slice, then TRA-53 dynamics-model
   baseline with train-only fitting, validation-only selection and frozen test.
+
+## 2026-11-22 — Session 02 publication
+- [PR #2](https://github.com/carloscastrillo/d4x/pull/2) opened with base
+  `tra-31-simulation-baseline` and head `tra-43-gym-dataset`, implementation
+  commit `d799d01ad1ed377ddd03a84944e0cff71bb29095`. Both PRs remain open;
+  review/integration order is #1 then #2. No automatic merge or issue completion.
+- [Branch CI](https://github.com/carloscastrillo/d4x/actions/runs/45045547670)
+  passed for the implementation commit. The separately triggered PR check was
+  queued at this log entry; local full checks already passed as recorded above.
+- TRA-43 / TRA-52 link to PR #2 and remain In Progress, with the original
+  blockers intact. TRA-52 has detailed evidence and limits; TRA-41 records the
+  baseline RNG correction and preserved historical numbers.
+- Source hashes and the compact manifest were checked against staged Git bytes.
+  Working copy was clean after the implementation commit and branch publication.

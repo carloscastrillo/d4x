@@ -27,6 +27,10 @@ No model fitting, goal discovery, flight or hardware work.
 - `python -m d4x.dataset verify experiments/runs/session-02-dataset`: passed.
 - Scoped Graphify refresh: 85 nodes / 161 edges, source inspected for boundaries
   between the core, Gym adapter, existing runner and dataset commands.
+- [Branch CI](https://github.com/carloscastrillo/d4x/actions/runs/45045547670)
+  passed on Ubuntu for implementation commit `d799d01`. [PR #2](https://github.com/carloscastrillo/d4x/pull/2)
+  is open against the reviewed PR #1 branch; the separate PR-triggered check was
+  queued at publication. No integration or physical gate acceptance is implied.
 
 ## Materialized dataset
 
