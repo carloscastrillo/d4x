@@ -1,5 +1,4 @@
-﻿<PARSED TEXT FOR SHEET: 1 / 1 TABS
-TAB NAME: linear_issues.csv>index,ID,Title,Description,Priority,Status,Epic,Dependencies,Labels,Estimate
+﻿ID,Title,Description,Priority,Status,Epic,Dependencies,Labels,Estimate
 E00-01,"Concretar requisitos, exclusiones y restricciones","## Objetivo
 Concretar requisitos, exclusiones y restricciones.
 
