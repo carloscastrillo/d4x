@@ -77,3 +77,67 @@ This document records **verified progress**, not a speculative transcript. Entri
   heuristic unchanged at 20.9722%, 0 and 51.6500 J (synthetic).
 - No learning, held-out claim or hardware work. Next slice adds the Gymnasium
   contract and split/provenance dataset, dependent on this reviewed baseline.
+
+## 2026-11-22 — Session 02: Gymnasium and scene-disjoint dataset
+- TRA-43 / TRA-52: prepared on `tra-43-gym-dataset`, stacked on reviewed baseline
+  `db2ab78` / PR #1. Existing Linear blockers retained, both issues In Progress;
+  this branch does not declare upstream acceptance or close any physical gate.
+- Added a thin Gymnasium adapter: normalized five-value sensor observations,
+  two wheel actions, deterministic seeding, terminal/truncated flags and neutral
+  reward. Official checker passes; no Gym rendering/registration or RL learner.
+- Added dataset build/verify commands reusing the baseline runner. Frozen split:
+  5 train, 5 validation and 5 test scenes; 30 episodes / 12,000 transitions,
+  4,000 per partition. Same-scene controls remain together. No pose/map truth
+  in learner records, no use of test data for fitting or model selection.
+- Verified scene identities, counts, consecutive transitions, terminal records,
+  JSON strictness and all file checksums. Tests reject corruption, overlap,
+  misplaced scene identity, hidden observation fields and broken lifecycle.
+- Checks: 35 pytest cases passed (10.60 s offline environment), official Gymnasium
+  checker passed, ruff lint/format passed, strict mypy passed (11 files).
+  Full dataset built twice with Python sockets denied and byte-identical output.
+  Cache-only uv sync succeeded with Gymnasium 1.4.0 / NumPy 2.5.5.
+- Actual persisted dataset: `experiments/runs/session-02-dataset/`, 77 files,
+  17,690,802 bytes; plain-Python build and standalone verify both passed.
+  Compact evidence: `experiments/session-02/RESULTS.md` and manifest copy.
+- Decisions and limits: `docs/adr/0002-gymnasium-and-scene-splits.md`; hashes are
+  integrity checks, not signatures. Scene disjointness is not OOD evidence.
+  Neither the new adapter nor the data demonstrate learning or physical safety.
+- Next: review/accept PR #1 and this dependent slice, then TRA-53 dynamics-model
+  baseline with train-only fitting, validation-only selection and frozen test.
+
+## 2026-11-22 — Session 02 publication
+- [PR #2](https://github.com/carloscastrillo/d4x/pull/2) opened with base
+  `tra-31-simulation-baseline` and head `tra-43-gym-dataset`, implementation
+  commit `d799d01ad1ed377ddd03a84944e0cff71bb29095`. Both PRs remain open;
+  review/integration order is #1 then #2. No automatic merge or issue completion.
+- [Branch CI](https://github.com/carloscastrillo/d4x/actions/runs/45045547670)
+  passed for the implementation commit. The separately triggered PR check was
+  queued at this log entry; local full checks already passed as recorded above.
+- TRA-43 / TRA-52 link to PR #2 and remain In Progress, with the original
+  blockers intact. TRA-52 has detailed evidence and limits; TRA-41 records the
+  baseline RNG correction and preserved historical numbers.
+- Source hashes and the compact manifest were checked against staged Git bytes.
+  Working copy was clean after the implementation commit and branch publication.
+
+## 2026-11-22 — Final code review and authorized integration
+- Owner explicitly requested review and merge of PR #1 and PR #2, in order.
+  Authenticated GitHub account and private repository verified again; no pending
+  review threads or change requests on either PR.
+- PR #1 reviewed at `db2ab780353365df83cb31125c787b405f0b7690`: no material fixes
+  required. Exact-commit verification: 18 tests passed; an additional 10,000
+  steps across 50 scenes maintained finite state, bounded/decreasing energy,
+  arena containment and no obstacle penetration. Reviewed evidence hashes match.
+- PR #1 merged into main as `6f0557de98d2428f468c2df05e140b43dc3b5788`.
+  TRA-31/32/38/39/41/42 marked Done for the accepted software slice; no epics or
+  physical safety gates closed. Historic initial results remain annotated.
+- PR #2 reviewed at `27aed7fe47385e293c18dd237c436ce6f7ab7d2e`: no material fixes
+  required in Gymnasium lifecycle, data separation/provenance or integrity model.
+  Combined suite rerun: 35 tests passed (9.81 s), ruff lint/format and strict
+  mypy passed; persisted 12,000-transition dataset verified again.
+- PR #2 retargeted to main after PR #1 merge. This integration commit incorporates
+  the main ancestry and records review acceptance; simulator/dataset source and
+  frozen numerical artifacts are unchanged. Final merge follows CI at this head,
+  with the merge commit and issue closure recorded in GitHub/Linear.
+- Limits: software review does not demonstrate learned autonomy, physical
+  dynamics or hardware safety. TRA-33 FMEA remains open. After integration,
+  TRA-53 is the next scientific model experiment enabled by the dataset.

@@ -12,11 +12,23 @@ import tomllib
 from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
 from d4x.policies import RandomPolicy, heuristic
 from d4x.sim import Action, Config, GroundEnv, Observation
 
 METRICS = ("coverage_fraction", "collision_steps", "distance_m", "energy_j")
+
+
+def validate_seeds(seeds: Any) -> list[int]:
+    if (
+        not isinstance(seeds, list)
+        or len(seeds) < 5
+        or any(type(seed) is not int or seed < 0 for seed in seeds)
+        or len(set(seeds)) != len(seeds)
+    ):
+        raise ValueError("Provide at least five distinct nonnegative integer seeds")
+    return seeds
 
 
 def write_json(path: Path, value: object) -> None:
@@ -65,14 +77,7 @@ def run(config_path: Path, output: Path) -> dict[str, object]:
     document = tomllib.loads(config_path.read_text(encoding="utf-8"))
     if set(document) != {"seeds", "environment"}:
         raise ValueError("Expected exactly seeds and environment in configuration")
-    seeds = document["seeds"]
-    if (
-        not isinstance(seeds, list)
-        or len(seeds) < 5
-        or any(type(seed) is not int or seed < 0 for seed in seeds)
-        or len(set(seeds)) != len(seeds)
-    ):
-        raise ValueError("Provide at least five distinct nonnegative integer seeds")
+    seeds = validate_seeds(document["seeds"])
     config = Config(**document["environment"])
     output.mkdir(parents=True, exist_ok=False)
     rows: list[dict[str, str | int | float]] = []

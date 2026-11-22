@@ -37,10 +37,10 @@ uv run --offline --frozen pytest
 uv run --offline --frozen python -m d4x.experiment --output experiments/runs/my-first-run
 ```
 
-The first sync provisions Python 3.12.10 and locked development dependencies and
+The first sync provisions Python 3.12.10 and locked runtime/development dependencies and
 may use the network. Later runs use the prepared environment. `uv sync --offline
 --locked` also works with a complete cache for the current platform. The simulator
-itself has zero third-party dependencies and can run with plain Python 3.12:
+core and baseline runner still use only the standard library and can run with plain Python 3.12:
 
 ```powershell
 python -m d4x.experiment --config experiments/baseline.toml --output experiments/runs/plain-python
@@ -63,5 +63,47 @@ Read the [session protocol](docs/session-01-plan.md),
 [architecture decision](docs/adr/0001-minimal-ground-simulation.md) and
 [reviewed results](experiments/session-01-reviewed/RESULTS.md) for definitions,
 outcomes and limits. The initial report is preserved with its RNG-coupling caveat.
-Energy is an uncalibrated synthetic proxy. Neither baseline learns; this is not
-a validated physical robot or a complete Gymnasium environment.
+Energy is an uncalibrated synthetic proxy. Neither baseline learns; physical
+robot behavior is not validated.
+
+## Gymnasium and transition datasets
+
+`GroundGymEnv` wraps the same core and passes Gymnasium's official API checker:
+
+```python
+import numpy as np
+from d4x.gym_env import GroundGymEnv
+
+env = GroundGymEnv()
+observation, info = env.reset(seed=42)
+observation, reward, terminated, truncated, info = env.step(np.array([0.5, 0.5]))
+```
+
+Actions are two normalized wheel commands in [-1, 1]. Observations are five
+float64 values in [0, 1]: elapsed-time fraction, right/front/left range fractions,
+remaining-energy fraction. No pose or obstacle map is included. Reward is always
+zero: this is a data-collection API, before choosing a learned-goal objective.
+Diagnostic `info` is metadata, not a policy feature. Rendering remains in the
+baseline runner's SVG exports. Gymnasium and NumPy are fixed by `uv.lock`.
+
+Build and check the scene-disjoint dataset:
+
+```powershell
+uv run --offline --frozen python -m d4x.dataset build --config experiments/dataset.toml --output experiments/runs/dataset-v1
+uv run --offline --frozen python -m d4x.dataset verify experiments/runs/dataset-v1
+```
+
+The frozen config uses 5 training scenes (1000–1004), 5 validation scenes
+(2000–2004), and 5 test scenes (3000–3004). Both controls stay together in their
+scene's partition. Baseline seeds and reserved seeds 100–104 are not reused.
+There are 4,000 transitions per split, 12,000 total. `train.jsonl`,
+`validation.jsonl` and `test.jsonl` exclude pose/map truth; raw audit logs remain
+in separate split subdirectories. Train only on training observations/actions;
+use validation for model selection and test only for the frozen final evaluation.
+
+The manifest records scene identities, seeds, counts and file hashes; the nested
+run manifests record config, Python/platform and source hashes. `verify` rejects
+corruption, overlapping scenes, broken chains and extra observation fields.
+It is an integrity check under a trusted manifest, not a digital signature.
+See [ADR 0002](docs/adr/0002-gymnasium-and-scene-splits.md) and
+[session 02 evidence](experiments/session-02/RESULTS.md). No model is trained here.
