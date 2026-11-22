@@ -32,6 +32,10 @@ No policy parameters were tuned after seeing these results.
 - Scoped Graphify AST extraction: 52 nodes/90 edges, queried for environment,
   policies and runner; results checked against their source. Graph is local and
   ignored, not an additional runtime dependency.
+- [GitHub Actions run 2](https://github.com/carloscastrillo/d4x/actions/runs/45042139491)
+  passed on Ubuntu for implementation commit `bd0c5f1`: offline lint, format,
+  mypy and pytest after dependency provisioning. [PR #1](https://github.com/carloscastrillo/d4x/pull/1)
+  remains open for review; no merge or physical gate acceptance.
 
 ## Results (mean ± sample SD across five seeds)
 

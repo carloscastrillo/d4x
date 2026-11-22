@@ -47,3 +47,19 @@ This document records **verified progress**, not a speculative transcript. Entri
   CI result are recorded in the follow-up entry after publication.
 - Next: accept/review the baseline chain, complete TRA-33, then TRA-43 adapter and
   TRA-52 dataset split/provenance before any learned-goal claims.
+
+## 2026-11-22 — Session 01 publication and remote validation
+- GitHub: [PR #1](https://github.com/carloscastrillo/d4x/pull/1) open against main;
+  implementation commit `bd0c5f17d7f8fc729c86f25044d92dbcadaa6ec4` on
+  `tra-31-simulation-baseline`. Repository remains private; no merge performed.
+- Remote validation: [Simulation checks, run 2](https://github.com/carloscastrillo/d4x/actions/runs/45042139491)
+  completed successfully on Ubuntu for the implementation commit. The workflow
+  provisions dependencies, then runs offline ruff, formatting, mypy and pytest.
+- Linear: TRA-31, TRA-32, TRA-38, TRA-39, TRA-41, TRA-42 are In Progress with PR #1
+  attached. TRA-31 has the evidence/limits comment; review and acceptance remain
+  pending. Existing dependency edges are preserved; no tasks/projects recreated.
+- Results: source/config/compact-artifact hashes checked against both working
+  files and staged Git bytes before publication. Raw trajectories and SVG views
+  are local under `experiments/runs/session-01-release/` and reproducible.
+- Next action: review/accept the baseline and reconcile issue completion on
+  merge; continue with the existing scientific/safety tasks described above.
