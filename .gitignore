@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.venv/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Secrets/local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Experiments, recordings, and model checkpoints
+/data/raw/
+/data/processed/
+/models/checkpoints/
+/models/exported/
+/experiments/runs/
+/experiments/artifacts/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Tooling
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
