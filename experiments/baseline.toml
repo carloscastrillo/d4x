@@ -1,0 +1,14 @@
+# Frozen before the initial baseline run; do not tune against its outcomes.
+seeds = [0, 1, 2, 3, 4]
+
+[environment]
+arena_m = 6.0
+radius_m = 0.12
+wheel_base_m = 0.25
+wheel_speed_m_s = 0.6
+dt_s = 0.1
+max_steps = 400
+energy_j = 60.0
+idle_w = 0.2
+drive_w_per_m_s = 1.5
+range_m = 2.0

@@ -1,0 +1,57 @@
+{
+  "artifacts_sha256": {
+    "episodes.csv": "aed5a797ec3872eba07cffea4ba48168db0434efc8f306afc556147faf6ce22b",
+    "heuristic-0.jsonl": "160b27b5cecc5b0edb0364153d7ae426fbeabbc251db811e9af9ae09632532a1",
+    "heuristic-0.svg": "240f6314f0072b908c62845c1f8cd381b8a1a6451cc7f7d5b05234c6970757a2",
+    "heuristic-1.jsonl": "34fc2b968d8fa94beace675ca0328c11d526a1c9295ffd3efe6811b305b40a4e",
+    "heuristic-1.svg": "55c5692651ebbcf41bd7ab9707a8f81ebecf23e6a5892138786ad94ed84212cc",
+    "heuristic-2.jsonl": "f068f49952ceea5755e9f3ab21c565879a4499038651f8315b96f0a39f9dbb04",
+    "heuristic-2.svg": "8949fc2e89ea8fd0ee018ea43100c609afeaef989ebcf5da1aab3a9e9b7aad00",
+    "heuristic-3.jsonl": "2b78e3685ee7b504080d779c9df4d9a9af5395e56d730b951840e70616fd44e7",
+    "heuristic-3.svg": "c56bb792cb631cecd451e384cf3f38015f2fbd59302357898db96cf221410ddb",
+    "heuristic-4.jsonl": "37332b600c22f0ecfe577d6e8b4d75dea6f01426473a862e047a3851a78735c2",
+    "heuristic-4.svg": "8914a31e8a9448cf88d6943024972e41ac8fc0fc1306c019d5981dc1ff9990cd",
+    "random-0.jsonl": "f1b1db1b797eb74555961ffcf8c54a5a0ab6d2dc88d3c7a295d94c7ffcec4bc5",
+    "random-0.svg": "2663af5bedad2616c5c24cfc90acc2691f31d078f0fbc81b08d87215d82c57d6",
+    "random-1.jsonl": "193d9a87f506544b94c860ba8af5c4e863dc9e5f1105907923dec7d6cf28d9c9",
+    "random-1.svg": "464a847d9f1bae94653006321a1e6ecfaa5e8aae037690799ebcab7b48c5377f",
+    "random-2.jsonl": "e979713e3f80b55cc0bf8cdcfd2ddd5f8259e36d2a6666e2040fc7c6edd33333",
+    "random-2.svg": "0f7eac136d828b33f54ced90ce57e88da97e2eb09cf044455e3667e64b305e92",
+    "random-3.jsonl": "4cf6206da612d30fb34f75737cd443a26b901337eb72d764fb67a5376512c10a",
+    "random-3.svg": "feb8c918b86fde501c85cb9ad53f0c65b2e69a13d6820664c834a07380a8c80f",
+    "random-4.jsonl": "1b9c7ba699cce8902277e83d91b13f0d8d5ddea406cc7ef7bf1b24cb3163bcd4",
+    "random-4.svg": "52e853045da055f1beb96e8d7724f3284242efb509c3b8510256afa6a1d92b6f",
+    "summary.json": "c799cc11a2af757a61f199d23144f5e439c165f67d7e09f1aa9b2f3738f18d12"
+  },
+  "config": {
+    "environment": {
+      "arena_m": 6.0,
+      "drive_w_per_m_s": 1.5,
+      "dt_s": 0.1,
+      "energy_j": 60.0,
+      "idle_w": 0.2,
+      "max_steps": 400,
+      "radius_m": 0.12,
+      "range_m": 2.0,
+      "wheel_base_m": 0.25,
+      "wheel_speed_m_s": 0.6
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "config_sha256": "3d84c5b088d44c9de0a3ec01b8bdcbe7e835193a821a839a775b9617a3e6d2d6",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "schema_version": 1,
+  "source_sha256": {
+    "__init__.py": "e1985e3cd570c34774dcbe80a5c9509d225566603abf1f30ef0c130f512a5d2c",
+    "experiment.py": "b49c0d7ffd87e3ff50ecd888d0bd4f0e13ef9508550cbc42ac2ed70283a78cfd",
+    "policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "sim.py": "3bb57a2eb6090c08656de21b9477b851d660cb423e43e221c3fd3d37f53b879d"
+  }
+}

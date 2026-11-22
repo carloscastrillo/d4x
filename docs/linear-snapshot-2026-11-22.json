@@ -1,0 +1,1090 @@
+{
+  "captured_at": "2026-11-22",
+  "project": "P-TRA-2",
+  "source": "Linear get_issue(includeRelations=true), all 78 issues; before session changes",
+  "issues": [
+    {
+      "id": "TRA-21",
+      "title": "[E00] Gobierno técnico y seguridad",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-21/e00-gobierno-tecnico-y-seguridad"
+    },
+    {
+      "id": "TRA-22",
+      "title": "[E01] Investigación, simulación y línea base",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-22/e01-investigacion-simulacion-y-linea-base"
+    },
+    {
+      "id": "TRA-23",
+      "title": "[E02] Percepción y fusión sensorial",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-23/e02-percepcion-y-fusion-sensorial"
+    },
+    {
+      "id": "TRA-24",
+      "title": "[E03] Modelo del mundo, memoria y representación",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-24/e03-modelo-del-mundo-memoria-y-representacion"
+    },
+    {
+      "id": "TRA-25",
+      "title": "[E04] Autotelia, descubrimiento de metas y habilidades",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-25/e04-autotelia-descubrimiento-de-metas-y-habilidades"
+    },
+    {
+      "id": "TRA-26",
+      "title": "[E05] Cuerpo terrestre y diseño para fabricación",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-26/e05-cuerpo-terrestre-y-diseno-para-fabricacion"
+    },
+    {
+      "id": "TRA-27",
+      "title": "[E06] Subsistema de vuelo y transición híbrida",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-27/e06-subsistema-de-vuelo-y-transicion-hibrida"
+    },
+    {
+      "id": "TRA-28",
+      "title": "[E07] Embodied agent y aprendizaje seguro en robot",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-28/e07-embodied-agent-y-aprendizaje-seguro-en-robot"
+    },
+    {
+      "id": "TRA-29",
+      "title": "[E08] Persistencia, operación offline y trazabilidad",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-29/e08-persistencia-operacion-offline-y-trazabilidad"
+    },
+    {
+      "id": "TRA-30",
+      "title": "[E09] Validación científica, documentación y lanzamiento",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": null,
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-30/e09-validacion-cientifica-documentacion-y-lanzamiento"
+    },
+    {
+      "id": "TRA-31",
+      "title": "[E00-01] Concretar requisitos, exclusiones y restricciones",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-21",
+      "blockedBy": [],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-31/e00-01-concretar-requisitos-exclusiones-y-restricciones"
+    },
+    {
+      "id": "TRA-32",
+      "title": "[E00-02] Definir métricas y experimentos reproducibles",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-21",
+      "blockedBy": [
+        "TRA-31"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-32/e00-02-definir-metricas-y-experimentos-reproducibles"
+    },
+    {
+      "id": "TRA-33",
+      "title": "[E00-03] Análisis de riesgos FMEA y protocolo de pruebas",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-21",
+      "blockedBy": [
+        "TRA-31"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-33/e00-03-analisis-de-riesgos-fmea-y-protocolo-de-pruebas"
+    },
+    {
+      "id": "TRA-34",
+      "title": "[E00-04] Diseñar corte físico y watchdog independiente",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-21",
+      "blockedBy": [
+        "TRA-33"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-34/e00-04-disenar-corte-fisico-y-watchdog-independiente"
+    },
+    {
+      "id": "TRA-35",
+      "title": "[E00-05] Definir política de privacidad y desconexión total",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-21",
+      "blockedBy": [
+        "TRA-31"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-35/e00-05-definir-politica-de-privacidad-y-desconexion-total"
+    },
+    {
+      "id": "TRA-36",
+      "title": "[E00-06] Diseñar pruebas en banco con hélices retiradas",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-21",
+      "blockedBy": [
+        "TRA-33"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-36/e00-06-disenar-pruebas-en-banco-con-helices-retiradas"
+    },
+    {
+      "id": "TRA-37",
+      "title": "[E01-01] Comparar locomoción: ruedas, whegs, orugas y híbrido",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-22",
+      "blockedBy": [
+        "TRA-31"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-37/e01-01-comparar-locomocion-ruedas-whegs-orugas-y-hibrido"
+    },
+    {
+      "id": "TRA-38",
+      "title": "[E01-02] Crear monorepo, entorno Python y CI offline",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-22",
+      "blockedBy": [
+        "TRA-31"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-38/e01-02-crear-monorepo-entorno-python-y-ci-offline"
+    },
+    {
+      "id": "TRA-39",
+      "title": "[E01-03] Construir simulador terrestre mínimo",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-22",
+      "blockedBy": [
+        "TRA-38"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-39/e01-03-construir-simulador-terrestre-minimo"
+    },
+    {
+      "id": "TRA-40",
+      "title": "[E01-04] Implementar entorno de vuelo separado con dinámica básica",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-22",
+      "blockedBy": [
+        "TRA-39"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-40/e01-04-implementar-entorno-de-vuelo-separado-con-dinamica-basica"
+    },
+    {
+      "id": "TRA-41",
+      "title": "[E01-05] Crear agente aleatorio y heurístico como controles",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-22",
+      "blockedBy": [
+        "TRA-39"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-41/e01-05-crear-agente-aleatorio-y-heuristico-como-controles"
+    },
+    {
+      "id": "TRA-42",
+      "title": "[E01-06] Crear harness de evaluación y dashboards",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-22",
+      "blockedBy": [
+        "TRA-41"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-42/e01-06-crear-harness-de-evaluacion-y-dashboards"
+    },
+    {
+      "id": "TRA-43",
+      "title": "[E01-07] Validar interfaz Gymnasium o PettingZoo según necesidad",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-22",
+      "blockedBy": [
+        "TRA-39"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-43/e01-07-validar-interfaz-gymnasium-o-pettingzoo-segun-necesidad"
+    },
+    {
+      "id": "TRA-44",
+      "title": "[E02-01] Definir contrato de observaciones multimodales",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-23",
+      "blockedBy": [
+        "TRA-38"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-44/e02-01-definir-contrato-de-observaciones-multimodales"
+    },
+    {
+      "id": "TRA-45",
+      "title": "[E02-02] Implementar IMU y estimación orientación simulada",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-23",
+      "blockedBy": [
+        "TRA-44"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-45/e02-02-implementar-imu-y-estimacion-orientacion-simulada"
+    },
+    {
+      "id": "TRA-46",
+      "title": "[E02-03] Implementar visión compacta y encoder visual",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-23",
+      "blockedBy": [
+        "TRA-44"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-46/e02-03-implementar-vision-compacta-y-encoder-visual"
+    },
+    {
+      "id": "TRA-47",
+      "title": "[E02-04] Implementar oído con uno y dos micrófonos",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-23",
+      "blockedBy": [
+        "TRA-44"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-47/e02-04-implementar-oido-con-uno-y-dos-microfonos"
+    },
+    {
+      "id": "TRA-48",
+      "title": "[E02-05] Diseñar tacto distribuido por zonas",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-23",
+      "blockedBy": [
+        "TRA-44"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-48/e02-05-disenar-tacto-distribuido-por-zonas"
+    },
+    {
+      "id": "TRA-49",
+      "title": "[E02-06] Evaluar olfato e instrumentación química opcional",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-23",
+      "blockedBy": [
+        "TRA-44"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-49/e02-06-evaluar-olfato-e-instrumentacion-quimica-opcional"
+    },
+    {
+      "id": "TRA-50",
+      "title": "[E02-07] Implementar sincronización temporal y fusión",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-23",
+      "blockedBy": [
+        "TRA-45"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-50/e02-07-implementar-sincronizacion-temporal-y-fusion"
+    },
+    {
+      "id": "TRA-51",
+      "title": "[E02-08] Prototipar reconocimiento de novedad multisensorial",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-23",
+      "blockedBy": [
+        "TRA-46"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-51/e02-08-prototipar-reconocimiento-de-novedad-multisensorial"
+    },
+    {
+      "id": "TRA-52",
+      "title": "[E03-01] Construir dataset de transiciones con provenance",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-24",
+      "blockedBy": [
+        "TRA-42"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-52/e03-01-construir-dataset-de-transiciones-con-provenance"
+    },
+    {
+      "id": "TRA-53",
+      "title": "[E03-02] Entrenar encoder latente y modelo de dinámica",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-24",
+      "blockedBy": [
+        "TRA-52"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-53/e03-02-entrenar-encoder-latente-y-modelo-de-dinamica"
+    },
+    {
+      "id": "TRA-54",
+      "title": "[E03-03] Añadir memoria recurrente y episódica",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-24",
+      "blockedBy": [
+        "TRA-53"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-54/e03-03-anadir-memoria-recurrente-y-episodica"
+    },
+    {
+      "id": "TRA-55",
+      "title": "[E03-04] Separar incertidumbre reducible de ruido irreducible",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-24",
+      "blockedBy": [
+        "TRA-53"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-55/e03-04-separar-incertidumbre-reducible-de-ruido-irreducible"
+    },
+    {
+      "id": "TRA-56",
+      "title": "[E03-05] Implementar planificación imaginada de horizonte corto",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-24",
+      "blockedBy": [
+        "TRA-53"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-56/e03-05-implementar-planificacion-imaginada-de-horizonte-corto"
+    },
+    {
+      "id": "TRA-57",
+      "title": "[E03-06] Evaluar generalización fuera de distribución",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-24",
+      "blockedBy": [
+        "TRA-56"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-57/e03-06-evaluar-generalizacion-fuera-de-distribucion"
+    },
+    {
+      "id": "TRA-58",
+      "title": "[E04-01] Definir espacio de metas aprendidas y generador",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-25",
+      "blockedBy": [
+        "TRA-53"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-58/e04-01-definir-espacio-de-metas-aprendidas-y-generador"
+    },
+    {
+      "id": "TRA-59",
+      "title": "[E04-02] Implementar selección por progreso de competencia",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-25",
+      "blockedBy": [
+        "TRA-58"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-59/e04-02-implementar-seleccion-por-progreso-de-competencia"
+    },
+    {
+      "id": "TRA-60",
+      "title": "[E04-03] Aprender habilidades condicionadas por meta",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-25",
+      "blockedBy": [
+        "TRA-59"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-60/e04-03-aprender-habilidades-condicionadas-por-meta"
+    },
+    {
+      "id": "TRA-61",
+      "title": "[E04-04] Descubrir habilidades diversas sin etiquetas humanas",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-25",
+      "blockedBy": [
+        "TRA-60"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-61/e04-04-descubrir-habilidades-diversas-sin-etiquetas-humanas"
+    },
+    {
+      "id": "TRA-62",
+      "title": "[E04-05] Implementar repertorio y reutilización de habilidades",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-25",
+      "blockedBy": [
+        "TRA-61"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-62/e04-05-implementar-repertorio-y-reutilizacion-de-habilidades"
+    },
+    {
+      "id": "TRA-63",
+      "title": "[E04-06] Implementar exploración estocástica calibrada",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-25",
+      "blockedBy": [
+        "TRA-60"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-63/e04-06-implementar-exploracion-estocastica-calibrada"
+    },
+    {
+      "id": "TRA-64",
+      "title": "[E04-07] Hacer ablations: sin memoria, sin metas, sin progreso",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-25",
+      "blockedBy": [
+        "TRA-62"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-64/e04-07-hacer-ablations-sin-memoria-sin-metas-sin-progreso"
+    },
+    {
+      "id": "TRA-65",
+      "title": "[E04-08] Evaluar crecimiento de competencias en el tiempo",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-25",
+      "blockedBy": [
+        "TRA-64"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-65/e04-08-evaluar-crecimiento-de-competencias-en-el-tiempo"
+    },
+    {
+      "id": "TRA-66",
+      "title": "[E05-01] Presupuesto de masa, potencia y centro de gravedad",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-26",
+      "blockedBy": [
+        "TRA-37"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-66/e05-01-presupuesto-de-masa-potencia-y-centro-de-gravedad"
+    },
+    {
+      "id": "TRA-67",
+      "title": "[E05-02] Seleccionar tracción terrestre mediante prototipos A/B",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-26",
+      "blockedBy": [
+        "TRA-66"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-67/e05-02-seleccionar-traccion-terrestre-mediante-prototipos-ab"
+    },
+    {
+      "id": "TRA-68",
+      "title": "[E05-03] Diseñar CAD modular paramétrico para Ender 3 V3",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-26",
+      "blockedBy": [
+        "TRA-67"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-68/e05-03-disenar-cad-modular-parametrico-para-ender-3-v3"
+    },
+    {
+      "id": "TRA-69",
+      "title": "[E05-04] Diseñar piezas PETG/TPU y ensayos mecánicos",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-26",
+      "blockedBy": [
+        "TRA-68"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-69/e05-04-disenar-piezas-petgtpu-y-ensayos-mecanicos"
+    },
+    {
+      "id": "TRA-70",
+      "title": "[E05-05] Montar tren terrestre con odometría",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-26",
+      "blockedBy": [
+        "TRA-69",
+        "TRA-34"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-70/e05-05-montar-tren-terrestre-con-odometria"
+    },
+    {
+      "id": "TRA-71",
+      "title": "[E05-06] Evaluar batería y distribución eléctrica",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-26",
+      "blockedBy": [
+        "TRA-66"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-71/e05-06-evaluar-bateria-y-distribucion-electrica"
+    },
+    {
+      "id": "TRA-72",
+      "title": "[E05-07] Validar desplazamiento terrestre autónomo aislado",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-26",
+      "blockedBy": [
+        "TRA-70"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-72/e05-07-validar-desplazamiento-terrestre-autonomo-aislado"
+    },
+    {
+      "id": "TRA-73",
+      "title": "[E06-01] Estimar empuje real y margen de sustentación",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-27",
+      "blockedBy": [
+        "TRA-66"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-73/e06-01-estimar-empuje-real-y-margen-de-sustentacion"
+    },
+    {
+      "id": "TRA-74",
+      "title": "[E06-02] Seleccionar controladora de vuelo local y propulsión protegida",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-27",
+      "blockedBy": [
+        "TRA-73"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-74/e06-02-seleccionar-controladora-de-vuelo-local-y-propulsion-protegida"
+    },
+    {
+      "id": "TRA-75",
+      "title": "[E06-03] Ensayar motores en banco con instrumentación",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-27",
+      "blockedBy": [
+        "TRA-36",
+        "TRA-74"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-75/e06-03-ensayar-motores-en-banco-con-instrumentacion"
+    },
+    {
+      "id": "TRA-76",
+      "title": "[E06-04] Implementar estimación de altura y aterrizaje",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-27",
+      "blockedBy": [
+        "TRA-74"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-76/e06-04-implementar-estimacion-de-altura-y-aterrizaje"
+    },
+    {
+      "id": "TRA-77",
+      "title": "[E06-05] Lograr vuelo estacionario supervisado de plataforma dedicada",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-27",
+      "blockedBy": [
+        "TRA-75",
+        "TRA-76"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-77/e06-05-lograr-vuelo-estacionario-supervisado-de-plataforma-dedicada"
+    },
+    {
+      "id": "TRA-78",
+      "title": "[E06-06] Diseñar transición rodar–despegar–aterrizar",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-27",
+      "blockedBy": [
+        "TRA-77",
+        "TRA-72"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-78/e06-06-disenar-transicion-rodar-despegar-aterrizar"
+    },
+    {
+      "id": "TRA-79",
+      "title": "[E06-07] Habilitar interfaz de acciones híbridas de alto nivel",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-27",
+      "blockedBy": [
+        "TRA-78"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-79/e06-07-habilitar-interfaz-de-acciones-hibridas-de-alto-nivel"
+    },
+    {
+      "id": "TRA-80",
+      "title": "[E06-08] Evaluar aterrizaje en superficies y fallos",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-27",
+      "blockedBy": [
+        "TRA-78"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-80/e06-08-evaluar-aterrizaje-en-superficies-y-fallos"
+    },
+    {
+      "id": "TRA-81",
+      "title": "[E07-01] Diseñar contratos entre cerebro y controladores",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-28",
+      "blockedBy": [
+        "TRA-79",
+        "TRA-34"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-81/e07-01-disenar-contratos-entre-cerebro-y-controladores"
+    },
+    {
+      "id": "TRA-82",
+      "title": "[E07-02] Desplegar inferencia 100% local",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-28",
+      "blockedBy": [
+        "TRA-81",
+        "TRA-35"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-82/e07-02-desplegar-inferencia-100percent-local"
+    },
+    {
+      "id": "TRA-83",
+      "title": "[E07-03] Calibrar transferencia sim-to-real",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-28",
+      "blockedBy": [
+        "TRA-72",
+        "TRA-57"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-83/e07-03-calibrar-transferencia-sim-to-real"
+    },
+    {
+      "id": "TRA-84",
+      "title": "[E07-04] Probar decisiones terrestres autónomas con supervisor",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-28",
+      "blockedBy": [
+        "TRA-65",
+        "TRA-82"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-84/e07-04-probar-decisiones-terrestres-autonomas-con-supervisor"
+    },
+    {
+      "id": "TRA-85",
+      "title": "[E07-05] Introducir elección tierra–aire bajo restricciones",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-28",
+      "blockedBy": [
+        "TRA-80",
+        "TRA-84"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-85/e07-05-introducir-eleccion-tierra-aire-bajo-restricciones"
+    },
+    {
+      "id": "TRA-86",
+      "title": "[E07-06] Aprendizaje incremental con políticas candidatas",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-28",
+      "blockedBy": [
+        "TRA-84"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-86/e07-06-aprendizaje-incremental-con-politicas-candidatas"
+    },
+    {
+      "id": "TRA-87",
+      "title": "[E07-07] Gestionar fallo sensorial y apagado seguro",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-28",
+      "blockedBy": [
+        "TRA-81"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-87/e07-07-gestionar-fallo-sensorial-y-apagado-seguro"
+    },
+    {
+      "id": "TRA-88",
+      "title": "[E08-01] Diseñar formatos de memoria y telemetría local",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-29",
+      "blockedBy": [
+        "TRA-54"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-88/e08-01-disenar-formatos-de-memoria-y-telemetria-local"
+    },
+    {
+      "id": "TRA-89",
+      "title": "[E08-02] Habilitar diagnóstico por USB sin red",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-29",
+      "blockedBy": [
+        "TRA-82"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-89/e08-02-habilitar-diagnostico-por-usb-sin-red"
+    },
+    {
+      "id": "TRA-90",
+      "title": "[E08-03] Implementar boot seguro y recuperación tras apagado",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-29",
+      "blockedBy": [
+        "TRA-34",
+        "TRA-88"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-90/e08-03-implementar-boot-seguro-y-recuperacion-tras-apagado"
+    },
+    {
+      "id": "TRA-91",
+      "title": "[E08-04] Medir consumo por estados físicos y vida útil",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-29",
+      "blockedBy": [
+        "TRA-75",
+        "TRA-71"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-91/e08-04-medir-consumo-por-estados-fisicos-y-vida-util"
+    },
+    {
+      "id": "TRA-92",
+      "title": "[E08-05] Diseñar mantenimiento, recambios y actualización de firmware",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-29",
+      "blockedBy": [
+        "TRA-89"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-92/e08-05-disenar-mantenimiento-recambios-y-actualizacion-de-firmware"
+    },
+    {
+      "id": "TRA-93",
+      "title": "[E09-01] Diseñar benchmark de metas y novedades no vistas",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-30",
+      "blockedBy": [
+        "TRA-65"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-93/e09-01-disenar-benchmark-de-metas-y-novedades-no-vistas"
+    },
+    {
+      "id": "TRA-94",
+      "title": "[E09-02] Correr matriz de experimentos repetidos",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-30",
+      "blockedBy": [
+        "TRA-93"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-94/e09-02-correr-matriz-de-experimentos-repetidos"
+    },
+    {
+      "id": "TRA-95",
+      "title": "[E09-03] Comparar contra baselines y ablaciones",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-30",
+      "blockedBy": [
+        "TRA-64",
+        "TRA-94"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-95/e09-03-comparar-contra-baselines-y-ablaciones"
+    },
+    {
+      "id": "TRA-96",
+      "title": "[E09-04] Prueba de autonomía sin red y privacidad",
+      "priority": {
+        "value": 2,
+        "name": "High"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-30",
+      "blockedBy": [
+        "TRA-82"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-96/e09-04-prueba-de-autonomia-sin-red-y-privacidad"
+    },
+    {
+      "id": "TRA-97",
+      "title": "[E09-05] Demostración física por hitos verificables",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-30",
+      "blockedBy": [
+        "TRA-85",
+        "TRA-95"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-97/e09-05-demostracion-fisica-por-hitos-verificables"
+    },
+    {
+      "id": "TRA-98",
+      "title": "[E09-06] Publicar documentación reproducible de CAD y código",
+      "priority": {
+        "value": 3,
+        "name": "Medium"
+      },
+      "status": "Backlog",
+      "parentId": "TRA-30",
+      "blockedBy": [
+        "TRA-97"
+      ],
+      "url": "https://linear.app/carcasanc-trading-lab/issue/TRA-98/e09-06-publicar-documentacion-reproducible-de-cad-y-codigo"
+    }
+  ]
+}

@@ -9,3 +9,71 @@ This document records **verified progress**, not a speculative transcript. Entri
 - GitHub: confirmed `carloscastrillo/d4x` exists with **private** visibility on `main`. Committed project README, AGENTS.md, LOG.md, ROADMAP.md, CODEX_HANDOFF_PROMPT.md, D4X PRD, original MSE-X PRD, 68-issue historical CSV, .gitignore, .env.example, and reference/ADR notes.
 - Validation: checked repository accessibility and CSV schema (9 columns; 68 historical issues). No source-code test suite has been implemented or run.
 - Pending: Codex to audit live Linear dependencies, establish Python development environment, implement the first measured simulation baseline and open a traceable PR.
+
+## 2026-11-22 — Session 01: measured ground simulation baseline
+- Entry issue: TRA-31, the only unblocked child at inspection. Supporting branch
+  artifacts: TRA-32, TRA-38 → TRA-39 → TRA-41 → TRA-42. Existing tracker blockers
+  remain; acceptance/review is pending, and no epic or physical gate is closed.
+- Audit: read all mandatory documents and all 78 live issues including priorities
+  and relations. Verified 80 blocking edges form a DAG; historical CSV matches
+  all 68 child dependency sets. Six conventional priority mappings differ from
+  Linear; retained live values. Snapshot: `docs/linear-snapshot-2026-11-22.json`.
+- Architecture: `docs/adr/0001-minimal-ground-simulation.md` records critique,
+  primary research/API references, alternatives and deferred cognition/hardware.
+  `docs/session-01-plan.md` fixes scope, protocol, falsification checks and
+  preliminary risks. TRA-33's full physical FMEA remains open.
+- Implementation: Python 3.12.10 / uv lock, standard-library runtime, finite-disk
+  differential simulator, seeded obstacles, three ideal range rays, synthetic
+  energy, action saturation/rejection and stop guards. Two scripted controls,
+  paired evaluation, per-step JSONL, CSV, SHA-256 manifests and SVG episode views.
+  Custom API does not claim Gymnasium conformance; TRA-43 remains open.
+- Checks actually run: pytest 18 passed; ruff check/format passed; strict mypy
+  passed (7 source files). Fresh cache-only `uv sync --offline --locked` and all
+  checks passed in `.offline-venv`. Full experiment executed twice in tests with
+  Python sockets/DNS denied; all artifact bytes matched.
+- Review cleanup: removed repeated substep calculations and JSONL rereads;
+  simplified the network-denial fixture. Fixed partial-edge grid normalization
+  with a regression verified failing before the fix and passing afterward.
+  Canonical source/artifact line endings preserve SHA-256 evidence through Git.
+- Experiment: 10 episodes, seeds 0–4, 4,000 transitions, 400 steps each. Mean
+  coverage: random 4.03%, heuristic 20.97%; mean energy: 43.48 vs 51.65 synthetic J;
+  attempted contact steps: 57.2 vs 0. No learning claim, tuning or holdout run.
+  Compact evidence and interpretation: `experiments/session-01/RESULTS.md`.
+- Risks: synthetic energy/dynamics, ideal sensing and only five scenes. Simulator
+  stop/collision guards do not validate physical E-stop, watchdog or radio
+  isolation. No purchases, robot actuation, flight or learning implemented.
+- GitHub: private repository and authenticated account `carloscastrillo` verified;
+  branch `tra-31-simulation-baseline`, based on `dca19ab`. PR publication and live
+  CI result are recorded in the follow-up entry after publication.
+- Next: accept/review the baseline chain, complete TRA-33, then TRA-43 adapter and
+  TRA-52 dataset split/provenance before any learned-goal claims.
+
+## 2026-11-22 — Session 01 publication and remote validation
+- GitHub: [PR #1](https://github.com/carloscastrillo/d4x/pull/1) open against main;
+  implementation commit `bd0c5f17d7f8fc729c86f25044d92dbcadaa6ec4` on
+  `tra-31-simulation-baseline`. Repository remains private; no merge performed.
+- Remote validation: [Simulation checks, run 2](https://github.com/carloscastrillo/d4x/actions/runs/45042139491)
+  completed successfully on Ubuntu for the implementation commit. The workflow
+  provisions dependencies, then runs offline ruff, formatting, mypy and pytest.
+- Linear: TRA-31, TRA-32, TRA-38, TRA-39, TRA-41, TRA-42 are In Progress with PR #1
+  attached. TRA-31 has the evidence/limits comment; review and acceptance remain
+  pending. Existing dependency edges are preserved; no tasks/projects recreated.
+- Results: source/config/compact-artifact hashes checked against both working
+  files and staged Git bytes before publication. Raw trajectories and SVG views
+  are local under `experiments/runs/session-01-release/` and reproducible.
+- Next action: review/accept the baseline and reconcile issue completion on
+  merge; continue with the existing scientific/safety tasks described above.
+
+## 2026-11-22 — Baseline review correction before session 02
+- TRA-31 / TRA-41: independent review found a P2 scientific-control defect:
+  scene and policy RNG objects used the same seed and replayed identical draws.
+  Reproduced the first random left command equalling initial heading / pi.
+- Corrected policy seed domain to `d4x-policy-v1:<seed>`; scene/config unchanged.
+  Regression verified failing before the fix, passing after it. All 18 tests,
+  ruff and mypy pass. No other material review findings.
+- Preserved the three original numerical artifacts under `session-01`; added
+  an explicit limitation annotation and a new `session-01-reviewed` run.
+  Corrected random mean coverage 4.7222%, contact attempts 14.4, energy 43.3088 J;
+  heuristic unchanged at 20.9722%, 0 and 51.6500 J (synthetic).
+- No learning, held-out claim or hardware work. Next slice adds the Gymnasium
+  contract and split/provenance dataset, dependent on this reviewed baseline.
