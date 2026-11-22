@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.toml text eol=lf
+experiments/session-01/*.json text eol=lf
+experiments/session-01/*.csv text eol=lf

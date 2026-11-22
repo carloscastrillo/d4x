@@ -9,3 +9,41 @@ This document records **verified progress**, not a speculative transcript. Entri
 - GitHub: confirmed `carloscastrillo/d4x` exists with **private** visibility on `main`. Committed project README, AGENTS.md, LOG.md, ROADMAP.md, CODEX_HANDOFF_PROMPT.md, D4X PRD, original MSE-X PRD, 68-issue historical CSV, .gitignore, .env.example, and reference/ADR notes.
 - Validation: checked repository accessibility and CSV schema (9 columns; 68 historical issues). No source-code test suite has been implemented or run.
 - Pending: Codex to audit live Linear dependencies, establish Python development environment, implement the first measured simulation baseline and open a traceable PR.
+
+## 2026-11-22 — Session 01: measured ground simulation baseline
+- Entry issue: TRA-31, the only unblocked child at inspection. Supporting branch
+  artifacts: TRA-32, TRA-38 → TRA-39 → TRA-41 → TRA-42. Existing tracker blockers
+  remain; acceptance/review is pending, and no epic or physical gate is closed.
+- Audit: read all mandatory documents and all 78 live issues including priorities
+  and relations. Verified 80 blocking edges form a DAG; historical CSV matches
+  all 68 child dependency sets. Six conventional priority mappings differ from
+  Linear; retained live values. Snapshot: `docs/linear-snapshot-2026-11-22.json`.
+- Architecture: `docs/adr/0001-minimal-ground-simulation.md` records critique,
+  primary research/API references, alternatives and deferred cognition/hardware.
+  `docs/session-01-plan.md` fixes scope, protocol, falsification checks and
+  preliminary risks. TRA-33's full physical FMEA remains open.
+- Implementation: Python 3.12.10 / uv lock, standard-library runtime, finite-disk
+  differential simulator, seeded obstacles, three ideal range rays, synthetic
+  energy, action saturation/rejection and stop guards. Two scripted controls,
+  paired evaluation, per-step JSONL, CSV, SHA-256 manifests and SVG episode views.
+  Custom API does not claim Gymnasium conformance; TRA-43 remains open.
+- Checks actually run: pytest 18 passed; ruff check/format passed; strict mypy
+  passed (7 source files). Fresh cache-only `uv sync --offline --locked` and all
+  checks passed in `.offline-venv`. Full experiment executed twice in tests with
+  Python sockets/DNS denied; all artifact bytes matched.
+- Review cleanup: removed repeated substep calculations and JSONL rereads;
+  simplified the network-denial fixture. Fixed partial-edge grid normalization
+  with a regression verified failing before the fix and passing afterward.
+  Canonical source/artifact line endings preserve SHA-256 evidence through Git.
+- Experiment: 10 episodes, seeds 0–4, 4,000 transitions, 400 steps each. Mean
+  coverage: random 4.03%, heuristic 20.97%; mean energy: 43.48 vs 51.65 synthetic J;
+  attempted contact steps: 57.2 vs 0. No learning claim, tuning or holdout run.
+  Compact evidence and interpretation: `experiments/session-01/RESULTS.md`.
+- Risks: synthetic energy/dynamics, ideal sensing and only five scenes. Simulator
+  stop/collision guards do not validate physical E-stop, watchdog or radio
+  isolation. No purchases, robot actuation, flight or learning implemented.
+- GitHub: private repository and authenticated account `carloscastrillo` verified;
+  branch `tra-31-simulation-baseline`, based on `dca19ab`. PR publication and live
+  CI result are recorded in the follow-up entry after publication.
+- Next: accept/review the baseline chain, complete TRA-33, then TRA-43 adapter and
+  TRA-52 dataset split/provenance before any learned-goal claims.
