@@ -107,3 +107,19 @@ corruption, overlapping scenes, broken chains and extra observation fields.
 It is an integrity check under a trusted manifest, not a digital signature.
 See [ADR 0002](docs/adr/0002-gymnasium-and-scene-splits.md) and
 [session 02 evidence](experiments/session-02/RESULTS.md). No model is trained here.
+
+## First fitted dynamics experiment
+
+With the preserved session-02 dataset:
+
+```powershell
+uv run --offline --frozen python -m d4x.dynamics --dataset experiments/runs/session-02-dataset --output experiments/runs/my-dynamics-run
+```
+
+The frozen protocol compares an action-conditioned quadratic ridge predictor to
+persistence and a no-action control. Train fits, validation selection and test
+evaluation stay separate. [Session 03](experiments/session-03/RESULTS.md) records
+a 27.5% lower one-step test error; this is supervised sensor prediction, not
+autotelic learning. See [ADR 0003](docs/adr/0003-first-dynamics-protocol.md) for
+the preregistered protocol and dataset-reproduction constraints. TRA-53 remains
+partial pending representation/uncertainty evidence.

@@ -1,0 +1,31 @@
+{
+  "artifacts_sha256": {
+    "report.json": "1c2cd56691e31a377fe95f79b4ccb58f54dddd557e2c2d002db466835b55c308",
+    "selection.json": "2eff37c541b6258c14783ffcd7317d1c219f7ef7e7f0a9372e01c1eb84b8c816"
+  },
+  "dataset_manifest_sha256": "6e78802d352dd6f69ea139afdd887092dcf00ed9c3919f70c1c25c3380092d69",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "protocol": {
+    "alphas": [
+      1e-06,
+      0.001,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "dataset_manifest_sha256": "6e78802d352dd6f69ea139afdd887092dcf00ed9c3919f70c1c25c3380092d69"
+  },
+  "protocol_sha256": "86effb07745e670e7efe62b142999f5fa011df1b3efa9a7d018e68a74d67fb71",
+  "python": "3.12.10",
+  "schema_version": 1,
+  "source_sha256": {
+    "__init__.py": "e1985e3cd570c34774dcbe80a5c9509d225566603abf1f30ef0c130f512a5d2c",
+    "dataset.py": "3b269d716ceec8af23bcd15b030fb145c75b371327c94190a66b4ec02ffff873",
+    "dynamics.py": "c52abbd2f2c5f809b4a41befc9754c4695f95de9ee8666520668e01f8b02bace",
+    "experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "gym_env.py": "a3c2b7e0766ecce850815b178fdafa4337dd6e62c63546adfaa80e6aadafb796",
+    "policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "sim.py": "3bb57a2eb6090c08656de21b9477b851d660cb423e43e221c3fd3d37f53b879d"
+  }
+}

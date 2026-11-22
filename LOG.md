@@ -141,3 +141,24 @@ This document records **verified progress**, not a speculative transcript. Entri
 - Limits: software review does not demonstrate learned autonomy, physical
   dynamics or hardware safety. TRA-33 FMEA remains open. After integration,
   TRA-53 is the next scientific model experiment enabled by the dataset.
+
+## 2026-11-22 — Session 03: first fitted sensor-dynamics predictor
+- TRA-53 unblocked by completed TRA-52; branch `tra-53-dynamics-baseline`, based
+  on merged main `701f67c`. PR #2 is merged as that commit; eight foundation/data
+  tasks are Done. TRA-53 stays In Progress; no latent/uncertainty completion claim.
+- Protocol committed before first frozen-data fit as `a360d17`: train-only
+  normalization/fits, validation-only alpha selection, then one test evaluation.
+  Quadratic ridge predicts only three next ranges; no pose/map/time/energy/IDs
+  as inputs. Controls: persistence and separately selected no-action ridge.
+- Mean test scene MSE: persistence 0.00517544, ridge 0.00375233, no-action
+  0.00511554. Ridge improves 27.5%, on all five scenes; paired descriptive 95%
+  interval of difference [-0.00185997, -0.00098623]. Alphas 0.001 / 0.1.
+- 37 tests pass, lint/format and mypy pass. Separate full experiment replay is
+  byte-identical. Synthetic action-dependent held-out dynamics and artifact/
+  manifest binding verified. No additional dependencies or hardware actuation.
+- Evidence: `experiments/session-03/RESULTS.md` plus models/metrics/provenance.
+  Full-manifest pin intentionally requires preserved historical dataset sources
+  and runtime; new provenance requires a separately frozen protocol.
+- Limits: supervised one-step prediction only, five in-distribution test scenes,
+  no calibrated uncertainty or learned latent encoder. Test scenes are now used;
+  no future tuning against them as if untouched. Reserved 100–104 remain unused.
