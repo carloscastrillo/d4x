@@ -1,7 +1,6 @@
-<PARSED TEXT FOR SHEET: 1 / 1 TABS
-TAB NAME: linear_issues.csv>
-index,ID,Title,Description,Priority,Status,Epic,Dependencies,Labels,Estimate
-0,E00-01,"Concretar requisitos, exclusiones y restricciones","## Objetivo
+﻿<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: linear_issues.csv>index,ID,Title,Description,Priority,Status,Epic,Dependencies,Labels,Estimate
+E00-01,"Concretar requisitos, exclusiones y restricciones","## Objetivo
 Concretar requisitos, exclusiones y restricciones.
 
 ## Alcance
@@ -18,7 +17,7 @@ Ninguna
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,,MSE-X;offline;research,
-1,E00-02,Definir métricas y experimentos reproducibles,"## Objetivo
+E00-02,Definir métricas y experimentos reproducibles,"## Objetivo
 Definir métricas y experimentos reproducibles.
 
 ## Alcance
@@ -35,7 +34,7 @@ E00-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-01,MSE-X;offline;research,
-2,E00-03,Análisis de riesgos FMEA y protocolo de pruebas,"## Objetivo
+E00-03,Análisis de riesgos FMEA y protocolo de pruebas,"## Objetivo
 Análisis de riesgos FMEA y protocolo de pruebas.
 
 ## Alcance
@@ -52,7 +51,7 @@ E00-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-01,MSE-X;offline;research,
-3,E00-04,Diseñar corte físico y watchdog independiente,"## Objetivo
+E00-04,Diseñar corte físico y watchdog independiente,"## Objetivo
 Diseñar corte físico y watchdog independiente.
 
 ## Alcance
@@ -69,7 +68,7 @@ E00-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-03,MSE-X;offline;research,
-4,E00-05,Definir política de privacidad y desconexión total,"## Objetivo
+E00-05,Definir política de privacidad y desconexión total,"## Objetivo
 Definir política de privacidad y desconexión total.
 
 ## Alcance
@@ -86,7 +85,7 @@ E00-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-01,MSE-X;offline;research,
-5,E00-06,Diseñar pruebas en banco con hélices retiradas,"## Objetivo
+E00-06,Diseñar pruebas en banco con hélices retiradas,"## Objetivo
 Diseñar pruebas en banco con hélices retiradas.
 
 ## Alcance
@@ -103,7 +102,7 @@ E00-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-03,MSE-X;offline;research,
-6,E01-01,"Comparar locomoción: ruedas, whegs, orugas y híbrido","## Objetivo
+E01-01,"Comparar locomoción: ruedas, whegs, orugas y híbrido","## Objetivo
 Comparar locomoción: ruedas, whegs, orugas y híbrido.
 
 ## Alcance
@@ -120,7 +119,7 @@ E00-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E00-01,MSE-X;offline;research,
-7,E01-02,"Crear monorepo, entorno Python y CI offline","## Objetivo
+E01-02,"Crear monorepo, entorno Python y CI offline","## Objetivo
 Crear monorepo, entorno Python y CI offline.
 
 ## Alcance
@@ -137,7 +136,7 @@ E00-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E00-01,MSE-X;offline;research,
-8,E01-03,Construir simulador terrestre mínimo,"## Objetivo
+E01-03,Construir simulador terrestre mínimo,"## Objetivo
 Construir simulador terrestre mínimo.
 
 ## Alcance
@@ -154,7 +153,7 @@ E01-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E01-02,MSE-X;offline;research,
-9,E01-04,Implementar entorno de vuelo separado con dinámica básica,"## Objetivo
+E01-04,Implementar entorno de vuelo separado con dinámica básica,"## Objetivo
 Implementar entorno de vuelo separado con dinámica básica.
 
 ## Alcance
@@ -171,7 +170,7 @@ E01-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E01-03,MSE-X;offline;research,
-10,E01-05,Crear agente aleatorio y heurístico como controles,"## Objetivo
+E01-05,Crear agente aleatorio y heurístico como controles,"## Objetivo
 Crear agente aleatorio y heurístico como controles.
 
 ## Alcance
@@ -188,7 +187,7 @@ E01-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E01-03,MSE-X;offline;research,
-11,E01-06,Crear harness de evaluación y dashboards,"## Objetivo
+E01-06,Crear harness de evaluación y dashboards,"## Objetivo
 Crear harness de evaluación y dashboards.
 
 ## Alcance
@@ -205,7 +204,7 @@ E01-05
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E01-05,MSE-X;offline;research,
-12,E01-07,Validar interfaz Gymnasium o PettingZoo según necesidad,"## Objetivo
+E01-07,Validar interfaz Gymnasium o PettingZoo según necesidad,"## Objetivo
 Validar interfaz Gymnasium o PettingZoo según necesidad.
 
 ## Alcance
@@ -222,7 +221,7 @@ E01-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E01 — Investigación, simulación y línea base",E01-03,MSE-X;offline;research,
-13,E02-01,Definir contrato de observaciones multimodales,"## Objetivo
+E02-01,Definir contrato de observaciones multimodales,"## Objetivo
 Definir contrato de observaciones multimodales.
 
 ## Alcance
@@ -239,7 +238,7 @@ E01-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E02 — Percepción y fusión sensorial,E01-02,MSE-X;offline;research,
-14,E02-02,Implementar IMU y estimación orientación simulada,"## Objetivo
+E02-02,Implementar IMU y estimación orientación simulada,"## Objetivo
 Implementar IMU y estimación orientación simulada.
 
 ## Alcance
@@ -256,7 +255,7 @@ E02-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
-15,E02-03,Implementar visión compacta y encoder visual,"## Objetivo
+E02-03,Implementar visión compacta y encoder visual,"## Objetivo
 Implementar visión compacta y encoder visual.
 
 ## Alcance
@@ -273,7 +272,7 @@ E02-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
-16,E02-04,Implementar oído con uno y dos micrófonos,"## Objetivo
+E02-04,Implementar oído con uno y dos micrófonos,"## Objetivo
 Implementar oído con uno y dos micrófonos.
 
 ## Alcance
@@ -290,7 +289,7 @@ E02-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
-17,E02-05,Diseñar tacto distribuido por zonas,"## Objetivo
+E02-05,Diseñar tacto distribuido por zonas,"## Objetivo
 Diseñar tacto distribuido por zonas.
 
 ## Alcance
@@ -307,7 +306,7 @@ E02-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
-18,E02-06,Evaluar olfato e instrumentación química opcional,"## Objetivo
+E02-06,Evaluar olfato e instrumentación química opcional,"## Objetivo
 Evaluar olfato e instrumentación química opcional.
 
 ## Alcance
@@ -324,7 +323,7 @@ E02-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P2,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
-19,E02-07,Implementar sincronización temporal y fusión,"## Objetivo
+E02-07,Implementar sincronización temporal y fusión,"## Objetivo
 Implementar sincronización temporal y fusión.
 
 ## Alcance
@@ -341,7 +340,7 @@ E02-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-02,MSE-X;offline;research,
-20,E02-08,Prototipar reconocimiento de novedad multisensorial,"## Objetivo
+E02-08,Prototipar reconocimiento de novedad multisensorial,"## Objetivo
 Prototipar reconocimiento de novedad multisensorial.
 
 ## Alcance
@@ -358,7 +357,7 @@ E02-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-03,MSE-X;offline;research,
-21,E03-01,Construir dataset de transiciones con provenance,"## Objetivo
+E03-01,Construir dataset de transiciones con provenance,"## Objetivo
 Construir dataset de transiciones con provenance.
 
 ## Alcance
@@ -375,7 +374,7 @@ E01-06
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E03 — Modelo del mundo, memoria y representación",E01-06,MSE-X;offline;research,
-22,E03-02,Entrenar encoder latente y modelo de dinámica,"## Objetivo
+E03-02,Entrenar encoder latente y modelo de dinámica,"## Objetivo
 Entrenar encoder latente y modelo de dinámica.
 
 ## Alcance
@@ -392,7 +391,7 @@ E03-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-01,MSE-X;offline;research,
-23,E03-03,Añadir memoria recurrente y episódica,"## Objetivo
+E03-03,Añadir memoria recurrente y episódica,"## Objetivo
 Añadir memoria recurrente y episódica.
 
 ## Alcance
@@ -409,7 +408,7 @@ E03-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-02,MSE-X;offline;research,
-24,E03-04,Separar incertidumbre reducible de ruido irreducible,"## Objetivo
+E03-04,Separar incertidumbre reducible de ruido irreducible,"## Objetivo
 Separar incertidumbre reducible de ruido irreducible.
 
 ## Alcance
@@ -426,7 +425,7 @@ E03-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-02,MSE-X;offline;research,
-25,E03-05,Implementar planificación imaginada de horizonte corto,"## Objetivo
+E03-05,Implementar planificación imaginada de horizonte corto,"## Objetivo
 Implementar planificación imaginada de horizonte corto.
 
 ## Alcance
@@ -443,7 +442,7 @@ E03-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-02,MSE-X;offline;research,
-26,E03-06,Evaluar generalización fuera de distribución,"## Objetivo
+E03-06,Evaluar generalización fuera de distribución,"## Objetivo
 Evaluar generalización fuera de distribución.
 
 ## Alcance
@@ -460,7 +459,7 @@ E03-05
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-05,MSE-X;offline;research,
-27,E04-01,Definir espacio de metas aprendidas y generador,"## Objetivo
+E04-01,Definir espacio de metas aprendidas y generador,"## Objetivo
 Definir espacio de metas aprendidas y generador.
 
 ## Alcance
@@ -477,7 +476,7 @@ E03-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E03-02,MSE-X;offline;research,
-28,E04-02,Implementar selección por progreso de competencia,"## Objetivo
+E04-02,Implementar selección por progreso de competencia,"## Objetivo
 Implementar selección por progreso de competencia.
 
 ## Alcance
@@ -494,7 +493,7 @@ E04-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-01,MSE-X;offline;research,
-29,E04-03,Aprender habilidades condicionadas por meta,"## Objetivo
+E04-03,Aprender habilidades condicionadas por meta,"## Objetivo
 Aprender habilidades condicionadas por meta.
 
 ## Alcance
@@ -511,7 +510,7 @@ E04-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-02,MSE-X;offline;research,
-30,E04-04,Descubrir habilidades diversas sin etiquetas humanas,"## Objetivo
+E04-04,Descubrir habilidades diversas sin etiquetas humanas,"## Objetivo
 Descubrir habilidades diversas sin etiquetas humanas.
 
 ## Alcance
@@ -528,7 +527,7 @@ E04-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-03,MSE-X;offline;research,
-31,E04-05,Implementar repertorio y reutilización de habilidades,"## Objetivo
+E04-05,Implementar repertorio y reutilización de habilidades,"## Objetivo
 Implementar repertorio y reutilización de habilidades.
 
 ## Alcance
@@ -545,7 +544,7 @@ E04-04
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-04,MSE-X;offline;research,
-32,E04-06,Implementar exploración estocástica calibrada,"## Objetivo
+E04-06,Implementar exploración estocástica calibrada,"## Objetivo
 Implementar exploración estocástica calibrada.
 
 ## Alcance
@@ -562,7 +561,7 @@ E04-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-03,MSE-X;offline;research,
-33,E04-07,"Hacer ablations: sin memoria, sin metas, sin progreso","## Objetivo
+E04-07,"Hacer ablations: sin memoria, sin metas, sin progreso","## Objetivo
 Hacer ablations: sin memoria, sin metas, sin progreso.
 
 ## Alcance
@@ -579,7 +578,7 @@ E04-05
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-05,MSE-X;offline;research,
-34,E04-08,Evaluar crecimiento de competencias en el tiempo,"## Objetivo
+E04-08,Evaluar crecimiento de competencias en el tiempo,"## Objetivo
 Evaluar crecimiento de competencias en el tiempo.
 
 ## Alcance
@@ -596,9 +595,8 @@ E04-07
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-07,MSE-X;offline;research,
-35,E05-01,"Presupuesto de masa, potencia y centro de gravedad","## Objetivo
+E05-01,"Presupuesto de masa, potencia y centro de gravedad","## Objetivo
 Presupuesto de masa, potencia y centro de gravedad.
-
 ## Alcance
 Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
 
@@ -613,7 +611,7 @@ E01-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E01-01,MSE-X;offline;research,
-36,E05-02,Seleccionar tracción terrestre mediante prototipos A/B,"## Objetivo
+E05-02,Seleccionar tracción terrestre mediante prototipos A/B,"## Objetivo
 Seleccionar tracción terrestre mediante prototipos A/B.
 
 ## Alcance
@@ -630,7 +628,7 @@ E05-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-01,MSE-X;offline;research,
-37,E05-03,Diseñar CAD modular paramétrico para Ender 3 V3,"## Objetivo
+E05-03,Diseñar CAD modular paramétrico para Ender 3 V3,"## Objetivo
 Diseñar CAD modular paramétrico para Ender 3 V3.
 
 ## Alcance
@@ -647,7 +645,7 @@ E05-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-02,MSE-X;offline;research,
-38,E05-04,Diseñar piezas PETG/TPU y ensayos mecánicos,"## Objetivo
+E05-04,Diseñar piezas PETG/TPU y ensayos mecánicos,"## Objetivo
 Diseñar piezas PETG/TPU y ensayos mecánicos.
 
 ## Alcance
@@ -664,7 +662,7 @@ E05-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-03,MSE-X;offline;research,
-39,E05-05,Montar tren terrestre con odometría,"## Objetivo
+E05-05,Montar tren terrestre con odometría,"## Objetivo
 Montar tren terrestre con odometría.
 
 ## Alcance
@@ -681,7 +679,7 @@ E00-04,E05-04
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,"E00-04,E05-04",MSE-X;offline;research,
-40,E05-06,Evaluar batería y distribución eléctrica,"## Objetivo
+E05-06,Evaluar batería y distribución eléctrica,"## Objetivo
 Evaluar batería y distribución eléctrica.
 
 ## Alcance
@@ -698,7 +696,7 @@ E05-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-01,MSE-X;offline;research,
-41,E05-07,Validar desplazamiento terrestre autónomo aislado,"## Objetivo
+E05-07,Validar desplazamiento terrestre autónomo aislado,"## Objetivo
 Validar desplazamiento terrestre autónomo aislado.
 
 ## Alcance
@@ -715,7 +713,7 @@ E05-05
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-05,MSE-X;offline;research,
-42,E06-01,Estimar empuje real y margen de sustentación,"## Objetivo
+E06-01,Estimar empuje real y margen de sustentación,"## Objetivo
 Estimar empuje real y margen de sustentación.
 
 ## Alcance
@@ -732,7 +730,7 @@ E05-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E06 — Subsistema de vuelo y transición híbrida,E05-01,MSE-X;offline;research,
-43,E06-02,Seleccionar controladora de vuelo local y propulsión protegida,"## Objetivo
+E06-02,Seleccionar controladora de vuelo local y propulsión protegida,"## Objetivo
 Seleccionar controladora de vuelo local y propulsión protegida.
 
 ## Alcance
@@ -749,7 +747,7 @@ E06-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E06 — Subsistema de vuelo y transición híbrida,E06-01,MSE-X;offline;research,
-44,E06-03,Ensayar motores en banco con instrumentación,"## Objetivo
+E06-03,Ensayar motores en banco con instrumentación,"## Objetivo
 Ensayar motores en banco con instrumentación.
 
 ## Alcance
@@ -766,7 +764,7 @@ E00-06,E06-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E06 — Subsistema de vuelo y transición híbrida,"E00-06,E06-02",MSE-X;offline;research,
-45,E06-04,Implementar estimación de altura y aterrizaje,"## Objetivo
+E06-04,Implementar estimación de altura y aterrizaje,"## Objetivo
 Implementar estimación de altura y aterrizaje.
 
 ## Alcance
@@ -783,7 +781,7 @@ E06-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E06 — Subsistema de vuelo y transición híbrida,E06-02,MSE-X;offline;research,
-46,E06-05,Lograr vuelo estacionario supervisado de plataforma dedicada,"## Objetivo
+E06-05,Lograr vuelo estacionario supervisado de plataforma dedicada,"## Objetivo
 Lograr vuelo estacionario supervisado de plataforma dedicada.
 
 ## Alcance
@@ -800,7 +798,7 @@ E06-03,E06-04
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E06 — Subsistema de vuelo y transición híbrida,"E06-03,E06-04",MSE-X;offline;research,
-47,E06-06,Diseñar transición rodar–despegar–aterrizar,"## Objetivo
+E06-06,Diseñar transición rodar–despegar–aterrizar,"## Objetivo
 Diseñar transición rodar–despegar–aterrizar.
 
 ## Alcance
@@ -817,7 +815,7 @@ E05-07,E06-05
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E06 — Subsistema de vuelo y transición híbrida,"E05-07,E06-05",MSE-X;offline;research,
-48,E06-07,Habilitar interfaz de acciones híbridas de alto nivel,"## Objetivo
+E06-07,Habilitar interfaz de acciones híbridas de alto nivel,"## Objetivo
 Habilitar interfaz de acciones híbridas de alto nivel.
 
 ## Alcance
@@ -834,7 +832,7 @@ E06-06
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E06 — Subsistema de vuelo y transición híbrida,E06-06,MSE-X;offline;research,
-49,E06-08,Evaluar aterrizaje en superficies y fallos,"## Objetivo
+E06-08,Evaluar aterrizaje en superficies y fallos,"## Objetivo
 Evaluar aterrizaje en superficies y fallos.
 
 ## Alcance
@@ -851,7 +849,7 @@ E06-06
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E06 — Subsistema de vuelo y transición híbrida,E06-06,MSE-X;offline;research,
-50,E07-01,Diseñar contratos entre cerebro y controladores,"## Objetivo
+E07-01,Diseñar contratos entre cerebro y controladores,"## Objetivo
 Diseñar contratos entre cerebro y controladores.
 
 ## Alcance
@@ -868,7 +866,7 @@ E00-04,E06-07
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E00-04,E06-07",MSE-X;offline;research,
-51,E07-02,Desplegar inferencia 100% local,"## Objetivo
+E07-02,Desplegar inferencia 100% local,"## Objetivo
 Desplegar inferencia 100% local.
 
 ## Alcance
@@ -885,7 +883,7 @@ E00-05,E07-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E00-05,E07-01",MSE-X;offline;research,
-52,E07-03,Calibrar transferencia sim-to-real,"## Objetivo
+E07-03,Calibrar transferencia sim-to-real,"## Objetivo
 Calibrar transferencia sim-to-real.
 
 ## Alcance
@@ -902,7 +900,7 @@ E05-07,E03-06
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E05-07,E03-06",MSE-X;offline;research,
-53,E07-04,Probar decisiones terrestres autónomas con supervisor,"## Objetivo
+E07-04,Probar decisiones terrestres autónomas con supervisor,"## Objetivo
 Probar decisiones terrestres autónomas con supervisor.
 
 ## Alcance
@@ -919,7 +917,7 @@ E04-08,E07-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E04-08,E07-02",MSE-X;offline;research,
-54,E07-05,Introducir elección tierra–aire bajo restricciones,"## Objetivo
+E07-05,Introducir elección tierra–aire bajo restricciones,"## Objetivo
 Introducir elección tierra–aire bajo restricciones.
 
 ## Alcance
@@ -936,7 +934,7 @@ E06-08,E07-04
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E06-08,E07-04",MSE-X;offline;research,
-55,E07-06,Aprendizaje incremental con políticas candidatas,"## Objetivo
+E07-06,Aprendizaje incremental con políticas candidatas,"## Objetivo
 Aprendizaje incremental con políticas candidatas.
 
 ## Alcance
@@ -953,7 +951,7 @@ E07-04
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,E07-04,MSE-X;offline;research,
-56,E07-07,Gestionar fallo sensorial y apagado seguro,"## Objetivo
+E07-07,Gestionar fallo sensorial y apagado seguro,"## Objetivo
 Gestionar fallo sensorial y apagado seguro.
 
 ## Alcance
@@ -970,7 +968,7 @@ E07-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,E07-01,MSE-X;offline;research,
-57,E08-01,Diseñar formatos de memoria y telemetría local,"## Objetivo
+E08-01,Diseñar formatos de memoria y telemetría local,"## Objetivo
 Diseñar formatos de memoria y telemetría local.
 
 ## Alcance
@@ -987,7 +985,7 @@ E03-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E08 — Persistencia, operación offline y trazabilidad",E03-03,MSE-X;offline;research,
-58,E08-02,Habilitar diagnóstico por USB sin red,"## Objetivo
+E08-02,Habilitar diagnóstico por USB sin red,"## Objetivo
 Habilitar diagnóstico por USB sin red.
 
 ## Alcance
@@ -1004,7 +1002,7 @@ E07-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E08 — Persistencia, operación offline y trazabilidad",E07-02,MSE-X;offline;research,
-59,E08-03,Implementar boot seguro y recuperación tras apagado,"## Objetivo
+E08-03,Implementar boot seguro y recuperación tras apagado,"## Objetivo
 Implementar boot seguro y recuperación tras apagado.
 
 ## Alcance
@@ -1021,7 +1019,7 @@ E00-04,E08-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E08 — Persistencia, operación offline y trazabilidad","E00-04,E08-01",MSE-X;offline;research,
-60,E08-04,Medir consumo por estados físicos y vida útil,"## Objetivo
+E08-04,Medir consumo por estados físicos y vida útil,"## Objetivo
 Medir consumo por estados físicos y vida útil.
 
 ## Alcance
@@ -1038,7 +1036,7 @@ E05-06,E06-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E08 — Persistencia, operación offline y trazabilidad","E05-06,E06-03",MSE-X;offline;research,
-61,E08-05,"Diseñar mantenimiento, recambios y actualización de firmware","## Objetivo
+E08-05,"Diseñar mantenimiento, recambios y actualización de firmware","## Objetivo
 Diseñar mantenimiento, recambios y actualización de firmware.
 
 ## Alcance
@@ -1055,7 +1053,7 @@ E08-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P2,Backlog,"E08 — Persistencia, operación offline y trazabilidad",E08-02,MSE-X;offline;research,
-62,E09-01,Diseñar benchmark de metas y novedades no vistas,"## Objetivo
+E09-01,Diseñar benchmark de metas y novedades no vistas,"## Objetivo
 Diseñar benchmark de metas y novedades no vistas.
 
 ## Alcance
@@ -1072,7 +1070,7 @@ E04-08
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E09 — Validación científica, documentación y lanzamiento",E04-08,MSE-X;offline;research,
-63,E09-02,Correr matriz de experimentos repetidos,"## Objetivo
+E09-02,Correr matriz de experimentos repetidos,"## Objetivo
 Correr matriz de experimentos repetidos.
 
 ## Alcance
@@ -1089,7 +1087,7 @@ E09-01
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E09 — Validación científica, documentación y lanzamiento",E09-01,MSE-X;offline;research,
-64,E09-03,Comparar contra baselines y ablaciones,"## Objetivo
+E09-03,Comparar contra baselines y ablaciones,"## Objetivo
 Comparar contra baselines y ablaciones.
 
 ## Alcance
@@ -1106,7 +1104,7 @@ E09-02,E04-07
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E09 — Validación científica, documentación y lanzamiento","E09-02,E04-07",MSE-X;offline;research,
-65,E09-04,Prueba de autonomía sin red y privacidad,"## Objetivo
+E09-04,Prueba de autonomía sin red y privacidad,"## Objetivo
 Prueba de autonomía sin red y privacidad.
 
 ## Alcance
@@ -1123,7 +1121,7 @@ E07-02
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E09 — Validación científica, documentación y lanzamiento",E07-02,MSE-X;offline;research,
-66,E09-05,Demostración física por hitos verificables,"## Objetivo
+E09-05,Demostración física por hitos verificables,"## Objetivo
 Demostración física por hitos verificables.
 
 ## Alcance
@@ -1140,7 +1138,7 @@ E07-05,E09-03
 
 ## Definición de terminado
 Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E09 — Validación científica, documentación y lanzamiento","E07-05,E09-03",MSE-X;offline;research,
-67,E09-06,Publicar documentación reproducible de CAD y código,"## Objetivo
+E09-06,Publicar documentación reproducible de CAD y código,"## Objetivo
 Publicar documentación reproducible de CAD y código.
 
 ## Alcance
