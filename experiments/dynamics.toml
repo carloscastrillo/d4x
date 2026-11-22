@@ -1,0 +1,2 @@
+dataset_manifest_sha256 = "6e78802d352dd6f69ea139afdd887092dcf00ed9c3919f70c1c25c3380092d69"
+alphas = [0.000001, 0.001, 0.1, 1.0, 10.0]
