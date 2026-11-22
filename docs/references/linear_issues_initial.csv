@@ -1,0 +1,1159 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: linear_issues.csv>
+index,ID,Title,Description,Priority,Status,Epic,Dependencies,Labels,Estimate
+0,E00-01,"Concretar requisitos, exclusiones y restricciones","## Objetivo
+Concretar requisitos, exclusiones y restricciones.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Documento de requisitos versionado; autonomía sin red comprobada; no se presupone conciencia ni aprendizaje sin inductive bias.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+Ninguna
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,,MSE-X;offline;research,
+1,E00-02,Definir métricas y experimentos reproducibles,"## Objetivo
+Definir métricas y experimentos reproducibles.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Protocolo con seeds, baselines, datasets, ablations y métricas con intervalos de confianza.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-01,MSE-X;offline;research,
+2,E00-03,Análisis de riesgos FMEA y protocolo de pruebas,"## Objetivo
+Análisis de riesgos FMEA y protocolo de pruebas.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- FMEA por colisiones, hélices, batería, incendio, caída, pérdida de localización y parada; responsables de mitigación.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-01,MSE-X;offline;research,
+3,E00-04,Diseñar corte físico y watchdog independiente,"## Objetivo
+Diseñar corte físico y watchdog independiente.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- E-stop probado que detiene propulsión; watchdog independiente impide movimiento ante pérdida de control.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-03,MSE-X;offline;research,
+4,E00-05,Definir política de privacidad y desconexión total,"## Objetivo
+Definir política de privacidad y desconexión total.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- No hay radio activa en operación; inspección de tráfico y revisión de dependencias; datos solo locales.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-01,MSE-X;offline;research,
+5,E00-06,Diseñar pruebas en banco con hélices retiradas,"## Objetivo
+Diseñar pruebas en banco con hélices retiradas.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Procedimiento de montaje y pruebas, jaulas y equipo de protección; no primer vuelo cerca de personas o mascotas.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E00 — Gobierno técnico y seguridad,E00-03,MSE-X;offline;research,
+6,E01-01,"Comparar locomoción: ruedas, whegs, orugas y híbrido","## Objetivo
+Comparar locomoción: ruedas, whegs, orugas y híbrido.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Matriz de masa, consumo, complejidad, resistencia a golpes, capacidad de vuelo y transición.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E00-01,MSE-X;offline;research,
+7,E01-02,"Crear monorepo, entorno Python y CI offline","## Objetivo
+Crear monorepo, entorno Python y CI offline.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Tests, lint, tipado, lockfiles, dataset sintético, ejecución sin internet.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E00-01,MSE-X;offline;research,
+8,E01-03,Construir simulador terrestre mínimo,"## Objetivo
+Construir simulador terrestre mínimo.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Modelo diferencial, obstáculos, sensor de distancia, energía y visualizador de episodios.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E01-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E01-02,MSE-X;offline;research,
+9,E01-04,Implementar entorno de vuelo separado con dinámica básica,"## Objetivo
+Implementar entorno de vuelo separado con dinámica básica.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Gravedad, empuje, orientación, saturación de control, aterrizaje y perturbaciones simuladas.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E01-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E01-03,MSE-X;offline;research,
+10,E01-05,Crear agente aleatorio y heurístico como controles,"## Objetivo
+Crear agente aleatorio y heurístico como controles.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Dos baselines repetibles con logs de trayectorias y energía.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E01-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E01-03,MSE-X;offline;research,
+11,E01-06,Crear harness de evaluación y dashboards,"## Objetivo
+Crear harness de evaluación y dashboards.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Métricas por episodio, cobertura, choques, consumo, repetibilidad y exportación CSV/Parquet.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E01-05
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E01 — Investigación, simulación y línea base",E01-05,MSE-X;offline;research,
+12,E01-07,Validar interfaz Gymnasium o PettingZoo según necesidad,"## Objetivo
+Validar interfaz Gymnasium o PettingZoo según necesidad.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- API reset/step, espacios observación/acción definidos y tests de invariantes.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E01-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E01 — Investigación, simulación y línea base",E01-03,MSE-X;offline;research,
+13,E02-01,Definir contrato de observaciones multimodales,"## Objetivo
+Definir contrato de observaciones multimodales.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Esquema versionado con timestamps, máscaras de datos ausentes, calibraciones y confianza.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E01-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E02 — Percepción y fusión sensorial,E01-02,MSE-X;offline;research,
+14,E02-02,Implementar IMU y estimación orientación simulada,"## Objetivo
+Implementar IMU y estimación orientación simulada.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Modelo de ruido/sesgo y test contra ground truth.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E02-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
+15,E02-03,Implementar visión compacta y encoder visual,"## Objetivo
+Implementar visión compacta y encoder visual.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Encoder produce embeddings comparables, mide latencia y consumo; sin APIs cloud.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E02-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
+16,E02-04,Implementar oído con uno y dos micrófonos,"## Objetivo
+Implementar oído con uno y dos micrófonos.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Detección de eventos acústicos offline; localización solo si geometría/SNR lo permiten.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E02-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
+17,E02-05,Diseñar tacto distribuido por zonas,"## Objetivo
+Diseñar tacto distribuido por zonas.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Prototipo FSR/capacitivo, mapas de contacto y calibración de presión.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E02-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
+18,E02-06,Evaluar olfato e instrumentación química opcional,"## Objetivo
+Evaluar olfato e instrumentación química opcional.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Informe de límites, deriva, contaminación por hélices y coste masa/potencia; go/no-go.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E02-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P2,Backlog,E02 — Percepción y fusión sensorial,E02-01,MSE-X;offline;research,
+19,E02-07,Implementar sincronización temporal y fusión,"## Objetivo
+Implementar sincronización temporal y fusión.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Observaciones estables, desfases medidos, gestión explícita de sensores caídos.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E02-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-02,MSE-X;offline;research,
+20,E02-08,Prototipar reconocimiento de novedad multisensorial,"## Objetivo
+Prototipar reconocimiento de novedad multisensorial.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Métricas de falsos positivos ante ruido estático, luces y sonido de hélices.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E02-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E02 — Percepción y fusión sensorial,E02-03,MSE-X;offline;research,
+21,E03-01,Construir dataset de transiciones con provenance,"## Objetivo
+Construir dataset de transiciones con provenance.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Registro (o_t,a_t,o_t+1,done,metadata), versión y seeds.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E01-06
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E03 — Modelo del mundo, memoria y representación",E01-06,MSE-X;offline;research,
+22,E03-02,Entrenar encoder latente y modelo de dinámica,"## Objetivo
+Entrenar encoder latente y modelo de dinámica.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Predicción de siguiente estado y incertidumbre calibradas en holdout.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E03-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-01,MSE-X;offline;research,
+23,E03-03,Añadir memoria recurrente y episódica,"## Objetivo
+Añadir memoria recurrente y episódica.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Persistencia, recuperación contextual, límite de almacenamiento y pruebas de corrupción.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E03-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-02,MSE-X;offline;research,
+24,E03-04,Separar incertidumbre reducible de ruido irreducible,"## Objetivo
+Separar incertidumbre reducible de ruido irreducible.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Prueba no-observabilidad y ruido estocástico: no recompensa bucles de ruido.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E03-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-02,MSE-X;offline;research,
+25,E03-05,Implementar planificación imaginada de horizonte corto,"## Objetivo
+Implementar planificación imaginada de horizonte corto.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Rollouts consistentes con la realidad simulada; fallback ante incertidumbre elevada.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E03-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-02,MSE-X;offline;research,
+26,E03-06,Evaluar generalización fuera de distribución,"## Objetivo
+Evaluar generalización fuera de distribución.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Escenas no vistas, texturas, perturbaciones de sensores y nuevos obstáculos.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E03-05
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E03 — Modelo del mundo, memoria y representación",E03-05,MSE-X;offline;research,
+27,E04-01,Definir espacio de metas aprendidas y generador,"## Objetivo
+Definir espacio de metas aprendidas y generador.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Metas como estados latentes alcanzables, sin taxonomía fija de conductas.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E03-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E03-02,MSE-X;offline;research,
+28,E04-02,Implementar selección por progreso de competencia,"## Objetivo
+Implementar selección por progreso de competencia.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Aprendizaje intrínseco basado en mejora y no mero error absoluto.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-01,MSE-X;offline;research,
+29,E04-03,Aprender habilidades condicionadas por meta,"## Objetivo
+Aprender habilidades condicionadas por meta.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Política goal-conditioned supera random en metas retenidas.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-02,MSE-X;offline;research,
+30,E04-04,Descubrir habilidades diversas sin etiquetas humanas,"## Objetivo
+Descubrir habilidades diversas sin etiquetas humanas.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Métrica de diversidad conductual y cobertura de outcomes; test contra colapso de modos.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-03,MSE-X;offline;research,
+31,E04-05,Implementar repertorio y reutilización de habilidades,"## Objetivo
+Implementar repertorio y reutilización de habilidades.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Habilidad aprendida acelera metas nuevas en entornos test.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-04
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-04,MSE-X;offline;research,
+32,E04-06,Implementar exploración estocástica calibrada,"## Objetivo
+Implementar exploración estocástica calibrada.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Semillas reproducibles; entropía bajo control; sin erraticidad física insegura.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-03,MSE-X;offline;research,
+33,E04-07,"Hacer ablations: sin memoria, sin metas, sin progreso","## Objetivo
+Hacer ablations: sin memoria, sin metas, sin progreso.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Informe comparativo con resultados y errores, no solo vídeos.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-05
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-05,MSE-X;offline;research,
+34,E04-08,Evaluar crecimiento de competencias en el tiempo,"## Objetivo
+Evaluar crecimiento de competencias en el tiempo.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Curvas de éxito en metas auto-generadas y metas retenidas; repeticiones ≥5 seeds.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-07
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E04 — Autotelia, descubrimiento de metas y habilidades",E04-07,MSE-X;offline;research,
+35,E05-01,"Presupuesto de masa, potencia y centro de gravedad","## Objetivo
+Presupuesto de masa, potencia y centro de gravedad.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Mass budget con márgenes y thrust-to-weight esperado; no compra antes de validar factibilidad.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E01-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E01-01,MSE-X;offline;research,
+36,E05-02,Seleccionar tracción terrestre mediante prototipos A/B,"## Objetivo
+Seleccionar tracción terrestre mediante prototipos A/B.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Comparativa de dos prototipos en suelo y obstáculos sin vuelo.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-01,MSE-X;offline;research,
+37,E05-03,Diseñar CAD modular paramétrico para Ender 3 V3,"## Objetivo
+Diseñar CAD modular paramétrico para Ender 3 V3.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- STEP/STL versionados; tolerancias, acceso a electrónica, reparación sencilla.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-02,MSE-X;offline;research,
+38,E05-04,Diseñar piezas PETG/TPU y ensayos mecánicos,"## Objetivo
+Diseñar piezas PETG/TPU y ensayos mecánicos.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Ensayos impacto/temperatura/rigidez y masa real registrada.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-03,MSE-X;offline;research,
+39,E05-05,Montar tren terrestre con odometría,"## Objetivo
+Montar tren terrestre con odometría.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Movimiento controlado, radio giro y consumo medido; E-stop activo.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-04,E05-04
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,"E00-04,E05-04",MSE-X;offline;research,
+40,E05-06,Evaluar batería y distribución eléctrica,"## Objetivo
+Evaluar batería y distribución eléctrica.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- BMS/charger compatibles, fusibles/protección, cableado, brownouts, registro de potencia.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-01,MSE-X;offline;research,
+41,E05-07,Validar desplazamiento terrestre autónomo aislado,"## Objetivo
+Validar desplazamiento terrestre autónomo aislado.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- 100 recorridos de laboratorio sin choques graves ni fallos críticos.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-05
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E05 — Cuerpo terrestre y diseño para fabricación,E05-05,MSE-X;offline;research,
+42,E06-01,Estimar empuje real y margen de sustentación,"## Objetivo
+Estimar empuje real y margen de sustentación.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Peso medido, empuje por motor, curva de consumo y margen documentado; no volar si insuficiente.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E06 — Subsistema de vuelo y transición híbrida,E05-01,MSE-X;offline;research,
+43,E06-02,Seleccionar controladora de vuelo local y propulsión protegida,"## Objetivo
+Seleccionar controladora de vuelo local y propulsión protegida.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Compatible con sensores, kill switch, sin dependencia de nube y propguards cerrados.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E06-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E06 — Subsistema de vuelo y transición híbrida,E06-01,MSE-X;offline;research,
+44,E06-03,Ensayar motores en banco con instrumentación,"## Objetivo
+Ensayar motores en banco con instrumentación.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Empuje, vibración, corriente, temperatura y ruido, en instalación contenida.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-06,E06-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E06 — Subsistema de vuelo y transición híbrida,"E00-06,E06-02",MSE-X;offline;research,
+45,E06-04,Implementar estimación de altura y aterrizaje,"## Objetivo
+Implementar estimación de altura y aterrizaje.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Sensores de flujo óptico/ToF con límites documentados por superficie e iluminación.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E06-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E06 — Subsistema de vuelo y transición híbrida,E06-02,MSE-X;offline;research,
+46,E06-05,Lograr vuelo estacionario supervisado de plataforma dedicada,"## Objetivo
+Lograr vuelo estacionario supervisado de plataforma dedicada.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Ensayos incrementales en zona cerrada con control externo y corte independiente.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E06-03,E06-04
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E06 — Subsistema de vuelo y transición híbrida,"E06-03,E06-04",MSE-X;offline;research,
+47,E06-06,Diseñar transición rodar–despegar–aterrizar,"## Objetivo
+Diseñar transición rodar–despegar–aterrizar.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Secuencia supervisada y segura demostrada antes de delegar decisiones.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-07,E06-05
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E06 — Subsistema de vuelo y transición híbrida,"E05-07,E06-05",MSE-X;offline;research,
+48,E06-07,Habilitar interfaz de acciones híbridas de alto nivel,"## Objetivo
+Habilitar interfaz de acciones híbridas de alto nivel.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- La política emite objetivos de velocidad/posición; controladores estabilizan el cuerpo.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E06-06
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E06 — Subsistema de vuelo y transición híbrida,E06-06,MSE-X;offline;research,
+49,E06-08,Evaluar aterrizaje en superficies y fallos,"## Objetivo
+Evaluar aterrizaje en superficies y fallos.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Casos de fallos de sensores, batería baja, no-home, suelo inclinado.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E06-06
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E06 — Subsistema de vuelo y transición híbrida,E06-06,MSE-X;offline;research,
+50,E07-01,Diseñar contratos entre cerebro y controladores,"## Objetivo
+Diseñar contratos entre cerebro y controladores.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Interfaces tipadas, límites de latencia, watchdog, secuencias y timeouts.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-04,E06-07
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E00-04,E06-07",MSE-X;offline;research,
+51,E07-02,Desplegar inferencia 100% local,"## Objetivo
+Desplegar inferencia 100% local.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Prueba de arranque y funcionamiento en red físicamente desconectada.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-05,E07-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E00-05,E07-01",MSE-X;offline;research,
+52,E07-03,Calibrar transferencia sim-to-real,"## Objetivo
+Calibrar transferencia sim-to-real.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Randomización y diferencias dinámicas medidas; no activar vuelo autónomo inicialmente.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-07,E03-06
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E05-07,E03-06",MSE-X;offline;research,
+53,E07-04,Probar decisiones terrestres autónomas con supervisor,"## Objetivo
+Probar decisiones terrestres autónomas con supervisor.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Explora sin rutas precodificadas, registra decisiones, sin violaciones de guardrails.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-08,E07-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E04-08,E07-02",MSE-X;offline;research,
+54,E07-05,Introducir elección tierra–aire bajo restricciones,"## Objetivo
+Introducir elección tierra–aire bajo restricciones.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- A/B frente a heurística con costes de batería, riesgo y éxito; sin reglas de modo impuestas a política.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E06-08,E07-04
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,"E06-08,E07-04",MSE-X;offline;research,
+55,E07-06,Aprendizaje incremental con políticas candidatas,"## Objetivo
+Aprendizaje incremental con políticas candidatas.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Actualización reversible; shadow evaluation, rollback, replay y aprobación de cambios físicos.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E07-04
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,E07-04,MSE-X;offline;research,
+56,E07-07,Gestionar fallo sensorial y apagado seguro,"## Objetivo
+Gestionar fallo sensorial y apagado seguro.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Inyección de fallos, degradación controlada y aterrizaje/frenado seguro.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E07-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,E07 — Embodied agent y aprendizaje seguro en robot,E07-01,MSE-X;offline;research,
+57,E08-01,Diseñar formatos de memoria y telemetría local,"## Objetivo
+Diseñar formatos de memoria y telemetría local.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Formato versionado, quotas, checkpoints y migraciones.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E03-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E08 — Persistencia, operación offline y trazabilidad",E03-03,MSE-X;offline;research,
+58,E08-02,Habilitar diagnóstico por USB sin red,"## Objetivo
+Habilitar diagnóstico por USB sin red.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- CLI para exportar logs, visualizar estado y actualizar modelos con checksum.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E07-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E08 — Persistencia, operación offline y trazabilidad",E07-02,MSE-X;offline;research,
+59,E08-03,Implementar boot seguro y recuperación tras apagado,"## Objetivo
+Implementar boot seguro y recuperación tras apagado.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- No movimiento no solicitado al arrancar; corrupción de estado recuperable.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E00-04,E08-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E08 — Persistencia, operación offline y trazabilidad","E00-04,E08-01",MSE-X;offline;research,
+60,E08-04,Medir consumo por estados físicos y vida útil,"## Objetivo
+Medir consumo por estados físicos y vida útil.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Wh por m de desplazamiento y Wh por m vertical; curva de autonomía real.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E05-06,E06-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E08 — Persistencia, operación offline y trazabilidad","E05-06,E06-03",MSE-X;offline;research,
+61,E08-05,"Diseñar mantenimiento, recambios y actualización de firmware","## Objetivo
+Diseñar mantenimiento, recambios y actualización de firmware.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Manual de mantenimiento, calibración, sustitución de hélices/ruedas, versiones.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E08-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P2,Backlog,"E08 — Persistencia, operación offline y trazabilidad",E08-02,MSE-X;offline;research,
+62,E09-01,Diseñar benchmark de metas y novedades no vistas,"## Objetivo
+Diseñar benchmark de metas y novedades no vistas.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Holdout procedimental, experiencias no vistas, errores identificados.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E04-08
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E09 — Validación científica, documentación y lanzamiento",E04-08,MSE-X;offline;research,
+63,E09-02,Correr matriz de experimentos repetidos,"## Objetivo
+Correr matriz de experimentos repetidos.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- ≥5 semillas por configuración; reporte varianza y limitaciones.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E09-01
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E09 — Validación científica, documentación y lanzamiento",E09-01,MSE-X;offline;research,
+64,E09-03,Comparar contra baselines y ablaciones,"## Objetivo
+Comparar contra baselines y ablaciones.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Curvas de aprendizaje, eficiencia energética, tasa de éxito, seguridad.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E09-02,E04-07
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E09 — Validación científica, documentación y lanzamiento","E09-02,E04-07",MSE-X;offline;research,
+65,E09-04,Prueba de autonomía sin red y privacidad,"## Objetivo
+Prueba de autonomía sin red y privacidad.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- No comunicaciones externas, ningún requisito cloud; radio físicamente deshabilitada.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E07-02
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P0,Backlog,"E09 — Validación científica, documentación y lanzamiento",E07-02,MSE-X;offline;research,
+66,E09-05,Demostración física por hitos verificables,"## Objetivo
+Demostración física por hitos verificables.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- Vídeos y logs sincronizados de observación, decisión, acción y resultado.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E07-05,E09-03
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P1,Backlog,"E09 — Validación científica, documentación y lanzamiento","E07-05,E09-03",MSE-X;offline;research,
+67,E09-06,Publicar documentación reproducible de CAD y código,"## Objetivo
+Publicar documentación reproducible de CAD y código.
+
+## Alcance
+Implementar y documentar una solución reproducible en el contexto de MSE-X. Priorizar funcionamiento completamente offline, trazabilidad, bajo peso y seguridad física.
+
+## Criterios de aceptación
+- README, BOM, pinouts, diagramas, datasets de ejemplo y licencias revisadas.
+- Tests automatizados o procedimiento de ensayo registrado.
+- Evidencia en logs, archivos o vídeo cuando corresponda.
+- Límites y decisiones explícitamente documentados.
+
+## Dependencias
+E09-05
+
+## Definición de terminado
+Código/CAD versionado, revisión de resultados, riesgos actualizados y una demostración reproducible.",P2,Backlog,"E09 — Validación científica, documentación y lanzamiento",E09-05,MSE-X;offline;research,
