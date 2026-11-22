@@ -77,3 +77,30 @@ This document records **verified progress**, not a speculative transcript. Entri
   heuristic unchanged at 20.9722%, 0 and 51.6500 J (synthetic).
 - No learning, held-out claim or hardware work. Next slice adds the Gymnasium
   contract and split/provenance dataset, dependent on this reviewed baseline.
+
+## 2026-11-22 — Session 02: Gymnasium and scene-disjoint dataset
+- TRA-43 / TRA-52: prepared on `tra-43-gym-dataset`, stacked on reviewed baseline
+  `db2ab78` / PR #1. Existing Linear blockers retained, both issues In Progress;
+  this branch does not declare upstream acceptance or close any physical gate.
+- Added a thin Gymnasium adapter: normalized five-value sensor observations,
+  two wheel actions, deterministic seeding, terminal/truncated flags and neutral
+  reward. Official checker passes; no Gym rendering/registration or RL learner.
+- Added dataset build/verify commands reusing the baseline runner. Frozen split:
+  5 train, 5 validation and 5 test scenes; 30 episodes / 12,000 transitions,
+  4,000 per partition. Same-scene controls remain together. No pose/map truth
+  in learner records, no use of test data for fitting or model selection.
+- Verified scene identities, counts, consecutive transitions, terminal records,
+  JSON strictness and all file checksums. Tests reject corruption, overlap,
+  misplaced scene identity, hidden observation fields and broken lifecycle.
+- Checks: 35 pytest cases passed (10.60 s offline environment), official Gymnasium
+  checker passed, ruff lint/format passed, strict mypy passed (11 files).
+  Full dataset built twice with Python sockets denied and byte-identical output.
+  Cache-only uv sync succeeded with Gymnasium 1.4.0 / NumPy 2.5.5.
+- Actual persisted dataset: `experiments/runs/session-02-dataset/`, 77 files,
+  17,690,802 bytes; plain-Python build and standalone verify both passed.
+  Compact evidence: `experiments/session-02/RESULTS.md` and manifest copy.
+- Decisions and limits: `docs/adr/0002-gymnasium-and-scene-splits.md`; hashes are
+  integrity checks, not signatures. Scene disjointness is not OOD evidence.
+  Neither the new adapter nor the data demonstrate learning or physical safety.
+- Next: review/accept PR #1 and this dependent slice, then TRA-53 dynamics-model
+  baseline with train-only fitting, validation-only selection and frozen test.
