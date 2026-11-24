@@ -38,3 +38,15 @@ addressed with evidence. Existing downstream tasks are not closed automatically.
 Use NumPy already installed. Ridge solves a small regularized linear system
 with [`numpy.linalg.solve`](https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html);
 weights/scales are JSON arrays, avoiding executable pickle artifacts.
+
+## 2026-11-24 reproducibility amendment
+
+The original full-manifest pin included collector/runtime provenance and rejected
+regenerated, byte-identical learner records. The current protocol instead pins
+canonical JSON of SHA-256 file hashes for `dataset.toml`, `train.jsonl`,
+`validation.jsonl` and `test.jsonl`; full verified manifest SHA remains lineage.
+Identity is still byte-level, including config formatting. This changes no
+observations, fit, alpha grid, validation choice or numerical result. Original
+session-03 artifacts and this protocol's first commit remain preserved. The
+follow-up [ADR 0004](0004-latent-and-scene-calibration.md) pre-registers learned
+PCA candidates and genuinely fresh calibration/evaluation scenes.

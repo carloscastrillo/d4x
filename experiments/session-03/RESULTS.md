@@ -1,5 +1,11 @@
 # Session 03 — first fitted sensor-dynamics baseline
 
+> Reproduction update, 2026-11-24: the current command binds byte-level learner
+> data/config content, while retaining collector/runtime manifest lineage. A
+> fresh default dataset rebuild produces the same data and numerical results.
+> The original artifacts below are unchanged historical evidence. See
+> [session 04](../session-04/RESULTS.md) for the new, larger held-out experiment.
+
 2026-11-22, TRA-53 (partial). Protocol committed as `a360d17` before the first
 fit/validation/test run on the frozen session-02 dataset. No post-test tuning.
 
@@ -42,6 +48,12 @@ regeneration uses collection sources `d799d01` and the recorded Python/platform.
 New source files/platforms can change provenance despite identical numerical
 data: a new dataset must use a new explicitly frozen protocol, not silently
 replace this experiment. Compact results are versioned; raw data remain local.
+
+The paragraph above describes the initial full-manifest pin. After the identity
+repair, current-code regeneration is accepted when the learner files and exact
+dataset config bytes match; changed source/runtime provenance is recorded rather
+than treated as changed observations. Actual changed data still require a new
+frozen protocol. Cross-platform bitwise data identity is not promised.
 
 TRA-53 remains In Progress: latent learning, calibrated uncertainty, multi-step
 rollouts, goals and physical validation are pending. Test scenes 3000–3004 have

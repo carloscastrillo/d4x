@@ -1,12 +1,12 @@
-import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from d4x.dataset import build
+from d4x.dataset import build, content_fingerprint
 from d4x.dynamics import Samples, fit, run
+from d4x.experiment import write_json
 
 
 def test_fitted_model_recovers_action_dependent_held_out_dynamics() -> None:
@@ -32,9 +32,9 @@ def test_experiment_is_reproducible_and_bound_to_its_dataset(tmp_path: Path) -> 
     )
     dataset = tmp_path / "dataset"
     build(config, dataset)
-    digest = hashlib.sha256((dataset / "dataset-manifest.json").read_bytes()).hexdigest()
+    digest = content_fingerprint(dataset)
     protocol = tmp_path / "protocol.toml"
-    protocol.write_text(f'dataset_manifest_sha256 = "{digest}"\nalphas = [0.001, 1.0]\n')
+    protocol.write_text(f'dataset_content_sha256 = "{digest}"\nalphas = [0.001, 1.0]\n')
     first, second = tmp_path / "first", tmp_path / "second"
     report = run(dataset, protocol, first)
     run(dataset, protocol, second)
@@ -44,7 +44,26 @@ def test_experiment_is_reproducible_and_bound_to_its_dataset(tmp_path: Path) -> 
     assert set(report["models"]) == {"ridge", "no_action", "persistence"}
     selection = json.loads((first / "selection.json").read_text())
     assert all(value["alpha"] in (0.001, 1.0) for value in selection.values())
-    protocol.write_text('dataset_manifest_sha256 = "wrong"\nalphas = [0.001]\n')
-    with pytest.raises(ValueError, match="frozen manifest"):
+    manifest_path = dataset / "dataset-manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["collector_note"] = "Same data collected with different provenance"
+    write_json(manifest_path, manifest)
+    equivalent = run(dataset, protocol, tmp_path / "equivalent")
+    assert equivalent["models"] == report["models"]
+    assert equivalent["dataset_manifest_sha256"] != report["dataset_manifest_sha256"]
+    assert equivalent["dataset_content_sha256"] == report["dataset_content_sha256"]
+    protocol.write_text('dataset_content_sha256 = "wrong"\nalphas = [0.001]\n')
+    with pytest.raises(ValueError, match="frozen content"):
         run(dataset, protocol, tmp_path / "wrong")
     assert not (tmp_path / "wrong").exists()
+
+
+@pytest.mark.parametrize("name", ["dataset.toml", "train.jsonl", "validation.jsonl", "test.jsonl"])
+def test_content_identity_covers_configuration_and_all_learner_files(
+    tmp_path: Path, name: str
+) -> None:
+    for filename in ("dataset.toml", "train.jsonl", "validation.jsonl", "test.jsonl"):
+        (tmp_path / filename).write_text(filename)
+    before = content_fingerprint(tmp_path)
+    (tmp_path / name).write_text("changed bytes")
+    assert content_fingerprint(tmp_path) != before

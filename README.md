@@ -110,7 +110,7 @@ See [ADR 0002](docs/adr/0002-gymnasium-and-scene-splits.md) and
 
 ## First fitted dynamics experiment
 
-With the preserved session-02 dataset:
+With a session-02 dataset built by the current collector:
 
 ```powershell
 uv run --offline --frozen python -m d4x.dynamics --dataset experiments/runs/session-02-dataset --output experiments/runs/my-dynamics-run
@@ -121,5 +121,23 @@ persistence and a no-action control. Train fits, validation selection and test
 evaluation stay separate. [Session 03](experiments/session-03/RESULTS.md) records
 a 27.5% lower one-step test error; this is supervised sensor prediction, not
 autotelic learning. See [ADR 0003](docs/adr/0003-first-dynamics-protocol.md) for
-the preregistered protocol and dataset-reproduction constraints. TRA-53 remains
-partial pending representation/uncertainty evidence.
+the preregistered protocol. The current identity pins config/learner bytes and
+records full collector/runtime lineage separately, so equivalent data rebuilt
+with new source files are accepted. Original numerical artifacts are preserved.
+
+## Learned representation and uncertainty check
+
+```powershell
+uv run --offline --frozen python -m d4x.dataset build --config experiments/calibration-data.toml --output experiments/runs/fresh-calibration-data
+uv run --offline --frozen python -m d4x.calibration --original experiments/runs/dataset-v1 --fresh experiments/runs/fresh-calibration-data --output experiments/runs/calibration-result
+```
+
+The new dataset reuses original training scenes and adds 20 calibration plus
+20 evaluation scenes. Its `validation` split is used only for calibration;
+model selection stays on the original validation scenes. Point models and
+scene-block radii are frozen before evaluation. Two PCA latent candidates are
+compared to the frozen ridge controls. [Session 04](experiments/session-04/RESULTS.md)
+reports 9.65% lower ridge error on the fresh test, but intervals occupy 94.54%
+of sensor support. The compressed PCA model is worse. Every model fails the
+predeclared interval usefulness gate. These models are not ready for planning.
+TRA-53 remains In Progress; no physical or autonomous-goal capability is claimed.

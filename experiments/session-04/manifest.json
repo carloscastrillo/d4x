@@ -1,0 +1,47 @@
+{
+  "artifacts_sha256": {
+    "calibration.json": "1d864caa2583be83bac21ea9233f9f6c4fdbe544eea796ae3128ae6e34e30ef0",
+    "point-models.json": "f6ae838167b653ead30652af26359ce438a96fe4b4f1106a6752097ead11a7db",
+    "report.json": "0fd5f661165770a9a7ced12f54c8cf956ad26c638de01443d6ea16a910b9b156"
+  },
+  "fresh_content_sha256": "603b1a3a593e9d6d08a5e880c553b78485eab666366bee9bbcc09663b69ac9e4",
+  "fresh_manifest_sha256": "d0045fb7e02884c9ec4c4c0649cb19ffb59b8720abdd67b2b9ae5df70e842fd6",
+  "numpy": "2.5.5",
+  "original_content_sha256": "1450239963c3470e33faaf755976b33a99bfb3995934856f451baa70d46c2d2f",
+  "original_manifest_sha256": "6e78802d352dd6f69ea139afdd887092dcf00ed9c3919f70c1c25c3380092d69",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "protocol": {
+    "alphas": [
+      1e-06,
+      0.001,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "calibration_scene_count": 20,
+    "calibration_seed_start": 4000,
+    "evaluation_scene_count": 20,
+    "evaluation_seed_start": 5000,
+    "latent_dimensions": [
+      2,
+      3
+    ],
+    "max_mean_interval_width": 0.5,
+    "miscoverage": 0.1,
+    "original_content_sha256": "1450239963c3470e33faaf755976b33a99bfb3995934856f451baa70d46c2d2f",
+    "selection_sha256": "2eff37c541b6258c14783ffcd7317d1c219f7ef7e7f0a9372e01c1eb84b8c816"
+  },
+  "protocol_sha256": "6f9e103376c53a78b0863133ffa93745dbffc1b8c78564cf9ee730ab7c1431c2",
+  "python": "3.12.10",
+  "schema_version": 1,
+  "source_sha256": {
+    "__init__.py": "e1985e3cd570c34774dcbe80a5c9509d225566603abf1f30ef0c130f512a5d2c",
+    "calibration.py": "73a3321f026e7a05d715c10f7a51f84bfa317f5e8aa27f0aed29f3a6d68907c3",
+    "dataset.py": "58571e0ca2e3fd89e1504f7b51a0af1afe29e37d1d6539df63b325cd19ac2ed5",
+    "dynamics.py": "9f73b20fe6052c01d5bb10a8281aafb36fe3dabf8419d450d25698d7894e163b",
+    "experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "gym_env.py": "a3c2b7e0766ecce850815b178fdafa4337dd6e62c63546adfaa80e6aadafb796",
+    "policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "sim.py": "3bb57a2eb6090c08656de21b9477b851d660cb423e43e221c3fd3d37f53b879d"
+  }
+}

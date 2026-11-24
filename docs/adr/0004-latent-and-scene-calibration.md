@@ -59,7 +59,7 @@ for split conformal and finite-sample correction; [Chernozhukov et al.](https://
 for the importance of temporal dependence/exchangeability. Their results are
 not claims that our scene generator or real robot meets those assumptions.
 
-Report coverage of complete scenes (20 independent units), simultaneous
+Report coverage of complete scenes (20 scene units), simultaneous
 per-transition coverage, mean normalized interval width, full-support baseline
 width=1/coverage=1, per-scene point MSE and policy-stratified point errors.
 Widths can become almost full support near discontinuous ray/obstacle changes;

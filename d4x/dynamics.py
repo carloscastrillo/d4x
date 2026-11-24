@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from d4x.dataset import strict_json, verify
+from d4x.dataset import content_fingerprint, strict_json, verify
 from d4x.experiment import write_json
 
 Array = NDArray[np.float64]
@@ -56,12 +56,13 @@ class RidgeModel:
     weights: Array
     with_actions: bool
 
-    def predict(self, samples: Samples) -> Array:
-        matrix = (
-            features(samples.ranges, samples.actions, self.with_actions) - self.mean
-        ) / self.scale
+    def delta(self, ranges: Array, actions: Array) -> Array:
+        matrix = (features(ranges, actions, self.with_actions) - self.mean) / self.scale
         design = np.column_stack((np.ones(len(matrix)), matrix))
-        return np.clip(samples.ranges + design @ self.weights, 0.0, 1.0)
+        return design @ self.weights
+
+    def predict(self, samples: Samples) -> Array:
+        return np.clip(samples.ranges + self.delta(samples.ranges, samples.actions), 0.0, 1.0)
 
     def export(self) -> dict[str, Any]:
         return {
@@ -108,20 +109,25 @@ def scene_errors(
     }
 
 
-def run(directory: Path, protocol_path: Path, output: Path) -> dict[str, Any]:
-    protocol = tomllib.loads(protocol_path.read_text(encoding="utf-8"))
-    alphas = protocol["alphas"]
+def validate_alphas(alphas: Any) -> list[float]:
     if (
         not isinstance(alphas, list)
         or not alphas
         or any(type(a) not in (int, float) or not np.isfinite(a) or a <= 0 for a in alphas)
     ):
         raise ValueError("alphas must be finite positive numbers")
+    return alphas
+
+
+def run(directory: Path, protocol_path: Path, output: Path) -> dict[str, Any]:
+    protocol = tomllib.loads(protocol_path.read_text(encoding="utf-8"))
+    alphas = validate_alphas(protocol["alphas"])
     verify(directory)
     manifest_bytes = (directory / "dataset-manifest.json").read_bytes()
     digest = hashlib.sha256(manifest_bytes).hexdigest()
-    if digest != protocol["dataset_manifest_sha256"]:
-        raise ValueError("Dataset does not match the frozen manifest")
+    content_digest = content_fingerprint(directory)
+    if content_digest != protocol["dataset_content_sha256"]:
+        raise ValueError("Dataset does not match the frozen content")
     config = tomllib.loads((directory / "dataset.toml").read_text(encoding="utf-8"))
     sensor_range = float(config["environment"]["range_m"])
     train = load_split(directory, "train", sensor_range)
@@ -152,6 +158,7 @@ def run(directory: Path, protocol_path: Path, output: Path) -> dict[str, Any]:
     report: dict[str, Any] = {
         "schema_version": 1,
         "dataset_manifest_sha256": digest,
+        "dataset_content_sha256": content_digest,
         "models": {},
         "learning_claim": "one-step supervised prediction only",
     }
@@ -197,6 +204,7 @@ def run(directory: Path, protocol_path: Path, output: Path) -> dict[str, Any]:
             "protocol_sha256": hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
             "source_sha256": sources,
             "dataset_manifest_sha256": digest,
+            "dataset_content_sha256": content_digest,
             "artifacts_sha256": {
                 p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(output.iterdir())
             },

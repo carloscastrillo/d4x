@@ -16,6 +16,14 @@ SPLITS = ("train", "validation", "test")
 OBSERVATION_KEYS = {"time_s", "ranges_m", "energy_fraction"}
 
 
+def content_fingerprint(directory: Path) -> str:
+    """Identify config and learner records independently of collector provenance."""
+    names = ("dataset.toml", "train.jsonl", "validation.jsonl", "test.jsonl")
+    hashes = {name: hashlib.sha256((directory / name).read_bytes()).hexdigest() for name in names}
+    canonical = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
 def validate_splits(value: Any) -> dict[str, list[int]]:
     if not isinstance(value, dict) or set(value) != set(SPLITS):
         raise ValueError("Expected train, validation and test scene seed lists")
