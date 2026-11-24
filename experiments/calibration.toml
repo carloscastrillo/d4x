@@ -1,0 +1,10 @@
+original_content_sha256 = "1450239963c3470e33faaf755976b33a99bfb3995934856f451baa70d46c2d2f"
+selection_sha256 = "2eff37c541b6258c14783ffcd7317d1c219f7ef7e7f0a9372e01c1eb84b8c816"
+miscoverage = 0.1
+max_mean_interval_width = 0.5
+alphas = [0.000001, 0.001, 0.1, 1.0, 10.0]
+latent_dimensions = [2, 3]
+calibration_seed_start = 4000
+calibration_scene_count = 20
+evaluation_seed_start = 5000
+evaluation_scene_count = 20
