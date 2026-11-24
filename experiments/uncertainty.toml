@@ -1,0 +1,23 @@
+training_scene_counts = [5, 20, 50]
+alphas = [0.000001, 0.001, 0.1, 1.0, 10.0]
+noise_standard_deviations = [0.0, 0.05, 0.1]
+noise_repeats = 32
+noise_seed = 11000
+min_relative_mse_reduction = 0.05
+min_improved_scene_fraction = 0.7
+tail_quantiles = [0.95, 0.99]
+
+# Hashes bind exact recipe and historical exclusion manifests before outcomes.
+data_recipe_sha256 = "ab22177f8d5b896fc7aa9fb562309b72eb0271752b9ef67599fd9018c2439244"
+
+[[excluded_manifests]]
+path = "experiments/session-02/dataset-manifest.json"
+sha256 = "6e78802d352dd6f69ea139afdd887092dcf00ed9c3919f70c1c25c3380092d69"
+
+[[excluded_manifests]]
+path = "experiments/session-04/fresh-data-manifest.json"
+sha256 = "d0045fb7e02884c9ec4c4c0649cb19ffb59b8720abdd67b2b9ae5df70e842fd6"
+
+[[excluded_manifests]]
+path = "experiments/session-05/fresh-data-manifest.json"
+sha256 = "2895cdc2435f24df05b40dccb11141e9ce0b676bc1293fc170b875be99aeacd4"

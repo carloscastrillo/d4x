@@ -1,0 +1,14 @@
+# TRA-58: freeze before fitting or evaluating original observations.
+dimensions = 2
+goal_count = 32
+seeds = [11, 22, 33, 44, 55]
+minimum_train_p95_reduction = 0.10
+
+[input_sha256]
+"dataset.toml" = "2a1c2ab458af6c75bf65b5783bc23a955b6e8f477c884d64d1cfc96fb86ed599"
+"train.jsonl" = "4df330aa10f594d9f4850e3dc145a8f1f5f2a1d43106acfa0cd426a2b644d349"
+"validation.jsonl" = "4d0765c3d21d470f43cb816a2a1d98603232713aa7e62064f1c7e401e680859d"
+
+[scenes]
+train = [1000, 1001, 1002, 1003, 1004]
+validation = [2000, 2001, 2002, 2003, 2004]

@@ -1,0 +1,17 @@
+# Fresh evaluation for conditional recursive predictions. No model fitting here.
+[splits]
+train = [1000, 1001, 1002, 1003, 1004]
+validation = [2000, 2001, 2002, 2003, 2004]
+test = [11000, 11001, 11002, 11003, 11004, 11005, 11006, 11007, 11008, 11009, 11010, 11011, 11012, 11013, 11014, 11015, 11016, 11017, 11018, 11019]
+
+[environment]
+arena_m = 6.0
+radius_m = 0.12
+wheel_base_m = 0.25
+wheel_speed_m_s = 0.6
+dt_s = 0.1
+max_steps = 400
+energy_j = 60.0
+idle_w = 0.2
+drive_w_per_m_s = 1.5
+range_m = 2.0
