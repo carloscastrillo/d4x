@@ -4,6 +4,13 @@
 
 **Project status:** Reproducible ground simulation baseline. No physical flight or autonomous learning capability is claimed to exist yet.
 
+TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
+its models are not approved for planning. Parallel follow-ups investigate data
+scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),
+experience-derived goal candidates (TRA-58), and documented safety risks
+(TRA-33). Their protocols are frozen in ADRs 0006–0008. Goal candidates do not
+demonstrate goal reaching or competence acquisition; physical gates stay open.
+
 ## Core constraints
 - The deployed robot operates entirely offline; local wired/removable-media diagnostics and updates only.
 - No hard-coded catalog of high-level behaviors; evaluate autotelic goals, intrinsic motivation, and skill discovery empirically.

@@ -237,3 +237,33 @@ This document records **verified progress**, not a speculative transcript. Entri
   reserved 100–104 untouched. Next candidate investigation: training-scene
   learning curve and tail-error diagnostics under a newly frozen protocol.
   Updated-head CI is verified at publication and linked in GitHub/Linear.
+
+## 2026-11-24 — Parallel research follow-ups
+- Owner authorized the five proposed steps in parallel. New branch
+  `tra-33-55-56-58-research-gates`, stacked on PR #3; draft PR #4. No automatic
+  merge of either major PR. TRA-53 accepted for its documented research scope
+  after exact-commit source/artifact hashes and CI/review evidence were checked.
+  Its original criteria do not require positive outcomes or planning confidence.
+  Acceptance: `docs/acceptance/TRA-53.md`; marked Done in Linear. No physical
+  gate or entire epic is closed. TRA-33/55/56/58 started with blockers retained.
+- Protocols/recipes for uncertainty, conditional rollout and goal candidates
+  frozen as `1213608` before new data or outcomes. Independent file scopes used
+  for parallel work. Reserve seeds 100–104 remain unused.
+- TRA-56 executed on 20 fresh scenes 11000–11019: identical 15,840 starting
+  windows per horizon/predictor. Ridge scene MSE at 1/3/5 steps is
+  0.00780664 / 0.01855538 / 0.03097575; persistence at 5 is 0.04861797.
+  Horizon-5 absolute-error p95 is 0.395 normalized (0.790 m), above 0.2 m gate;
+  prior interval gate also fails. Conditional on recorded executed actions,
+  not planner-generated actions. Two full runs match report/manifest bytes,
+  sockets/DNS denied; arithmetic recursion/clipping test passes. No planner
+  promotion; TRA-56 stays In Progress.
+- TRA-33 preliminary FMEA and reproducible simulation/future-bench protocol:
+  `docs/safety/`. Clearly records absent independent watchdog/physical e-stop,
+  electrical/rotor/battery hazards and unvalidated real sensor coverage.
+- TRA-55 and TRA-58 modules/protocols/tests prepared in parallel. Their final
+  benchmark/replay and acceptance must be recorded from actual execution,
+  not inferred from code existence. Integrated first run: 73 passed, 1 failed
+  (goal fixture supplied 2 seeds to a contract requiring at least 5); correction
+  and final checks pending at this entry. Draft status preserves that boundary.
+- Account five-hour budget reached 15%, then 5% remaining; owner requested stop
+  if either usage limit exhausts. No reset/purchase requested or consumed.

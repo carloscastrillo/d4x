@@ -1,0 +1,24 @@
+{
+  "dataset_manifest_sha256": "3302da55a3bdc4786244b7160f0d29a4a0d562c61fb4059062565b88ad68c678",
+  "protocol": {
+    "evaluation_scene_count": 20,
+    "evaluation_seed_start": 11000,
+    "horizons": [
+      1,
+      3,
+      5
+    ],
+    "max_p95_absolute_error": 0.1,
+    "prior_report_sha256": "4f70f89eba6fc5c800fef45efa0db350741be394b4e99f6f41fe0c26af7a31d3",
+    "selection_sha256": "2eff37c541b6258c14783ffcd7317d1c219f7ef7e7f0a9372e01c1eb84b8c816"
+  },
+  "protocol_sha256": "5f7d8f2ac648be4c140ee64b005606d962532d1a3d2eea3cfd83d5312eca3ac8",
+  "report_sha256": "cce22fbc42af4180903cbf0a7b188e50888437c0e6bfbc7c81c152c259ad97b6",
+  "source_sha256": {
+    "dataset.py": "58571e0ca2e3fd89e1504f7b51a0af1afe29e37d1d6539df63b325cd19ac2ed5",
+    "dynamics.py": "1931507e84ce486acb6c20d68b0f1d2b9704188855fa655b0e04cfdc635a25c3",
+    "experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "rollout.py": "bd12c3a3709c4556d0dd4bafbb962c41456e57234eace043fc3deb85abc6e470",
+    "sim.py": "3bb57a2eb6090c08656de21b9477b851d660cb423e43e221c3fd3d37f53b879d"
+  }
+}
