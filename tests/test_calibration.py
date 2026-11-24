@@ -1,14 +1,23 @@
 import hashlib
 import json
 import tomllib
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from d4x.calibration import conformal_radius, fit_latent, interval_metrics, run, scene_max_errors
+from d4x.calibration import (
+    HistoryModel,
+    conformal_radius,
+    fit_latent,
+    history_inputs,
+    interval_metrics,
+    run,
+    scene_max_errors,
+)
 from d4x.dataset import build, content_fingerprint
-from d4x.dynamics import Samples
+from d4x.dynamics import RidgeModel, Samples, fit, load_split
 from d4x.dynamics import run as run_dynamics
 
 
@@ -171,3 +180,101 @@ def test_original_scene_cannot_be_used_for_calibration(
     with pytest.raises(ValueError, match="overlaps original"):
         run(original, fresh, selection, protocol, tmp_path / "rejected")
     assert not (tmp_path / "rejected").exists()
+
+
+def test_history_recovers_hidden_predictive_information_without_future_targets() -> None:
+    rng = np.random.default_rng(42)
+    ranges = rng.uniform(0.2, 0.8, (400, 3))
+    actions = rng.uniform(-1, 1, (400, 2))
+    past = rng.uniform(0.2, 0.8, (400, 5))
+    targets = ranges + 0.2 * (past[:, :3] - 0.5)
+    train = Samples(ranges[:300], actions[:300], targets[:300], [], [], past[:300])
+    held_out = Samples(ranges[300:], actions[300:], targets[300:], [], [], past[300:])
+    history = HistoryModel("history", fit(history_inputs(train, "history"), 1e-9, True))
+    prediction = history.predict(held_out)
+    assert prediction == pytest.approx(held_out.targets, abs=1e-7)
+    for mode in ("current", "duplicate_current"):
+        control = HistoryModel(mode, fit(history_inputs(train, mode), 1e-9, True))
+        assert np.mean((control.predict(held_out) - targets[300:]) ** 2) > 0.0001
+    assert history.predict(replace(held_out, targets=held_out.targets + 100)) == pytest.approx(
+        prediction, abs=1e-12
+    )
+    with pytest.raises(ValueError, match="requires preceding"):
+        history.predict(replace(held_out, past=None))
+
+
+def test_history_experiment_matches_rows_replays_and_excludes_previous_scenes(
+    inputs: tuple[Path, Path, Path, Path], tmp_path: Path
+) -> None:
+    original, previous_data, selection, old_protocol = inputs
+    config = tmp_path / "history-data.toml"
+    config.write_text(
+        Path("experiments/history-data.toml")
+        .read_text()
+        .replace("max_steps = 400", "max_steps = 3"),
+        encoding="utf-8",
+    )
+    fresh = tmp_path / "fresh-history"
+    build(config, fresh)
+    text = Path("experiments/history.toml").read_text()
+    settings = tomllib.loads(text)
+    old_settings = tomllib.loads(old_protocol.read_text())
+    previous_manifest = previous_data / "dataset-manifest.json"
+    for key, value in {
+        "original_content_sha256": old_settings["original_content_sha256"],
+        "selection_sha256": old_settings["selection_sha256"],
+        "excluded_manifest": previous_manifest.as_posix(),
+        "excluded_manifest_sha256": hashlib.sha256(previous_manifest.read_bytes()).hexdigest(),
+    }.items():
+        text = text.replace(settings[key], value)
+    protocol = tmp_path / "history.toml"
+    protocol.write_text(text, encoding="utf-8")
+    first, second = tmp_path / "history-first", tmp_path / "history-second"
+    report = run(original, fresh, selection, protocol, first)
+    run(original, fresh, selection, protocol, second)
+    assert {p.name: p.read_bytes() for p in first.iterdir()} == {
+        p.name: p.read_bytes() for p in second.iterdir()
+    }
+    assert report["matched_transitions"] == {
+        "train": 20,
+        "selection": 20,
+        "calibration": 80,
+        "evaluation": 80,
+    }
+    assert report["excluded_first_transitions"] == {
+        "train": 10,
+        "selection": 10,
+        "calibration": 40,
+        "evaluation": 40,
+    }
+    exported = json.loads((first / "point-models.json").read_text())["history"]["model"]
+    values = exported["dynamics"]
+    restored = HistoryModel(
+        exported["mode"],
+        RidgeModel(
+            np.array(values["mean"]),
+            np.array(values["scale"]),
+            np.array(values["weights"]),
+            values["with_actions"],
+        ),
+    )
+    evaluation = load_split(fresh, "test", 2.0, history=True)
+    assert float(
+        np.mean((restored.predict(evaluation) - evaluation.targets) ** 2)
+    ) == pytest.approx(report["models"]["history"]["mean_scene_mse"])
+    protocol.write_text(
+        text.replace("calibration_seed_start = 6000", "calibration_seed_start = 4000").replace(
+            "evaluation_seed_start = 7000", "evaluation_seed_start = 5000"
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="excluded scenes"):
+        run(original, previous_data, selection, protocol, tmp_path / "spent")
+    assert not (tmp_path / "spent").exists()
+    protocol.write_text(
+        text.replace(hashlib.sha256(previous_manifest.read_bytes()).hexdigest(), "wrong"),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="manifest identity"):
+        run(original, fresh, selection, protocol, tmp_path / "wrong-exclusion")
+    assert not (tmp_path / "wrong-exclusion").exists()

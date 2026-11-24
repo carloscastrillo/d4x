@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from d4x.dataset import build, content_fingerprint
-from d4x.dynamics import Samples, fit, run
+from d4x.dynamics import Samples, fit, load_split, run
 from d4x.experiment import write_json
 
 
@@ -67,3 +67,33 @@ def test_content_identity_covers_configuration_and_all_learner_files(
     before = content_fingerprint(tmp_path)
     (tmp_path / name).write_text("changed bytes")
     assert content_fingerprint(tmp_path) != before
+
+
+def test_history_aligns_preceding_inputs_within_each_episode(tmp_path: Path) -> None:
+    rows = []
+    for step, seed, distance in ((1, 1, 0.2), (1, 2, 0.8), (2, 1, 0.4), (2, 2, 1.0)):
+        rows.append(
+            {
+                "episode_id": f"random:{seed}",
+                "scene_id": str(seed),
+                "step": step,
+                "observation": {"ranges_m": [distance] * 3},
+                "action_executed": [distance, -distance],
+                "next_observation": {"ranges_m": [distance + 0.2] * 3},
+                "terminated": False,
+                "truncated": step == 2,
+            }
+        )
+    path = tmp_path / "train.jsonl"
+    path.write_text("\n".join(json.dumps(row) for row in rows))
+    samples = load_split(tmp_path, "train", 2.0, history=True)
+    assert samples.ranges == pytest.approx(np.array([[0.2] * 3, [0.5] * 3]))
+    assert samples.past == pytest.approx(
+        np.array([[0.1, 0.1, 0.1, 0.2, -0.2], [0.4, 0.4, 0.4, 0.8, -0.8]])
+    )
+    assert samples.scenes == ["1", "2"]
+    assert samples.targets == pytest.approx(np.array([[0.3] * 3, [0.6] * 3]))
+    rows[2]["step"] = 3
+    path.write_text("\n".join(json.dumps(row) for row in rows))
+    with pytest.raises(ValueError, match="broken chain"):
+        load_split(tmp_path, "train", 2.0, history=True)

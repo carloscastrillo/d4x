@@ -37,6 +37,38 @@ class LatentModel:
         }
 
 
+def history_inputs(samples: Samples, mode: str) -> Samples:
+    if mode == "current":
+        return samples
+    if mode == "history":
+        if samples.past is None:
+            raise ValueError("History predictor requires preceding observation/action")
+        past = samples.past
+    elif mode == "duplicate_current":
+        past = np.column_stack((samples.ranges, samples.actions))
+    else:
+        raise ValueError("Unknown history input mode")
+    return Samples(
+        samples.ranges,
+        np.column_stack((samples.actions, past)),
+        samples.targets,
+        samples.scenes,
+        samples.policies,
+    )
+
+
+@dataclass
+class HistoryModel:
+    mode: str
+    dynamics: RidgeModel
+
+    def predict(self, samples: Samples) -> Array:
+        return self.dynamics.predict(history_inputs(samples, self.mode))
+
+    def export(self) -> dict[str, Any]:
+        return {"mode": self.mode, "dynamics": self.dynamics.export()}
+
+
 def fit_latent(train: Samples, dimensions: int, alpha: float) -> LatentModel:
     if type(dimensions) is not int or not 1 <= dimensions <= min(train.ranges.shape):
         raise ValueError("Invalid latent dimension")
@@ -109,14 +141,22 @@ def run(
 ) -> dict[str, Any]:
     protocol = tomllib.loads(protocol_path.read_text(encoding="utf-8"))
     alphas = validate_alphas(protocol["alphas"])
+    history_steps = protocol.get("history_steps", 0)
+    if type(history_steps) is not int or history_steps not in (0, 1):
+        raise ValueError("Only zero or one preceding transition is supported")
     dimensions = protocol["latent_dimensions"]
     if (
         not isinstance(dimensions, list)
-        or not dimensions
         or any(type(d) is not int or not 1 <= d <= 3 for d in dimensions)
         or len(set(dimensions)) != len(dimensions)
+        or bool(dimensions) == bool(history_steps)
     ):
-        raise ValueError("Latent dimensions must be distinct integers from 1 to 3")
+        raise ValueError("Choose distinct latent dimensions 1 to 3 or the history comparison")
+    if history_steps and (
+        not 0 < protocol["min_relative_mse_reduction"] < 1
+        or not 0 < protocol["min_improved_scene_fraction"] <= 1
+    ):
+        raise ValueError("Invalid history evidence thresholds")
     alpha, width_gate = protocol["miscoverage"], protocol["max_mean_interval_width"]
     if not 0 < alpha < 1 or not 0 < width_gate <= 1:
         raise ValueError("Invalid miscoverage or width gate")
@@ -143,14 +183,21 @@ def run(
     conformal_radius({str(s): 0.0 for s in new_manifest["splits"]["validation"]}, alpha)
     old_seeds = {s for group in old_manifest["splits"].values() for s in group}
     old_scenes = {s for group in old_manifest["scenes"].values() for s in group.values()}
+    if history_steps:
+        excluded_bytes = Path(protocol["excluded_manifest"]).read_bytes()
+        if hashlib.sha256(excluded_bytes).hexdigest() != protocol["excluded_manifest_sha256"]:
+            raise ValueError("Excluded-scene manifest identity mismatch")
+        excluded = strict_json(excluded_bytes.decode("utf-8"))
+        old_seeds.update(s for group in excluded["splits"].values() for s in group)
+        old_scenes.update(s for group in excluded["scenes"].values() for s in group.values())
     for split in ("validation", "test"):
         if old_seeds.intersection(new_manifest["splits"][split]) or old_scenes.intersection(
             new_manifest["scenes"][split].values()
         ):
-            raise ValueError("Calibration/evaluation overlaps original scenes")
+            raise ValueError("Calibration/evaluation overlaps original or excluded scenes")
     sensor_range = float(old_config["environment"]["range_m"])
-    train = load_split(original, "train", sensor_range)
-    validation = load_split(original, "validation", sensor_range)
+    train = load_split(original, "train", sensor_range, history=bool(history_steps))
+    validation = load_split(original, "validation", sensor_range, history=bool(history_steps))
     saved = strict_json(selection_bytes.decode("utf-8"))
     predictors: dict[str, Callable[[Samples], Array]] = {
         "persistence": lambda samples: samples.ranges
@@ -166,14 +213,26 @@ def run(
         )
         predictors[name] = model.predict
         selected[name] = saved[name]
-    for dimension in dimensions:
-        candidates = [fit_latent(train, dimension, value) for value in alphas]
+    candidate_sets: dict[str, list[LatentModel] | list[HistoryModel]] = {
+        f"pca{dimension}": [fit_latent(train, dimension, value) for value in alphas]
+        for dimension in dimensions
+    }
+    if history_steps:
+        candidate_sets.update(
+            {
+                mode: [
+                    HistoryModel(mode, fit(history_inputs(train, mode), value, True))
+                    for value in alphas
+                ]
+                for mode in ("current", "history", "duplicate_current")
+            }
+        )
+    for name, candidates in candidate_sets.items():
         errors = [
             statistics.mean(scene_errors(validation, candidate.predict(validation)).values())
             for candidate in candidates
         ]
         best = min(range(len(alphas)), key=lambda index: errors[index])
-        name = f"pca{dimension}"
         predictors[name] = candidates[best].predict
         selected[name] = {
             "alpha": alphas[best],
@@ -182,14 +241,14 @@ def run(
         }
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "point-models.json", selected)
-    calibration = load_split(fresh, "validation", sensor_range)
+    calibration = load_split(fresh, "validation", sensor_range, history=bool(history_steps))
     calibrated: dict[str, Any] = {}
     for name, predict in predictors.items():
         scores = scene_max_errors(calibration, predict(calibration))
         calibrated[name] = {"scores": scores, "radius": conformal_radius(scores, alpha)}
     write_json(output / "calibration.json", calibrated)
     # Point predictors and radii are fixed before loading numeric evaluation features.
-    evaluation = load_split(fresh, "test", sensor_range)
+    evaluation = load_split(fresh, "test", sensor_range, history=bool(history_steps))
     report: dict[str, Any] = {
         "schema_version": 1,
         "nominal_scene_coverage": 1 - alpha,
@@ -212,6 +271,39 @@ def run(
                 p: statistics.mean(scene_errors(evaluation, prediction, p).values())
                 for p in ("random", "heuristic")
             },
+        }
+    if history_steps:
+        models = report["models"]
+        differences = {
+            scene: models["history"]["scene_mse"][scene] - error
+            for scene, error in models["current"]["scene_mse"].items()
+        }
+        current_error = models["current"]["mean_scene_mse"]
+        relative = (
+            1 - models["history"]["mean_scene_mse"] / current_error if current_error else None
+        )
+        improved = sum(value < 0 for value in differences.values())
+        report["history_evidence"] = {
+            "history_minus_current_scene_mse": differences,
+            "mean_difference": statistics.mean(differences.values()),
+            "relative_mse_reduction": relative,
+            "improved_scenes": improved,
+            "criterion_passed": relative is not None
+            and relative >= protocol["min_relative_mse_reduction"]
+            and improved / len(differences) >= protocol["min_improved_scene_fraction"]
+            and models["history"]["mean_scene_mse"] < models["duplicate_current"]["mean_scene_mse"],
+        }
+        report["matched_transitions"] = {
+            "train": len(train.ranges),
+            "selection": len(validation.ranges),
+            "calibration": len(calibration.ranges),
+            "evaluation": len(evaluation.ranges),
+        }
+        report["excluded_first_transitions"] = {
+            "train": old_manifest["counts"]["train"]["episodes"],
+            "selection": old_manifest["counts"]["validation"]["episodes"],
+            "calibration": new_manifest["counts"]["validation"]["episodes"],
+            "evaluation": new_manifest["counts"]["test"]["episodes"],
         }
     write_json(output / "report.json", report)
     sources = {

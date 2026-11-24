@@ -141,3 +141,18 @@ reports 9.65% lower ridge error on the fresh test, but intervals occupy 94.54%
 of sensor support. The compressed PCA model is worse. Every model fails the
 predeclared interval usefulness gate. These models are not ready for planning.
 TRA-53 remains In Progress; no physical or autonomous-goal capability is claimed.
+
+## One preceding observation/action
+
+```powershell
+uv run --offline --frozen python -m d4x.dataset build --config experiments/history-data.toml --output experiments/runs/history-data
+uv run --offline --frozen python -m d4x.calibration --original experiments/runs/dataset-v1 --fresh experiments/runs/history-data --protocol experiments/history.toml --output experiments/runs/history-result
+```
+
+The frozen [history protocol](docs/adr/0005-one-step-history.md) matches rows for
+all controls, excludes episode starts and previously evaluated scenes, and adds
+only 100 ms of past ranges/actions. [Session 05](experiments/session-05/RESULTS.md)
+finds improvement in 14/20 fresh test scenes but **10.25% worse mean MSE** than
+the matched current-only model. All interval usefulness checks fail again.
+This finite-history diagnostic provides no basis for promoting this model to
+planning or declaring recurrent memory complete. No new dependencies.

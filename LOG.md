@@ -203,3 +203,37 @@ This document records **verified progress**, not a speculative transcript. Entri
   epistemic/aleatoric or autonomous-goal claim. Evaluation seeds 5000–5019 are
   now spent; reserved 100–104 remain unused. Next scientific decision: a newly
   frozen partial-observability/history experiment before adding model complexity.
+
+## 2026-11-24 — Session 05: one preceding observation/action
+- TRA-53 / PR #3 continuation. ADR 0005, history parameters and new scene recipe
+  frozen as `ee4615f` before collection or outcomes. TRA-54 remains dependent;
+  a one-step finite history diagnostic does not implement recurrent memory.
+- Added preceding ranges/executed action, aligned within each episode; omitted
+  the first transition from every control. Matched train/selection each 3,990
+  rows; fresh calibration/evaluation each 15,960. Exclude original and SHA-pinned
+  session-04 scene IDs/seeds. Fresh raw data: `experiments/runs/session-05-data/`,
+  197 files / 53,044,154 bytes, 36,000 transitions including reused training.
+- Reused ridge, validation-only alpha selection and scene-block calibration.
+  New controls: matched current-only and duplicated-current inputs. Alphas
+  selected as 0.001 / 0.001 / 0.1 for current/history/duplicate respectively.
+- Negative primary result: history MSE 0.01892938 versus current 0.01716942,
+  10.25% worse mean error despite improvement in 14/20 scenes. Paired mean
+  difference +0.00175996. Duplicate control MSE 0.01728204. History improves
+  random-policy prediction but worsens heuristic-policy prediction; no causal
+  claim or post-test tuning. The predeclared history criterion fails.
+- All six predictors fail the coverage/width usefulness gate again. History
+  covers 17/20 complete scenes with 94.49% mean support width. Do not promote
+  this variant to planning or infer that greater memory complexity is justified.
+- Final checks: 56 tests passed (60.27 s), ruff lint/format and strict mypy pass.
+  Exact interleaved-episode history/targets, hidden-history held-out prediction,
+  missing-history rejection, model restore, matched counts, prior-scene
+  exclusion and exclusion SHA are checked. Independent review found no material
+  defects. Simplify selection duplication fixed and full checks rerun.
+- Two full final-source runs match all four artifact bytes. Numeric outcomes
+  survive cleanup; session-04 report reproduces exactly under current code.
+  Python sockets/DNS denied for tests and full experiments. Evidence and full
+  recipe: `experiments/session-05/RESULTS.md` plus compact JSON artifacts.
+- No issue or physical gate closed. Evaluation 7000–7019 is now spent;
+  reserved 100–104 untouched. Next candidate investigation: training-scene
+  learning curve and tail-error diagnostics under a newly frozen protocol.
+  Updated-head CI is verified at publication and linked in GitHub/Linear.

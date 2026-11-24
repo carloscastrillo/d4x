@@ -25,17 +25,49 @@ class Samples:
     targets: Array
     scenes: list[str]
     policies: list[str]
+    past: Array | None = None
 
 
-def load_split(directory: Path, split: str, sensor_range: float) -> Samples:
+def load_split(
+    directory: Path, split: str, sensor_range: float, *, history: bool = False
+) -> Samples:
     with (directory / f"{split}.jsonl").open(encoding="utf-8") as handle:
         rows = [strict_json(line) for line in handle]
+    past = None
+    if history:
+        previous: dict[str, Any] = {}
+        matched, predecessors = [], []
+        for row in rows:
+            prior = previous.get(row["episode_id"])
+            if prior is not None:
+                if (
+                    prior["scene_id"] != row["scene_id"]
+                    or prior["step"] + 1 != row["step"]
+                    or prior["terminated"]
+                    or prior["truncated"]
+                ):
+                    raise ValueError("History crosses an episode boundary or broken chain")
+                matched.append(row)
+                predecessors.append(prior)
+            elif row["step"] != 1:
+                raise ValueError("History episode must begin at step 1")
+            previous[row["episode_id"]] = row
+        if not matched:
+            raise ValueError("No transitions with a preceding observation/action")
+        rows = matched
+        past = np.column_stack(
+            (
+                np.array([r["observation"]["ranges_m"] for r in predecessors]) / sensor_range,
+                np.array([r["action_executed"] for r in predecessors], dtype=np.float64),
+            )
+        )
     return Samples(
         np.array([r["observation"]["ranges_m"] for r in rows]) / sensor_range,
         np.array([r["action_executed"] for r in rows], dtype=np.float64),
         np.array([r["next_observation"]["ranges_m"] for r in rows]) / sensor_range,
         [r["scene_id"] for r in rows],
         [r["episode_id"].split(":")[0] for r in rows],
+        past,
     )
 
 
