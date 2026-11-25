@@ -408,3 +408,35 @@ This document records **verified progress**, not a speculative transcript. Entri
   general skill-discovery or emergent-autotelia gate passed. Evaluation
   17000--17019 now spent, reserve 100--104 untouched. Next unblocked work:
   TRA-63 calibration of stochastic exploration, without assuming transfer works.
+
+## 2026-11-25 — Calibrated stochastic exploration abstains
+- TRA-63 unblocked by accepted TRA-60. Branch `tra-63-calibrated-exploration`
+  uses PR #7's bounded executor as a software dependency, without consuming
+  discovery outcomes. ADR 0012/protocol committed/published as `fcab199` before
+  outcomes. PR #7 CI passed on Ubuntu at `5207a48`, run `45646088939`.
+- Regenerated only TRAIN; froze ten inverse memories before calibration.
+  Four candidate Gaussian intensities, 40 calibration scenes 18000--18039,
+  20 evaluation scenes 19000--19019, common queries/draws and true repeated
+  control executions. Reused conformal order statistic with alpha/4 correction
+  for per-model selection; rank40/40. No conditional/physical coverage claim.
+- Negative result: all ten select inactive sigma0. Smallest-candidate radii
+  0.328375--0.892612 exceed response tolerance0.1. Fixed sigma0.2 held-out
+  response coverage is19%/15% for progress/uniform sources, mean response
+  0.406140/0.415893; motor clipping21%/28%. Zero fallback has100% coverage but
+  no exploration and continues the underlying learned action; it is not a stop.
+- 118 tests passed (187.95 s); ruff lint/format and strict mypy29 files pass.
+  Nine focused tests passed (44.43 s). Independent correctness review approves;
+  all four cleanup angles complete. Final full protocol twice with socket/
+  connection/DNS denied:16 byte-identical artifacts/run,54,365,234 bytes each,
+  including8,000 training attempts,2,000 calibration and600 evaluation controls,
+  ten model exports. Source/input/artifact hashes checked against final files.
+  Explicit clipping diagnostics added without changing earlier outcomes.
+- Evidence: `experiments/session-10-exploration/`; raw traces ignored. TRA-63
+  remains In Progress (active seeds0/5 each, gate requires4/5). TRA-61 remains
+  In Progress, TRA-62 blocked. No planner, hardware, intrinsic-information-gain
+  or learning-benefit claim. Calibration18000--18039 is calibration-only;
+  evaluation19000--19019 spent, reserve100--104 untouched.
+- Refreshed all78 Linear issues:13 Done,8 In Progress (four epics/four children),
+  57 Backlog. TRA-64 remains blocked by TRA-62; no bypass. Next useful unblocked
+  foundation is TRA-44 observation contracts (blocker TRA-38 Done), which can
+  support explicit sensor units/timing/validity before expanding observations.

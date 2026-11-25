@@ -31,6 +31,13 @@ effect coverage is worse than random selection. TRA-61 stays In Progress;
 repertoire reuse (TRA-62) remains blocked. Reproduce with
 `uv run --offline --frozen python -m d4x.discovery --output experiments/runs/discovery-run`.
 
+TRA-63's [sensory-response calibration](experiments/session-10-exploration/RESULTS.md)
+rejects every tested nonzero motor-noise intensity for all ten trained memories.
+The explicit zero-noise fallback preserves its bound but provides no exploration;
+TRA-63 stays In Progress. A fixed sigma0.2 keeps response within0.1 in only
+15–19% of held-out queries. Run
+`uv run --offline --frozen python -m d4x.exploration --output experiments/runs/exploration-run`.
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),

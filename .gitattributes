@@ -12,3 +12,4 @@ experiments/session-06-*/**/*.json text eol=lf
 experiments/session-07-competence/*.json text eol=lf
 experiments/session-08-reaching/*.json text eol=lf
 experiments/session-09-discovery/*.json text eol=lf
+experiments/session-10-exploration/*.json text eol=lf
