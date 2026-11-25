@@ -237,3 +237,88 @@ This document records **verified progress**, not a speculative transcript. Entri
   reserved 100–104 untouched. Next candidate investigation: training-scene
   learning curve and tail-error diagnostics under a newly frozen protocol.
   Updated-head CI is verified at publication and linked in GitHub/Linear.
+
+## 2026-11-24 — Parallel research follow-ups
+- Owner authorized the five proposed steps in parallel. New branch
+  `tra-33-55-56-58-research-gates`, stacked on PR #3; draft PR #4. No automatic
+  merge of either major PR. TRA-53 accepted for its documented research scope
+  after exact-commit source/artifact hashes and CI/review evidence were checked.
+  Its original criteria do not require positive outcomes or planning confidence.
+  Acceptance: `docs/acceptance/TRA-53.md`; marked Done in Linear. No physical
+  gate or entire epic is closed. TRA-33/55/56/58 started with blockers retained.
+- Protocols/recipes for uncertainty, conditional rollout and goal candidates
+  frozen as `1213608` before new data or outcomes. Independent file scopes used
+  for parallel work. Reserve seeds 100–104 remain unused.
+- TRA-56 executed on 20 fresh scenes 11000–11019: identical 15,840 starting
+  windows per horizon/predictor. Ridge scene MSE at 1/3/5 steps is
+  0.00780664 / 0.01855538 / 0.03097575; persistence at 5 is 0.04861797.
+  Horizon-5 absolute-error p95 is 0.395 normalized (0.790 m), above 0.2 m gate;
+  prior interval gate also fails. Conditional on recorded executed actions,
+  not planner-generated actions. Two full runs match report/manifest bytes,
+  sockets/DNS denied; arithmetic recursion/clipping test passes. No planner
+  promotion; TRA-56 stays In Progress.
+- TRA-33 preliminary FMEA and reproducible simulation/future-bench protocol:
+  `docs/safety/`. Clearly records absent independent watchdog/physical e-stop,
+  electrical/rotor/battery hazards and unvalidated real sensor coverage.
+- TRA-55 and TRA-58 modules/protocols/tests prepared in parallel. Their final
+  benchmark/replay and acceptance must be recorded from actual execution,
+  not inferred from code existence. Integrated first run: 73 passed, 1 failed
+  (goal fixture supplied 2 seeds to a contract requiring at least 5); correction
+  and final checks pending at this entry. Draft status preserves that boundary.
+- Account five-hour budget reached 15%, then 5% remaining; owner requested stop
+  if either usage limit exhausts. No reset/purchase requested or consumed.
+
+## 2026-11-25 — Resumed and validated parallel research
+- Resumed after the observed five-hour quota reached 100%. Last saved draft
+  implementation `c33ad9a` had not been pushed; PR #4 still contained only the
+  frozen protocols. The background uncertainty experiment had completed locally.
+  No account reset/purchase was consumed. Work continues under the renewed window.
+- Fixed only the synthetic goals fixture: it now supplies five distinct TRAIN
+  and VALIDATION scene identities, preserving its 16 known observations per
+  split. Production minimums/guards remain unchanged. Added variable-action
+  recursive arithmetic and a real dataset-to-rollout test for episode boundaries,
+  identical horizon windows and future target offsets.
+- Final suite: 76 passed (27.48 s); ruff lint/format and strict mypy pass
+  (21 files). Simulator-only suite: 13 passed (0.08 s). Independent correctness
+  reviews of all three modules and safety found no material defects. Four
+  simplify angles completed: reused helpers retained; redundant tail aggregate
+  branch removed; repeated scene/policy string-array construction cached once;
+  research logic remains separate from any safety/actuation authority.
+- TRA-55: 5/20/50 nested training scenes on a common fresh 20-scene evaluation.
+  Ridge mean scene MSE 0.01014743 / 0.01283149 / 0.01094852; 50 versus 5 worsens
+  mean MSE 7.89%, improves only 3/20 scenes, and worsens both policy strata.
+  Mean scene p99 improves. Predeclared scaling gate fails; no size/test retuning.
+  Known added Gaussian label noise is separated arithmetically from clean
+  residual, not identified as physical irreducible uncertainty. TRA-55 remains
+  In Progress. Final data: 80 scenes / 160 episodes / 64,000 transitions,
+  337 files / 94,278,829 bytes. Two complete collections match every byte and
+  original learner content; final fits/noise replay byte-identically and every
+  scientific outcome survives cleanup. Separate collector/predictor lineage.
+- TRA-58: supported PCA2 goal candidates, 32 per strategy over five seeds.
+  Farthest-point TRAIN p95 nearest-goal distance 0.14695737 versus random
+  0.21390976 (31.30% lower); all batches have 32 unique supported codes. Limited
+  generation gate passes. Two goal runs match every artifact byte. Accept
+  learned space/generator scope; no reaching, skill or competence claim and no
+  closure of TRA-59/60. Original input lineage clarified in ADR 0008.
+- TRA-33: accept preliminary current-system risk report/protocol, with explicit
+  absent physical watchdog/cutoff/battery/rotor/sensor validation. TRA-34/36 and
+  physical gates remain separate and unpassed. TRA-56 remains In Progress:
+  conditional prediction is delivered, but readiness fails and action selection
+  is absent. Acceptance boundaries: `docs/acceptance/parallel-research.md`.
+- Compact results/methods/provenance: `experiments/session-06-uncertainty/`,
+  `session-06-rollout/`, `session-06-goals/`. No old numerical artifacts changed.
+  Evaluation seeds 10000–10019 and 11000–11019 are now spent; reserve 100–104
+  untouched. Publication commit/CI and accepted task states linked in PR #4
+  and Linear; PR #4 stays stacked on open PR #3, with no automatic merge.
+- Ubuntu CI at `96efe37` then exposed an integration-test portability failure:
+  75 passed / 1 failed because regenerated unused TRAIN/VALIDATION bytes differed
+  from the Windows archive. Rollout does no fitting or feature loading from
+  those partitions; original-model/prior SHA pins bind the predictor separately.
+  Replaced their unnecessary byte comparison with original seed/geometry identity,
+  retaining full checksum/lifecycle validation, TEST exclusions and environment.
+  No platform skip, test-only production hook, model/data/gate retuning or change
+  to consumed evaluation features. Regression reproduced failure before the fix
+  and passes afterwards; independent review approves. Full rollout report is
+  byte-identical and final manifests replay exactly. ADR 0007 records amendment.
+  Final local suite after this correction: 76 passed (32.50 s); lint/format,
+  strict mypy and all four cleanup angles checked again for the focused diff.

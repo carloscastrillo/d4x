@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "noise.json": "7ac1347d1f68ce9b70b52e8e2f596c1b90fda09c745dfd1389b56c4f97b582db",
+    "report.json": "8477ee18991549ed132818dc74d14d1fff18f0697c727eda18a1cbb0185c252f",
+    "selection.json": "3cb2e06ce17342cc362e10a57585fba38c6292bb14cb8fcb0c3150bd6bf77c7f"
+  },
+  "dataset_content_sha256": "6c9e64e465978208ef33e287fee12a22090cc4e148ac9750d76840eb621f74cb",
+  "dataset_manifest_sha256": "98b27666ebf45f0844eec7072bb27984d2b472eb92915a52b9481b24fbbc66f9",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "protocol_sha256": "10ba92610556d8937799d41e28b44b58a7b2856660e59e8c1c6c82e60d370a83",
+  "python": "3.12.10",
+  "schema_version": 1,
+  "sources": {
+    "dataset.py": "58571e0ca2e3fd89e1504f7b51a0af1afe29e37d1d6539df63b325cd19ac2ed5",
+    "dynamics.py": "1931507e84ce486acb6c20d68b0f1d2b9704188855fa655b0e04cfdc635a25c3",
+    "experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "sim.py": "3bb57a2eb6090c08656de21b9477b851d660cb423e43e221c3fd3d37f53b879d",
+    "uncertainty.py": "0b37318120374b046319c8e43acfeb0ffefef0157e428688a80a8e79ad50f680"
+  }
+}

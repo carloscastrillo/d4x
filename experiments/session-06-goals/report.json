@@ -1,0 +1,703 @@
+{
+  "limited_research_gate": {
+    "checks": {
+      "farthest_unique_and_supported": true,
+      "minimum_separation_above_random": true,
+      "repeated_control_collapses": true,
+      "train_p95_coverage_reduction": true
+    },
+    "passed": true
+  },
+  "observation_counts": {
+    "train": 4000,
+    "validation": 4000
+  },
+  "reachability_or_competence_evaluated": false,
+  "reconstruction_mse": {
+    "train": 0.013447730743071266,
+    "validation": 0.013767781113727234
+  },
+  "schema_version": 1,
+  "seed_means": {
+    "farthest": {
+      "minimum_pairwise_distance": 0.18782656097306277,
+      "train_p95_nearest_goal_distance": 0.14695736637996648
+    },
+    "random": {
+      "minimum_pairwise_distance": 0.00034439931039799627,
+      "train_p95_nearest_goal_distance": 0.21390975747907048
+    },
+    "repeated": {
+      "minimum_pairwise_distance": 0.0,
+      "train_p95_nearest_goal_distance": 1.0816280981962505
+    }
+  },
+  "strategies": {
+    "farthest": {
+      "11": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.6665620058808732,
+        "minimum_pairwise_distance": 0.18268022414463408,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.1824221446435362,
+          "mean": 0.0860153124967657,
+          "p95": 0.1601826468618071
+        },
+        "unique_codes": 32,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.24697935670999258,
+          "mean": 0.08409470700139698,
+          "p95": 0.1603892809327227
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.21972647527037795,
+            "mean": 0.07273605527823732,
+            "p95": 0.13561091958592356
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.2118945256005755,
+            "mean": 0.07302477218096208,
+            "p95": 0.1467174322709074
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.22562412237866697,
+            "mean": 0.08501477626883798,
+            "p95": 0.14862209075588695
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.19195603696232255,
+            "mean": 0.09596191831896993,
+            "p95": 0.1622768542685884
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.24697935670999258,
+            "mean": 0.0937360129599776,
+            "p95": 0.16425754078555746
+          }
+        }
+      },
+      "22": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.6626069987820977,
+        "minimum_pairwise_distance": 0.18811852922906255,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.17504355072277622,
+          "mean": 0.08284807984555592,
+          "p95": 0.14260590828064634
+        },
+        "unique_codes": 32,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.2047111480512853,
+          "mean": 0.08168593590049528,
+          "p95": 0.1409120960445067
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.2047111480512853,
+            "mean": 0.07914982921457286,
+            "p95": 0.14541159125587166
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.17475400284170065,
+            "mean": 0.0794723569068596,
+            "p95": 0.1502270250490599
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.18713323406219887,
+            "mean": 0.07906115300232333,
+            "p95": 0.1367318126507391
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.17061495173388563,
+            "mean": 0.08496231388296546,
+            "p95": 0.13842695086530984
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.16730509101037658,
+            "mean": 0.08578402649575509,
+            "p95": 0.13284062492813686
+          }
+        }
+      },
+      "33": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.6913020875194785,
+        "minimum_pairwise_distance": 0.19025089797875971,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.17847190568795793,
+          "mean": 0.08962671177030311,
+          "p95": 0.14542841350383204
+        },
+        "unique_codes": 32,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.18332677198275624,
+          "mean": 0.08784981375733625,
+          "p95": 0.14444585902800727
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.18133433457783474,
+            "mean": 0.09100469393791279,
+            "p95": 0.14959461025029497
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.18332677198275624,
+            "mean": 0.0871853187652411,
+            "p95": 0.1471074946332274
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.1779446674841973,
+            "mean": 0.08608846601497772,
+            "p95": 0.14002166106084035
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.1785770605027403,
+            "mean": 0.09111011881732788,
+            "p95": 0.13640479073286177
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.17926135174465418,
+            "mean": 0.08386047125122176,
+            "p95": 0.1440361408334283
+          }
+        }
+      },
+      "44": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.6759538210128878,
+        "minimum_pairwise_distance": 0.18408353870621713,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.18268022414463408,
+          "mean": 0.08015461162341149,
+          "p95": 0.13804100115242618
+        },
+        "unique_codes": 32,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.22562412237866697,
+          "mean": 0.08749380536311872,
+          "p95": 0.14348059776906028
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.20901001267609337,
+            "mean": 0.08606293777408372,
+            "p95": 0.1448250595429643
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.17414764340862526,
+            "mean": 0.0874743613425439,
+            "p95": 0.13761764746241462
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.22562412237866697,
+            "mean": 0.08405787019751117,
+            "p95": 0.13909715621447497
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.18114605730541342,
+            "mean": 0.0891030838786482,
+            "p95": 0.13800506663883877
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.2012093745908926,
+            "mean": 0.09077077362280661,
+            "p95": 0.15800435329611734
+          }
+        }
+      },
+      "55": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.6894113193070085,
+        "minimum_pairwise_distance": 0.1939996148066403,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.191542647843914,
+          "mean": 0.08078794013990281,
+          "p95": 0.14852886210112085
+        },
+        "unique_codes": 32,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.2121082477947929,
+          "mean": 0.07587034107581174,
+          "p95": 0.136854441063657
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.20122065454940263,
+            "mean": 0.08468608831241496,
+            "p95": 0.13774119573426666
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.19562525005537937,
+            "mean": 0.07777939471944534,
+            "p95": 0.1387413446208247
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.19460120369769215,
+            "mean": 0.07110830012837849,
+            "p95": 0.14193955642677866
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.1749791743687005,
+            "mean": 0.07783747444177756,
+            "p95": 0.1388164050168925
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.2121082477947929,
+            "mean": 0.06794044777704235,
+            "p95": 0.13087900154502932
+          }
+        }
+      }
+    },
+    "random": {
+      "11": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.6419499633769021,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.44322976062131636,
+          "mean": 0.09101134597663213,
+          "p95": 0.2106809134167605
+        },
+        "unique_codes": 31,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.46222829364283563,
+          "mean": 0.10496336282363233,
+          "p95": 0.2489920807564007
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.3491106068607156,
+            "mean": 0.11074562142841346,
+            "p95": 0.2324567495584551
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.32634668509001824,
+            "mean": 0.10387191637106835,
+            "p95": 0.23131818718303482
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.46222829364283563,
+            "mean": 0.09748412753934126,
+            "p95": 0.23096956149870757
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.33695708417896486,
+            "mean": 0.09341450607515216,
+            "p95": 0.24010633105697365
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.43691012712086125,
+            "mean": 0.11930064270418647,
+            "p95": 0.27657557036163294
+          }
+        }
+      },
+      "22": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.54387546529997,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.3866557920686762,
+          "mean": 0.08723254893690177,
+          "p95": 0.20532407083969154
+        },
+        "unique_codes": 31,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.4380030203213781,
+          "mean": 0.10305524316498549,
+          "p95": 0.2745263750726357
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.3955903723715015,
+            "mean": 0.08290423982286697,
+            "p95": 0.1999556427615794
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.36395157300350733,
+            "mean": 0.09197213351534637,
+            "p95": 0.23832101583539855
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.4380030203213781,
+            "mean": 0.09109485009194321,
+            "p95": 0.23118281628054288
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.3697335109832095,
+            "mean": 0.09650438098645756,
+            "p95": 0.25054192063684977
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.38008442662499176,
+            "mean": 0.15280061140831333,
+            "p95": 0.3785476353124721
+          }
+        }
+      },
+      "33": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.5751057769115574,
+        "minimum_pairwise_distance": 0.0017219965519899812,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.40092959911582754,
+          "mean": 0.076665475397506,
+          "p95": 0.20216571507631112
+        },
+        "unique_codes": 32,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.4425218857757634,
+          "mean": 0.09615579716237344,
+          "p95": 0.28521372257323896
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.4425218857757634,
+            "mean": 0.09136866876546684,
+            "p95": 0.22856694044240433
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.36011018771982384,
+            "mean": 0.08369855320231818,
+            "p95": 0.2681842520038398
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.3908580571699704,
+            "mean": 0.08657292866203262,
+            "p95": 0.26332463650382104
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.40715378238130157,
+            "mean": 0.08739571849439493,
+            "p95": 0.25957394110256127
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.4041435568967239,
+            "mean": 0.1317431166876546,
+            "p95": 0.38136891880571083
+          }
+        }
+      },
+      "44": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.582468984376803,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.4907518777180292,
+          "mean": 0.09397330079288062,
+          "p95": 0.22793855182677786
+        },
+        "unique_codes": 30,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.4900727071378019,
+          "mean": 0.11218010906290125,
+          "p95": 0.2466907219771934
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.3455506272767394,
+            "mean": 0.09412310349623951,
+            "p95": 0.23929063030050632
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.4584904525282665,
+            "mean": 0.09235103388020761,
+            "p95": 0.22793855182677786
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.4614858428170433,
+            "mean": 0.10729093420797543,
+            "p95": 0.22793855182677786
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.4155474008502338,
+            "mean": 0.09920715354845627,
+            "p95": 0.22798051200190259
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.4900727071378019,
+            "mean": 0.16792832018162746,
+            "p95": 0.4900727071378019
+          }
+        }
+      },
+      "55": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.6522099999054696,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.4791394344784358,
+          "mean": 0.08509109626721269,
+          "p95": 0.22343953623581145
+        },
+        "unique_codes": 27,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.4806547243481492,
+          "mean": 0.1079493365388937,
+          "p95": 0.2790495425279864
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.3807029810591642,
+            "mean": 0.11247841430808311,
+            "p95": 0.24020900790755978
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.45627297679286155,
+            "mean": 0.09498099360248961,
+            "p95": 0.2408127993068732
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.4662291691857621,
+            "mean": 0.0936796329166413,
+            "p95": 0.2460785865172012
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.4021569798646876,
+            "mean": 0.08772173208149342,
+            "p95": 0.2632559686337045
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.4806547243481492,
+            "mean": 0.1508859097857611,
+            "p95": 0.4806547243481492
+          }
+        }
+      }
+    },
+    "repeated": {
+      "11": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.0,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 1.4053687655426348,
+          "mean": 0.6808039250958542,
+          "p95": 1.2266440359968298
+        },
+        "unique_codes": 1,
+        "validation_nearest_goal_distance": {
+          "maximum": 1.4085244281511524,
+          "mean": 0.6998517769461352,
+          "p95": 1.297107723573797
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 1.275993132955705,
+            "mean": 0.4491508884023331,
+            "p95": 0.9601424854221084
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 1.2415151762664822,
+            "mean": 0.5650986052073147,
+            "p95": 1.0278092608263871
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 1.3076723007401232,
+            "mean": 0.6225803638960429,
+            "p95": 1.3053873022099365
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 1.3962266501263945,
+            "mean": 0.9030619433556376,
+            "p95": 1.2727748865203696
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 1.4085244281511524,
+            "mean": 0.9593670838693475,
+            "p95": 1.3134188218216905
+          }
+        }
+      },
+      "22": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.0,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 1.275866978193662,
+          "mean": 0.6413291562655717,
+          "p95": 1.0861069057835406
+        },
+        "unique_codes": 1,
+        "validation_nearest_goal_distance": {
+          "maximum": 1.2771652832958993,
+          "mean": 0.7027526482322446,
+          "p95": 1.1628084381604213
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 1.1673181508980632,
+            "mean": 0.7716332457880296,
+            "p95": 1.0712378052356748
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 1.25119725344483,
+            "mean": 0.7257327597783952,
+            "p95": 1.0792771481069645
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 1.2603137262024535,
+            "mean": 0.7672620608771175,
+            "p95": 1.1499676213743721
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 1.1867840470998923,
+            "mean": 0.5193559021786153,
+            "p95": 1.1128040523641662
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 1.2771652832958993,
+            "mean": 0.7297792725390653,
+            "p95": 1.2771652832958993
+          }
+        }
+      },
+      "33": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.0,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 1.230817712273636,
+          "mean": 0.5846010475640924,
+          "p95": 1.0645546970582447
+        },
+        "unique_codes": 1,
+        "validation_nearest_goal_distance": {
+          "maximum": 1.2339450565950776,
+          "mean": 0.6094215999684948,
+          "p95": 1.137568247614489
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 1.124375602978313,
+            "mean": 0.38010283324650374,
+            "p95": 0.8032016754036446
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 1.0902598996363664,
+            "mean": 0.4948152544575906,
+            "p95": 0.8676950647101277
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 1.154183803261176,
+            "mean": 0.5581920904066019,
+            "p95": 1.1504248390962262
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 1.2219768808844527,
+            "mean": 0.781123471993736,
+            "p95": 1.1099674970587674
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 1.2339450565950776,
+            "mean": 0.8328743497380412,
+            "p95": 1.1568302946368711
+          }
+        }
+      },
+      "44": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.0,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 1.3603495284358527,
+          "mean": 0.6304686177382787,
+          "p95": 1.2305885838361028
+        },
+        "unique_codes": 1,
+        "validation_nearest_goal_distance": {
+          "maximum": 1.3635934885276535,
+          "mean": 0.6662794211168849,
+          "p95": 1.3175601254610219
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 1.305852799087262,
+            "mean": 0.41838604448789096,
+            "p95": 0.9285076227892992
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 1.2717997683615914,
+            "mean": 0.5159174691680541,
+            "p95": 1.0198763610266686
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 1.3353446638486175,
+            "mean": 0.6013544218128167,
+            "p95": 1.331283887025604
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 1.3502133534418168,
+            "mean": 0.8608940465646184,
+            "p95": 1.287697160238543
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 1.3635934885276535,
+            "mean": 0.9348451235510444,
+            "p95": 1.3372746450028314
+          }
+        }
+      },
+      "55": {
+        "maximum_support_distance": 0.0,
+        "mean_pairwise_distance": 0.0,
+        "minimum_pairwise_distance": 0.0,
+        "observed_examples_in_sensor_bounds_fraction": 1.0,
+        "train_nearest_goal_distance": {
+          "maximum": 0.815622508874295,
+          "mean": 0.5280564900795683,
+          "p95": 0.800246268306535
+        },
+        "unique_codes": 1,
+        "validation_nearest_goal_distance": {
+          "maximum": 0.815622508874295,
+          "mean": 0.5537915319690275,
+          "p95": 0.815622508874295
+        },
+        "validation_scene_nearest_goal_distance": {
+          "17827a19a786b76ecbc36011d290bff4e548c865363a6712a158976d05827072": {
+            "maximum": 0.815622508874295,
+            "mean": 0.47192121299855777,
+            "p95": 0.6463933223207731
+          },
+          "78ee2aa8ea48c2f4a2c706c30d038b5cb5a3aa2fe14e5c8afdc188ad222f9ecd": {
+            "maximum": 0.815622508874295,
+            "mean": 0.5251864047237231,
+            "p95": 0.815622508874295
+          },
+          "8e4fd79fe7dd0c570fd478306a0f5a0dac2b6242b2bda8c23742c7210318e6b7": {
+            "maximum": 0.815622508874295,
+            "mean": 0.564989166680396,
+            "p95": 0.815622508874295
+          },
+          "9399cb833864dad72f88497927f9f6f6837718bd143b7446c17216ab7712ec6d": {
+            "maximum": 0.815622508874295,
+            "mean": 0.578471003093243,
+            "p95": 0.815622508874295
+          },
+          "f5ad12689633d843d33e75e61d958168ed6625e00a85400bcd779bbdf359a2ae": {
+            "maximum": 0.815622508874295,
+            "mean": 0.6283898723492183,
+            "p95": 0.815622508874295
+          }
+        }
+      }
+    }
+  }
+}
