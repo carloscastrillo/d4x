@@ -267,3 +267,46 @@ This document records **verified progress**, not a speculative transcript. Entri
   and final checks pending at this entry. Draft status preserves that boundary.
 - Account five-hour budget reached 15%, then 5% remaining; owner requested stop
   if either usage limit exhausts. No reset/purchase requested or consumed.
+
+## 2026-11-25 — Resumed and validated parallel research
+- Resumed after the observed five-hour quota reached 100%. Last saved draft
+  implementation `c33ad9a` had not been pushed; PR #4 still contained only the
+  frozen protocols. The background uncertainty experiment had completed locally.
+  No account reset/purchase was consumed. Work continues under the renewed window.
+- Fixed only the synthetic goals fixture: it now supplies five distinct TRAIN
+  and VALIDATION scene identities, preserving its 16 known observations per
+  split. Production minimums/guards remain unchanged. Added variable-action
+  recursive arithmetic and a real dataset-to-rollout test for episode boundaries,
+  identical horizon windows and future target offsets.
+- Final suite: 76 passed (27.48 s); ruff lint/format and strict mypy pass
+  (21 files). Simulator-only suite: 13 passed (0.08 s). Independent correctness
+  reviews of all three modules and safety found no material defects. Four
+  simplify angles completed: reused helpers retained; redundant tail aggregate
+  branch removed; repeated scene/policy string-array construction cached once;
+  research logic remains separate from any safety/actuation authority.
+- TRA-55: 5/20/50 nested training scenes on a common fresh 20-scene evaluation.
+  Ridge mean scene MSE 0.01014743 / 0.01283149 / 0.01094852; 50 versus 5 worsens
+  mean MSE 7.89%, improves only 3/20 scenes, and worsens both policy strata.
+  Mean scene p99 improves. Predeclared scaling gate fails; no size/test retuning.
+  Known added Gaussian label noise is separated arithmetically from clean
+  residual, not identified as physical irreducible uncertainty. TRA-55 remains
+  In Progress. Final data: 80 scenes / 160 episodes / 64,000 transitions,
+  337 files / 94,278,829 bytes. Two complete collections match every byte and
+  original learner content; final fits/noise replay byte-identically and every
+  scientific outcome survives cleanup. Separate collector/predictor lineage.
+- TRA-58: supported PCA2 goal candidates, 32 per strategy over five seeds.
+  Farthest-point TRAIN p95 nearest-goal distance 0.14695737 versus random
+  0.21390976 (31.30% lower); all batches have 32 unique supported codes. Limited
+  generation gate passes. Two goal runs match every artifact byte. Accept
+  learned space/generator scope; no reaching, skill or competence claim and no
+  closure of TRA-59/60. Original input lineage clarified in ADR 0008.
+- TRA-33: accept preliminary current-system risk report/protocol, with explicit
+  absent physical watchdog/cutoff/battery/rotor/sensor validation. TRA-34/36 and
+  physical gates remain separate and unpassed. TRA-56 remains In Progress:
+  conditional prediction is delivered, but readiness fails and action selection
+  is absent. Acceptance boundaries: `docs/acceptance/parallel-research.md`.
+- Compact results/methods/provenance: `experiments/session-06-uncertainty/`,
+  `session-06-rollout/`, `session-06-goals/`. No old numerical artifacts changed.
+  Evaluation seeds 10000–10019 and 11000–11019 are now spent; reserve 100–104
+  untouched. Publication commit/CI and accepted task states linked in PR #4
+  and Linear; PR #4 stays stacked on open PR #3, with no automatic merge.

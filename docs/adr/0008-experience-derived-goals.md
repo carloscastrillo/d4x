@@ -90,8 +90,8 @@ and duplicate behavior are independently specified; deny network via the
 repository fixture. Do not overwrite prior runs.
 
 ```powershell
-uv run --offline --frozen python -m d4x.goals --dataset experiments/runs/session-02-rebuilt-20261124 --protocol experiments/goals.toml --output experiments/session-06-goals/run
-uv run --offline --frozen python -m d4x.goals --dataset experiments/runs/session-02-rebuilt-20261124 --protocol experiments/goals.toml --output experiments/session-06-goals/replay
+uv run --offline --frozen python -m d4x.goals --dataset experiments/runs/session-02-dataset --protocol experiments/goals.toml --output experiments/runs/goals-run
+uv run --offline --frozen python -m d4x.goals --dataset experiments/runs/session-02-dataset --protocol experiments/goals.toml --output experiments/runs/goals-replay
 ```
 
 Alternatives: reuse the previous dynamics-linked PCA, random goals, interpolate
@@ -104,3 +104,9 @@ training scenes, the sensor selection and an engineered diversity objective.
 Compressed ranges can alias distinct physical states. No hardware, action
 policy, safety claim, downstream task closure or autonomous-learning gate
 follows from success here.
+
+2026-11-25 reproduction clarification: the archived run uses the preserved
+`session-02-dataset` root, including its manifest lineage. A current-code rebuild
+with the pinned config/train/validation bytes reproduces models, goals and
+metrics; its full collector manifest and goal-run lineage hash may differ.
+This path clarification changes no frozen algorithm, parameters or data roles.

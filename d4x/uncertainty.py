@@ -60,9 +60,7 @@ def error_metrics(samples: Samples, prediction: Array) -> dict[str, Any]:
             "worst_scene_mse": max(t["mse"] for t in tails.values()),
             "mean_scene_p95": statistics.mean(t["transition_mse_p95"] for t in tails.values()),
             "mean_scene_p99": statistics.mean(t["transition_mse_p99"] for t in tails.values()),
-            "worst_transition_mse": float(transition_mse.max())
-            if policy is None
-            else max(t["max_transition_mse"] for t in tails.values()),
+            "worst_transition_mse": max(t["max_transition_mse"] for t in tails.values()),
         }
 
     return {
@@ -90,6 +88,8 @@ def target_noise_study(
     ):
         raise ValueError("Invalid repeated target-noise settings")
     rng = np.random.default_rng(seed)
+    scene_ids = np.array(samples.scenes)
+    policies = np.array(samples.policies)
     result: dict[str, Any] = {}
     for sigma in deviations:
         noise = rng.normal(0.0, sigma, (repeats, *samples.targets.shape))
@@ -115,7 +115,7 @@ def target_noise_study(
             }
             scene_values = {
                 scene: {
-                    metric: float(value[np.array(samples.scenes) == scene].mean())
+                    metric: float(value[scene_ids == scene].mean())
                     for metric, value in values.items()
                 }
                 for scene in sorted(set(samples.scenes))
@@ -124,12 +124,7 @@ def target_noise_study(
             for policy in sorted(set(samples.policies)):
                 policy_values[policy] = {
                     metric: statistics.mean(
-                        float(
-                            value[
-                                (np.array(samples.scenes) == scene)
-                                & (np.array(samples.policies) == policy)
-                            ].mean()
-                        )
+                        float(value[(scene_ids == scene) & (policies == policy)].mean())
                         for scene in sorted(set(samples.scenes))
                     )
                     for metric, value in values.items()

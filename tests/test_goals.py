@@ -87,8 +87,8 @@ def write_fixture(directory: Path, shift: float = 0) -> Path:
             {
                 "schema_version": 1,
                 "split": split,
-                "scene_id": scene,
-                "episode_id": f"random:{seed}",
+                "scene_id": f"{scene}-{seed + index % 5}",
+                "episode_id": f"random:{seed + index % 5}",
                 "observation": {
                     "ranges_m": (2 * value).tolist(),
                     "time_s": 99999,
@@ -97,15 +97,18 @@ def write_fixture(directory: Path, shift: float = 0) -> Path:
                 "next_observation": {"ranges_m": [99999, -99999, 99999]},
                 "action_executed": [99999, -99999],
             }
-            for value in values
+            for index, value in enumerate(values)
         ]
         (directory / f"{split}.jsonl").write_text(
             "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8"
         )
     # No test file or audit directory exists: they are unnecessary at this boundary.
     manifest = {
-        "splits": {"train": [1000], "validation": [2000]},
-        "scenes": {"train": {"1000": "training"}, "validation": {"2000": "diagnostic"}},
+        "splits": {"train": list(range(1000, 1005)), "validation": list(range(2000, 2005))},
+        "scenes": {
+            "train": {str(seed): f"training-{seed}" for seed in range(1000, 1005)},
+            "validation": {str(seed): f"diagnostic-{seed}" for seed in range(2000, 2005)},
+        },
         "counts": {split: {"transitions": 16} for split in ("train", "validation")},
     }
     (directory / "dataset-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -119,7 +122,8 @@ def write_fixture(directory: Path, shift: float = 0) -> Path:
         "minimum_train_p95_reduction = 0.1\n"
         + "[input_sha256]\n"
         + "".join(f'"{name}" = "{digest}"\n' for name, digest in hashes.items())
-        + "[scenes]\ntrain = [1000]\nvalidation = [2000]\n",
+        + "[scenes]\ntrain = [1000, 1001, 1002, 1003, 1004]\n"
+        + "validation = [2000, 2001, 2002, 2003, 2004]\n",
         encoding="utf-8",
     )
     return protocol
