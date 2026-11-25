@@ -1,0 +1,9 @@
+seeds = [11, 22, 33, 44, 55]
+attempts = 800
+window = 20
+exploration = 0.2
+noise_penalty = 2.0
+fast_practices = 200
+slow_practices = 400
+minimum_competence_advantage = 0.1
+maximum_extra_noise_fraction = 0.05
