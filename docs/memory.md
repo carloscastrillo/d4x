@@ -20,9 +20,8 @@ from pathlib import Path
 import numpy as np
 from d4x.memory import Encoder, Memory
 
-train = np.array([[0., 0.], [1., 1.], [1., 0.]])
-encoder = Encoder.fit(train, seed=11, units=4, recurrent_norm=0.8,
-                      input_gain=0.5, leak=0.5)
+train = np.array([[0.0, 0.0], [1.0, 1.0], [1.0, 0.0]])
+encoder = Encoder.fit(train, seed=11, units=4, recurrent_norm=0.8, input_gain=0.5, leak=0.5)
 memory = Memory(encoder, capacity=2, max_bytes=8192)
 memory.advance(np.array([0.2, 0.3]), "episode-a", 1)
 memory.remember(np.array([0.4, 0.5, 0.6]))

@@ -552,3 +552,8 @@ This document records **verified progress**, not a speculative transcript. Entri
   foundations; TRA-50 is separately unblocked by the accepted IMU contract.
 - Account five-hour remaining14% observed during validation; owner requested
   stop when either window exhausts. No reset credit or purchase consumed.
+- Ubuntu CI at de6734b caught an unformatted Python fence in docs/memory.md,
+  added after the last whole-tree format check. Reproduced locally, formatted
+  the example, then whole-tree Ruff format/check pass (82 files). Executed the
+  documented example successfully using a fresh ignored checkpoint path.
+  Documentation-only correction; no scientific source/data/method changed.
