@@ -346,3 +346,33 @@ This document records **verified progress**, not a speculative transcript. Entri
   learning. Next dependent work is TRA-60 goal-conditioned practice in the
   simulator, with a protocol committed before real outcomes. No physical gate
   or autonomous-competence claim follows from this selector benchmark.
+
+## 2026-11-25 — Goal-conditioned practice in the simulator
+- TRA-59 accepted for its controlled selector contract, CI86passed at `6ef6b88`,
+  [PR #5](https://github.com/carloscastrillo/d4x/pull/5). TRA-60 unblocked and
+  started; protocol frozen as `9b9e13b` before actual simulator outcomes, with
+  separate implementation/review roles. Branch `tra-60-goal-conditioned-practice`
+  is based on PR #5 and does not imply its automatic merge.
+- Learned inverse memory maps initial/desired sensor ranges to observed continuous
+  constant wheel parameters; 800 attempts per learner/seed, progress and uniform,
+  five training seeds and five training geometries. No pose/map/scene-ID feature.
+  Frozen evaluation: 20 unseen scenes x eight pinned sensor goals x five seeds,
+  twenty steps maximum, common success/stopping rule. Zero initially achieved
+  exclusions in this frozen set; no updates during evaluation.
+- Sensory success: trained progress 28.50%, untrained constant 10.75%, random
+  10.25%, heuristic 5.00%; improvement in 5/5 seeds. Gate passes. Uniform learner
+  reaches 28.875%, slightly higher: policy practice improves performance, but
+  progress selection has no demonstrated advantage over uniform here.
+- 98 integrated tests passed (73.19 s), lint/format and strict mypy pass
+  (25 files). Twelve focused tests include two complete offline experiments.
+  All fourteen artifacts/run match byte-for-byte; 8,000 training attempts,
+  4,000 evaluation attempts and ten frozen model exports are SHA-referenced
+  in ignored raw evidence. Root verified full replay, compact copies, source
+  and input/protocol hashes. Independent correctness review approves; four
+  cleanup angles found no justified changes. Evidence `session-08-reaching/`.
+- This accepts bounded sensory goal-conditioned practice only. Motor primitive
+  family, five training geometries, partial-observation aliasing and frozen
+  previous goal candidates limit generality. No physical position reaching,
+  world-model planning, emergent autotelia or hardware safety claim. Evaluation
+  15000–15019 now spent; reserved 100–104 remain unused. Publication CI and
+  Linear acceptance are recorded at the exact head; broad gates stay unpassed.

@@ -1,0 +1,154 @@
+{
+  "artifacts_sha256": {
+    "attempts.jsonl": "725373b791e0ff5c3a5406a81fe2c4c0b01d312b18062b58ac3267aa9ce6fe05",
+    "evaluation.jsonl": "744e09617735cd4ec65ee1020e64819082c50e0c6dae7871e9e2247be06b8a8b",
+    "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
+    "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
+    "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
+    "model-progress-44.json": "69e0ac0507ee2f186307589f99fa4e6991b85734042c95ee6a4af55c27814fe2",
+    "model-progress-55.json": "48ba7d5c09d3be2f1077edbfaa6216376370656d275455c3efb9557f06a5c6a9",
+    "model-uniform-11.json": "cc5c9d8f96762b51aac8c0a86645dfe3b5500d8333aec5ea02a4b243a134a0f0",
+    "model-uniform-22.json": "fb0c0a9864a02b5fa496cd778cb4ca7f99c25b579e34f0b187d741d40f9eb3ab",
+    "model-uniform-33.json": "f0af6dfc0162abef68283160556ad8d0b5f4cb13b9a107c34a33104fc0461004",
+    "model-uniform-44.json": "209d11a0ffdb4a719cb3406554ef43d73d8f1a9b346c06cb992a5aefc9f676f9",
+    "model-uniform-55.json": "bbae6c7a152ec38a950494af19ae6a1897cdbfa74ecb6236b6a049cc58db1f72",
+    "report.json": "6d03b2403533e531326a2a493ebfdbfd991ee4530cc5d0261af0a8dce773076a"
+  },
+  "goals": [
+    [
+      1.0,
+      1.0,
+      0.2529822444873136
+    ],
+    [
+      0.07125508741025281,
+      0.10020776418481843,
+      1.0
+    ],
+    [
+      0.3973013434321934,
+      0.11246775408453313,
+      0.08916732431733973
+    ],
+    [
+      0.5135324401819961,
+      1.0,
+      1.0
+    ],
+    [
+      0.5098386460323538,
+      0.6272137226691381,
+      0.48347938936070917
+    ],
+    [
+      1.0,
+      0.12101133044574555,
+      0.07479484570691697
+    ],
+    [
+      1.0,
+      1.0,
+      0.7965713747456581
+    ],
+    [
+      0.2169681920376597,
+      0.2154226775529689,
+      0.5112838021713739
+    ]
+  ],
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "protocol": {
+    "attempts": 800,
+    "competence_epsilon": 1e-09,
+    "evaluation_scenes": [
+      15000,
+      15001,
+      15002,
+      15003,
+      15004,
+      15005,
+      15006,
+      15007,
+      15008,
+      15009,
+      15010,
+      15011,
+      15012,
+      15013,
+      15014,
+      15015,
+      15016,
+      15017,
+      15018,
+      15019
+    ],
+    "goal_count": 8,
+    "goal_seed": "11",
+    "goal_strategy": "farthest",
+    "goals_sha256": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+    "minimum_improved_seeds": 4,
+    "minimum_success_advantage": 0.1,
+    "motor_exploration": 0.2,
+    "motor_sigma": 0.2,
+    "noise_penalty": 2.0,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "selector_exploration": 0.2,
+    "steps": 20,
+    "success_tolerance": 0.1,
+    "train_scenes": [
+      13000,
+      13001,
+      13002,
+      13003,
+      13004
+    ],
+    "window": 20
+  },
+  "protocol_sha256": "481f53d46f75abc55a35db303f9a9539b3d75868e21156e97ef1f06d3f62eb1c",
+  "python": "3.12.10",
+  "scenes": {
+    "evaluation_scenes": {
+      "15000": "db62d71bafc5985215090f080775b64245bf41ecda5e4e31b0ee1ea499337ab5",
+      "15001": "6fda6291378f93e8b789d6f0f08bd389d0c086d8231b16397e478c4b35e4ab42",
+      "15002": "9aaded66073b57eea3ba516d724f08d3b35f721abd1fe0b8330dfac42d840120",
+      "15003": "de4e7f9117c77063e9fd4154081e3c3c176ec14190c73413a1dd6ed131b37186",
+      "15004": "e0d474f0dfb5fbea5935f912bdcd65395a6a302dafd39aded6c47a15d9636bb9",
+      "15005": "d30dea7d1876692609cb2a8c892f93c1359b172c7e7163e9e3182604d4dc130e",
+      "15006": "43bf0d4ca73481485eb3ff12af445df8edea3879aa4d164143c9e733fc3b5656",
+      "15007": "2bc5ea32575cc2f638fedf95409da2e22a41dc43e3b9a949df21e003c7aaa494",
+      "15008": "1735664208980bec9e4ddb45f4c023c864c52acb95ff2633040f5c91c6642fc4",
+      "15009": "9f477c4be20590566ad9ec873fbc3d0292d30a9de8cd8574e6dcdb8d21a7b96b",
+      "15010": "fdf7c69bbc38fcb688e3f6df7fc5bb627f122cea62ba9033fc92e629b21661de",
+      "15011": "0fc0c8d9600e75c2f7444b2ac12b427eef84b6e1dc5bb8f676ae73bcffa7739e",
+      "15012": "5615b074cbc1bf7757640fb43ccdf8b5cbfb493717cdb9160710c5c9ea3f8f43",
+      "15013": "94a68150e067abcd224898398e48502b1b5aba581b91c4409e93193f85c9d241",
+      "15014": "f9f2c0634017b1a5e894508d028d79b26e3f7be6f9f8f9ca3194a33f9f08f0f4",
+      "15015": "d402d13947dd95173bfe157a829c1bf53a9f65c372b9ea0bf9a4ecb1455437d7",
+      "15016": "ed4fc4fac6d3f4c9375c5fd57e0292165706033434852f4451accfdca38bd227",
+      "15017": "9df202f6a554b499d80075eaf1afd16a812dc482f88795d215de1a9a1c3c2f87",
+      "15018": "8ae74ce5813f4401654eeb725c25b38ea723b6c1689700754dd38fa2880418ab",
+      "15019": "84f16b2d469fbc45faf71b9c4951f7ffb8c719b4a851d13c02a8df24b3740c8f"
+    },
+    "train_scenes": {
+      "13000": "c6f71c7fdcb4b7113eba24a3b9a7ab2b64ffed49b818e8dbf318a9be4a17d67c",
+      "13001": "c4ee51c560982b42af676261efea9a2e30832236bc462e7ed0aed65a5641331c",
+      "13002": "e485e55f0ae3bfd8f9673614fc9cdabda435c250a4431d1f784878bdbcc65dbb",
+      "13003": "1fd54c5bd04e006901971f0bd219cf88cfcb1a9fef4cdbb9c62469e65a10d192",
+      "13004": "ad924d9f6c0f7cafe15d02756817c9954af5a3c8ae6353d9410e6d33872ab026"
+    }
+  },
+  "source_sha256": {
+    "competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "reaching.py": "754f06ddad1807097e544576884237ff2e70119d9a8db542707c3bafeca7c2fd",
+    "sim.py": "3bb57a2eb6090c08656de21b9477b851d660cb423e43e221c3fd3d37f53b879d"
+  }
+}

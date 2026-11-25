@@ -2,13 +2,27 @@
 
 **D4X ("Dax")** is an experimental, completely offline, embodied autonomous agent research project. Its long-term hardware target is a lightweight ground–air hybrid robot with multimodal sensing, a learned world model, self-generated goals, reusable learned skills, and independent safety controls.
 
-**Project status:** Reproducible ground simulation baseline. No physical flight or autonomous learning capability is claimed to exist yet.
+**Project status:** Reproducible ground simulation with bounded sensory goal learning.
+Physical flight, general navigation and emergent autotelia remain unvalidated.
 
 TRA-59 adds a bounded competence-progress goal selector; run
 `uv run --offline --frozen python -m d4x.competence --output experiments/runs/competence-run`.
 [Session 07](experiments/session-07-competence/RESULTS.md) validates its mathematical
 contract against uniform/error-seeking controls. These synthetic results are
-separate from learned goal-reaching skills, which remain TRA-60.
+separate from learned goal-reaching skills, evaluated in TRA-60.
+
+TRA-60's [bounded sensor-goal experiment](experiments/session-08-reaching/RESULTS.md)
+now demonstrates improvement after practice: 28.50% held-out sensory success
+versus 10.75% untrained. A uniform curriculum reaches 28.875%, so no advantage
+for progress-based selection is established. In the locked environment:
+
+```powershell
+python -m d4x.reaching --output experiments/runs/reaching-run
+```
+
+Constant motor
+primitives and sensory goals are explicit limits; no physical navigation or
+emergent-autotelia capability is claimed.
 
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
