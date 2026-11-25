@@ -1,0 +1,18 @@
+# Frozen fresh calibration/evaluation scenes for the one-step-history protocol.
+# validation means calibration here; selection uses original validation only.
+[splits]
+train = [1000, 1001, 1002, 1003, 1004]
+validation = [6000, 6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015, 6016, 6017, 6018, 6019]
+test = [7000, 7001, 7002, 7003, 7004, 7005, 7006, 7007, 7008, 7009, 7010, 7011, 7012, 7013, 7014, 7015, 7016, 7017, 7018, 7019]
+
+[environment]
+arena_m = 6.0
+radius_m = 0.12
+wheel_base_m = 0.25
+wheel_speed_m_s = 0.6
+dt_s = 0.1
+max_steps = 400
+energy_j = 60.0
+idle_w = 0.2
+drive_w_per_m_s = 1.5
+range_m = 2.0

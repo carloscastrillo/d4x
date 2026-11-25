@@ -5,3 +5,6 @@ experiments/session-01/*.csv text eol=lf
 experiments/session-01-reviewed/*.json text eol=lf
 experiments/session-01-reviewed/*.csv text eol=lf
 experiments/session-02/*.json text eol=lf
+experiments/session-03/*.json text eol=lf
+experiments/session-04/*.json text eol=lf
+experiments/session-05/*.json text eol=lf

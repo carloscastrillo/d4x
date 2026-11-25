@@ -1,0 +1,3 @@
+# Content identity is stable across collector source/runtime provenance changes.
+dataset_content_sha256 = "1450239963c3470e33faaf755976b33a99bfb3995934856f451baa70d46c2d2f"
+alphas = [0.000001, 0.001, 0.1, 1.0, 10.0]

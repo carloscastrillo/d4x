@@ -141,3 +141,99 @@ This document records **verified progress**, not a speculative transcript. Entri
 - Limits: software review does not demonstrate learned autonomy, physical
   dynamics or hardware safety. TRA-33 FMEA remains open. After integration,
   TRA-53 is the next scientific model experiment enabled by the dataset.
+
+## 2026-11-22 — Session 03: first fitted sensor-dynamics predictor
+- TRA-53 unblocked by completed TRA-52; branch `tra-53-dynamics-baseline`, based
+  on merged main `701f67c`. PR #2 is merged as that commit; eight foundation/data
+  tasks are Done. TRA-53 stays In Progress; no latent/uncertainty completion claim.
+- Protocol committed before first frozen-data fit as `a360d17`: train-only
+  normalization/fits, validation-only alpha selection, then one test evaluation.
+  Quadratic ridge predicts only three next ranges; no pose/map/time/energy/IDs
+  as inputs. Controls: persistence and separately selected no-action ridge.
+- Mean test scene MSE: persistence 0.00517544, ridge 0.00375233, no-action
+  0.00511554. Ridge improves 27.5%, on all five scenes; paired descriptive 95%
+  interval of difference [-0.00185997, -0.00098623]. Alphas 0.001 / 0.1.
+- 37 tests pass, lint/format and mypy pass. Separate full experiment replay is
+  byte-identical. Synthetic action-dependent held-out dynamics and artifact/
+  manifest binding verified. No additional dependencies or hardware actuation.
+- Evidence: `experiments/session-03/RESULTS.md` plus models/metrics/provenance.
+  Full-manifest pin intentionally requires preserved historical dataset sources
+  and runtime; new provenance requires a separately frozen protocol.
+- Limits: supervised one-step prediction only, five in-distribution test scenes,
+  no calibrated uncertainty or learned latent encoder. Test scenes are now used;
+  no future tuning against them as if untouched. Reserved 100–104 remain unused.
+
+## 2026-11-24 — Session 04: latent models and scene-block uncertainty
+- TRA-53 continuation in [PR #3](https://github.com/carloscastrillo/d4x/pull/3).
+  Review reproduced a P2 reproducibility defect: identical regenerated learner
+  records were rejected when collector/runtime provenance changed the manifest.
+  Pin exact config/learner-file content instead; keep verified full-manifest
+  hashes as lineage. Rebuilding the original dataset now reproduces every
+  original numerical model result exactly. Historical artifacts are unchanged.
+- Protocol, data recipe and ADR 0004 committed as `bc4c224` before fresh data
+  collection or latent/calibration outcomes. Fit learned 2D/3D PCA encoders on
+  original training ranges, action-conditioned latent delta regressors on train
+  transitions, and choose alpha only on original validation. Frozen original
+  ridge/no-action models restored from the SHA-pinned session-03 artifact.
+- Collected 20 fresh calibration and 20 fresh evaluation scenes, plus the five
+  original training scenes: 90 episodes / 36,000 transitions. Full local data:
+  `experiments/runs/session-04-data/`, 197 files / 53,045,649 bytes. Scene/seed
+  exclusions and exact training/environment identity verified. Scene maxima,
+  not correlated timesteps, define conformal scores; radii frozen before test.
+- Fresh mean scene MSE: persistence 0.01505469, ridge 0.01360190, no-action
+  0.01436096, PCA2 0.02537997, PCA3 0.01364199. Ridge improves 9.65%; compressed
+  PCA2 worsens error 68.59%. The original five-scene 27.5% result is not a
+  general improvement guarantee. PCA3 is a learned rotation, not compression.
+- Ridge intervals cover 18/20 complete scenes, but average 94.54% of sensor
+  support (1.891 m of 2 m). Every predictor fails the predeclared usefulness
+  gate (observed scene coverage >=90% AND mean width <=50%). Keep this as a
+  research baseline; the result does not justify planning or physical safety.
+- Validation: 53 tests passed (47.17 s), ruff lint/format and strict mypy
+  passed (15 files). Synthetic latent prediction, discarded-component/target
+  invariance, finite-sample order statistic, clipping, complete-scene coverage,
+  frozen-model identity and overlap rejection are checked. Separate full replay
+  matches all four final-source artifact bytes. Independent code review found
+  no material remaining defects; simplify findings were applied and rechecked.
+- Compact evidence: `experiments/session-04/RESULTS.md`, point models,
+  calibration scores/radii, evaluation report, source/artifact hashes and a
+  fresh-data manifest copy. Current-code reconstruction is documented. CI for
+  the updated head is checked at publication and recorded in GitHub/Linear.
+- TRA-53 remains In Progress; no downstream issue or physical gate is closed.
+  Scene exchangeability is assumed, not established; no OOD, multi-step,
+  epistemic/aleatoric or autonomous-goal claim. Evaluation seeds 5000–5019 are
+  now spent; reserved 100–104 remain unused. Next scientific decision: a newly
+  frozen partial-observability/history experiment before adding model complexity.
+
+## 2026-11-24 — Session 05: one preceding observation/action
+- TRA-53 / PR #3 continuation. ADR 0005, history parameters and new scene recipe
+  frozen as `ee4615f` before collection or outcomes. TRA-54 remains dependent;
+  a one-step finite history diagnostic does not implement recurrent memory.
+- Added preceding ranges/executed action, aligned within each episode; omitted
+  the first transition from every control. Matched train/selection each 3,990
+  rows; fresh calibration/evaluation each 15,960. Exclude original and SHA-pinned
+  session-04 scene IDs/seeds. Fresh raw data: `experiments/runs/session-05-data/`,
+  197 files / 53,044,154 bytes, 36,000 transitions including reused training.
+- Reused ridge, validation-only alpha selection and scene-block calibration.
+  New controls: matched current-only and duplicated-current inputs. Alphas
+  selected as 0.001 / 0.001 / 0.1 for current/history/duplicate respectively.
+- Negative primary result: history MSE 0.01892938 versus current 0.01716942,
+  10.25% worse mean error despite improvement in 14/20 scenes. Paired mean
+  difference +0.00175996. Duplicate control MSE 0.01728204. History improves
+  random-policy prediction but worsens heuristic-policy prediction; no causal
+  claim or post-test tuning. The predeclared history criterion fails.
+- All six predictors fail the coverage/width usefulness gate again. History
+  covers 17/20 complete scenes with 94.49% mean support width. Do not promote
+  this variant to planning or infer that greater memory complexity is justified.
+- Final checks: 56 tests passed (60.27 s), ruff lint/format and strict mypy pass.
+  Exact interleaved-episode history/targets, hidden-history held-out prediction,
+  missing-history rejection, model restore, matched counts, prior-scene
+  exclusion and exclusion SHA are checked. Independent review found no material
+  defects. Simplify selection duplication fixed and full checks rerun.
+- Two full final-source runs match all four artifact bytes. Numeric outcomes
+  survive cleanup; session-04 report reproduces exactly under current code.
+  Python sockets/DNS denied for tests and full experiments. Evidence and full
+  recipe: `experiments/session-05/RESULTS.md` plus compact JSON artifacts.
+- No issue or physical gate closed. Evaluation 7000–7019 is now spent;
+  reserved 100–104 untouched. Next candidate investigation: training-scene
+  learning curve and tail-error diagnostics under a newly frozen protocol.
+  Updated-head CI is verified at publication and linked in GitHub/Linear.

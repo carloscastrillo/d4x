@@ -1,0 +1,18 @@
+# Fresh scenes, fixed before model/calibration/evaluation results are inspected.
+# validation is the calibration partition here, NOT the model-selection set.
+[splits]
+train = [1000, 1001, 1002, 1003, 1004]
+validation = [4000, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019]
+test = [5000, 5001, 5002, 5003, 5004, 5005, 5006, 5007, 5008, 5009, 5010, 5011, 5012, 5013, 5014, 5015, 5016, 5017, 5018, 5019]
+
+[environment]
+arena_m = 6.0
+radius_m = 0.12
+wheel_base_m = 0.25
+wheel_speed_m_s = 0.6
+dt_s = 0.1
+max_steps = 400
+energy_j = 60.0
+idle_w = 0.2
+drive_w_per_m_s = 1.5
+range_m = 2.0

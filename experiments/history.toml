@@ -1,0 +1,15 @@
+original_content_sha256 = "1450239963c3470e33faaf755976b33a99bfb3995934856f451baa70d46c2d2f"
+selection_sha256 = "2eff37c541b6258c14783ffcd7317d1c219f7ef7e7f0a9372e01c1eb84b8c816"
+excluded_manifest = "experiments/session-04/fresh-data-manifest.json"
+excluded_manifest_sha256 = "d0045fb7e02884c9ec4c4c0649cb19ffb59b8720abdd67b2b9ae5df70e842fd6"
+history_steps = 1
+min_relative_mse_reduction = 0.05
+min_improved_scene_fraction = 0.7
+miscoverage = 0.1
+max_mean_interval_width = 0.5
+alphas = [0.000001, 0.001, 0.1, 1.0, 10.0]
+latent_dimensions = []
+calibration_seed_start = 6000
+calibration_scene_count = 20
+evaluation_seed_start = 7000
+evaluation_scene_count = 20
