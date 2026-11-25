@@ -440,3 +440,30 @@ This document records **verified progress**, not a speculative transcript. Entri
   57 Backlog. TRA-64 remains blocked by TRA-62; no bypass. Next useful unblocked
   foundation is TRA-44 observation contracts (blocker TRA-38 Done), which can
   support explicit sensor units/timing/validity before expanding observations.
+
+## 2026-11-25 — Versioned observation contract
+- TRA-44 unblocked by TRA-38; branch `tra-44-observation-contract`, stacked on
+  PR #8. Perception epic TRA-23 started, not completed. New ADR0013 and
+  `docs/observations.md` define version1 clock/units/masks/calibration/confidence.
+- Frozen Channel/Frame and strict JSON decoder reject duplicate/unknown fields,
+  nonfinite or Boolean readings, bad units, inconsistent masks, future captures
+  and invalid header types. Missing components use None/false; unavailable
+  modalities are absent. Metadata confidence stays unknown unless supplied.
+- Real GroundEnv adapter maps three metric rays and synthetic energy without
+  adding pose/map/scene features or changing existing Observation/Gym/datasets.
+  CLI emits a404-byte valid example, SHA256
+  `4b09171a28ac60b6e28b4b8d8014ff136b315fb6d904c315d12a3717cfa3a520`.
+- 20 focused tests passed (0.22s); full suite138 passed (186.38s), Ruff check/
+  format and strict mypy31 files pass. Tests execute two complete40-step
+  simulator episodes with exact packet replay, real readings and explicit clocks;
+  network denied across the entire suite. Independent correctness review
+  approves; four cleanup angles found no justified changes.
+- This delivers the contract, not physical sensing, temporal fusion, stream
+  ordering/freshness, calibrated confidence probabilities or new policy inputs.
+  No new scientific evaluation scenes consumed. Task acceptance/CI linked in
+  PR/Linear; after acceptance, TRA-45 can test planar inertial sensing/bias and
+  relative orientation against audit-only truth. Other perception tasks and
+  hardware/planning/physical safety gates stay separate.
+- PR #8 publication verified via REST after connector/GraphQL errors; exact-head
+  Ubuntu CI passed at `d083a11`, run `45648825617`. TRA-63 remains In Progress
+  despite successful software checks; no negative research gate bypassed.

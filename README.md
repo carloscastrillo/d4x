@@ -38,6 +38,12 @@ TRA-63 stays In Progress. A fixed sigma0.2 keeps response within0.1 in only
 15–19% of held-out queries. Run
 `uv run --offline --frozen python -m d4x.exploration --output experiments/runs/exploration-run`.
 
+TRA-44 adds a [versioned sensor-frame contract](docs/observations.md) with explicit
+units, capture times, missing-data masks and calibration/confidence metadata.
+`uv run --offline --frozen python -m d4x.observations` emits a real range/energy
+frame from the current simulator. Existing learner observations remain unchanged;
+this contract does not add physical sensors or temporal fusion.
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),
