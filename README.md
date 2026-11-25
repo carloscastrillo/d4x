@@ -24,6 +24,13 @@ Constant motor
 primitives and sensory goals are explicit limits; no physical navigation or
 emergent-autotelia capability is claimed.
 
+TRA-61 tests whether unlabeled sensory-effect diversity transfers to new scenes.
+[Session 09](experiments/session-09-discovery/RESULTS.md) finds that selecting
+diverse training effects is insufficient: transfer is 7.5–8.56%, and held-out
+effect coverage is worse than random selection. TRA-61 stays In Progress;
+repertoire reuse (TRA-62) remains blocked. Reproduce with
+`uv run --offline --frozen python -m d4x.discovery --output experiments/runs/discovery-run`.
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),
@@ -167,7 +174,8 @@ compared to the frozen ridge controls. [Session 04](experiments/session-04/RESUL
 reports 9.65% lower ridge error on the fresh test, but intervals occupy 94.54%
 of sensor support. The compressed PCA model is worse. Every model fails the
 predeclared interval usefulness gate. These models are not ready for planning.
-TRA-53 remains In Progress; no physical or autonomous-goal capability is claimed.
+That run did not satisfy planning readiness; TRA-53's research baseline was later
+accepted separately. No physical or autonomous-goal capability follows from it.
 
 ## One preceding observation/action
 

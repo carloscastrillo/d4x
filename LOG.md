@@ -376,3 +376,35 @@ This document records **verified progress**, not a speculative transcript. Entri
   world-model planning, emergent autotelia or hardware safety claim. Evaluation
   15000–15019 now spent; reserved 100–104 remain unused. Publication CI and
   Linear acceptance are recorded at the exact head; broad gates stay unpassed.
+
+## 2026-11-25 — Unlabeled effect discovery and transfer diagnostic
+- Continued at owner's request. Verified TRA-59/60 Done, PR #5/#6 open with
+  successful exact-head CI; no additional major PR merged. Account five-hour
+  window renewed automatically; no reset credit or purchase consumed.
+- TRA-61 unblocked by TRA-60; started branch `tra-61-unlabeled-effects`, stacked
+  on PR #6. ADR 0011 and experiment protocol frozen/published as `04a4446` before
+  new outcomes. Only TRAIN practice regenerated; no old evaluation input.
+- Selected 16 unlabeled sensory-effect options by farthest/random/repeated from
+  800 examples per seed/source (five seeds, progress and uniform practice).
+  Actual commands and 1--20-step durations retained; all options fixed before
+  executing new scenes 17000--17019. Independent 32-option reference per scene.
+- Negative result: FPS mean scene p95 coverage distance 0.367993 / 0.415159
+  (progress/uniform sources), versus random 0.325105 / 0.337086: 13.19% / 23.16%
+  worse, only 1/5 seed wins each. Transfer fraction 8.5625% / 7.5%, below 50%.
+  Every repeated control collapses; exact same-scene training replay passes.
+  Novel training effects alone do not establish context-independent skills.
+- 109 tests passed (144.40 s); ruff lint/format and strict mypy pass (27 files).
+  Eleven focused tests passed (72.16 s) before bounded-memory hash/comparison
+  cleanup. Final full suite executes the frozen protocol twice with sockets/DNS
+  denied: all six artifacts/run match exactly, 90,169,400 bytes each, including
+  8,000 training attempts, 640 reference and 9,600 evaluation executions.
+  Cleanup preserves numerical reports; current source/input/artifact hashes
+  verified. Independent correctness review approves; all four cleanup angles
+  complete. No dependency or scientific threshold changed after outcomes.
+- Compact evidence: `experiments/session-09-discovery/`. Raw traces ignored;
+  hash/comparison now stream large files. Actual durations and contact counts
+  differ between strategies; no equal-consumed-budget or efficiency claim.
+- TRA-61 remains In Progress and TRA-62 remains blocked. No physical, planning,
+  general skill-discovery or emergent-autotelia gate passed. Evaluation
+  17000--17019 now spent, reserve 100--104 untouched. Next unblocked work:
+  TRA-63 calibration of stochastic exploration, without assuming transfer works.

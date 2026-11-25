@@ -1,0 +1,31 @@
+{
+  "all_artifact_bytes_equal": true,
+  "artifact_sha256": {
+    "evaluation.jsonl": "e2d5237d839b4a043348bbfeb54068454e66bf6d8ac0f0d7568ae8098b544962",
+    "manifest.json": "278fe11f90dc0d99564fdb57002d7a12aea97114f2b950581f71f793b3426578",
+    "reference.jsonl": "e39dd4c3c26bb33fabe6596a2607b7ec8f9187d7b8e54d9c1e05b2e20055f6e9",
+    "repertoires.json": "5d95ecbc625c3fae1e0432a50f25e26aef32392e1bad51934094dd71602c674d",
+    "report.json": "e572fca7091efbb623fe425c5f331e35d094cff52ebbbe6cb521287d3f3d4225",
+    "training.jsonl": "449bbee4272a251218cccdbf32319394a6f8a8f384f5cb7c9a7200fe36a0a24f"
+  },
+  "bytes_per_run": 90169400,
+  "cleanup_preserves_numerical_report": true,
+  "complete_runs": 2,
+  "executed_checks": {
+    "focused": "11 passed in 72.16s",
+    "format": "passed",
+    "full_suite": "109 passed in 144.40s",
+    "ruff": "passed",
+    "strict_mypy": "27 source files passed"
+  },
+  "network_denied": [
+    "socket.socket",
+    "socket.create_connection",
+    "socket.getaddrinfo"
+  ],
+  "protocol_frozen_commit": "04a4446",
+  "raw_run_directories": [
+    "experiments/runs/session-09-discovery-final-checks/test_full_frozen_discovery_rep0/first",
+    "experiments/runs/session-09-discovery-final-checks/test_full_frozen_discovery_rep0/replay"
+  ]
+}
