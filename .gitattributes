@@ -15,3 +15,4 @@ experiments/session-08-reaching/*.json text eol=lf
 experiments/session-09-discovery/*.json text eol=lf
 experiments/session-10-exploration/*.json text eol=lf
 experiments/session-12-imu/*.json text eol=lf
+experiments/session-13-memory/*.json text eol=lf

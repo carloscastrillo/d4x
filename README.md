@@ -51,6 +51,13 @@ Stationary bias calibration reduces endpoint yaw RMS from about0.40rad to
 test, not new policy learning, absolute localization or flight attitude.
 Run `uv run --offline --frozen python -m d4x.imu --output experiments/runs/imu-run`.
 
+TRA-54 adds [bounded recurrent/episodic memory](docs/memory.md), create-only
+checkpoints and corruption/quota guards. Its [fresh prediction study](experiments/session-13-memory/RESULTS.md)
+does not establish a benefit from history: recurrent MSE0.008262 versus matched
+reset-state MSE0.008244. Functional persistence and a predictive benefit are
+separate outcomes. Run
+`uv run --offline --frozen python -m d4x.memory_experiment --output experiments/runs/memory-run`.
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),

@@ -33,6 +33,7 @@ def packet() -> dict[str, Any]:
 def test_wire_packet_preserves_zero_missing_stale_and_calibration_metadata() -> None:
     frame = Frame.from_json(json.dumps(packet()))
     channel = frame.channels[0]
+    assert Frame.from_dict(packet()) == frame
     assert channel.values == (0.0, None, 1.5)
     assert channel.valid == (True, False, True)
     assert channel.time_ns < frame.time_ns

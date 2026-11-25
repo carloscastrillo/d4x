@@ -99,7 +99,10 @@ class Frame:
 
     @classmethod
     def from_json(cls, payload: str) -> "Frame":
-        document = strict_json(payload)
+        return cls.from_dict(strict_json(payload))
+
+    @classmethod
+    def from_dict(cls, document: Any) -> "Frame":
         if not isinstance(document, dict) or set(document) != {
             "schema_version",
             "episode_id",

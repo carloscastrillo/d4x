@@ -509,3 +509,46 @@ This document records **verified progress**, not a speculative transcript. Entri
   two full offline protocols under the final lock hash. Scientific source is
   identical to the148-test run and every nonmanifest artifact remains unchanged.
   Final verification/compact manifest refer to this last preserved replay.
+
+## 2026-11-25 — Bounded recurrent and episodic memory
+- TRA-45 accepted for planar sensing at `d6a1008`/PR #10 after exact-head CI148
+  passed (45653288226); no physical/3D attitude gate closed. TRA-54 unblocked by
+  accepted TRA-53, branch `tra-54-recurrent-episodic-memory` stacked on PR #10.
+  Protocol8b7a7b2 published before fits or study outcomes.
+- Added32-state fixed contractive reservoir (TRAIN normalizer, learned ridge
+  readouts), FIFO256 contextual examples, deterministic nearest retrieval and
+  create-only JSON checkpoints bounded to1MiB. Encoder identity/checksum/schema,
+  state/cursor, finite domains, quotas and broken sequences checked on load/use.
+  Frozen stores reject labels while allowing inference-state updates.
+- Fresh70episodes/14,000 packets from TRA-45 transducer: TRAIN21000--21009,
+  VALIDATION22000--22004, TEST23000--23019. Transitions3980/1990/7960, matched
+  across current-linear/reset/recurrent/persistence/episodic controls. Inputs
+  are current packet features plus actual executed next action; audit ignored.
+  Five reservoir seeds share one dataset/device profile, not independent data.
+  All models/checkpoints saved before TEST collection. Frame.from_dict reuses
+  the same decoder without extra JSON round-trips; raw NDJSON remains strict.
+- Predictive gate fails: recurrent mean scene MSE0.008261922 versus matched
+  reset0.008243939 (0.218% worse),3/5 seed wins. Linear0.008546855,
+  persistence0.008767721, episodic1NN0.094487200. No history benefit or tuning
+  after TEST; poor FIFO predictor not promoted. Functional memory acceptance
+  is separate from this predeclared predictive evidence gate.
+- Full suite160 passed (264.22s), Ruff lint/format and strict mypy36 files pass.
+  Thirteen memory tests now include an additional analytical ridge oracle;
+  final unit group12 passed/1full-study deselected (2.06s). The unchanged study
+  already ran twice in both focused12-test run (37.97s) and full suite.
+  Checkpoint tests preserve nonzero-state continuation/recall and protect FIFO,
+  freeze, corruption/recomputed invalid payloads, byte/record quota and overwrite.
+- Full offline study:13 byte-identical artifacts/run,47,185,194 bytes each.
+  Initial/final runs also match every artifact. Five recovered256-record
+  checkpoints220,804--221,337 bytes;39,800 prediction rows. Source/protocol/IMU
+  input/lock/artifact hashes checked; compact `experiments/session-13-memory/`.
+  Independent code review approves; four cleanup angles complete. Gram/RHS
+  cached once per design across four penalties before any outcomes; no new deps.
+- Accept bounded recurrent state/contextual recall/persistence only after final
+  publication checks. This is a fixed reservoir with learned readout, not a
+  trained GRU or improved agent policy. Prediction/planner/skill/exploration/
+  hardware gates remain unpassed. TEST23000--23019 spent, VALIDATION22000--22004
+  selection-only, reserve100--104 untouched. TRA-88 can follow accepted storage
+  foundations; TRA-50 is separately unblocked by the accepted IMU contract.
+- Account five-hour remaining14% observed during validation; owner requested
+  stop when either window exhausts. No reset credit or purchase consumed.
