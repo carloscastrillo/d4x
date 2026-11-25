@@ -1,0 +1,32 @@
+{
+  "artifacts_sha256": {
+    "attempts.jsonl": "4c7ee193cce8fb4ec80185f4e0514738f1fcdc723ea0ce03793c758ff92c0674",
+    "report.json": "1e71c4932c1c0b27748f33b000f093f6ebb0e7e62e221dc1303c0ab7462b13b6"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "protocol": {
+    "attempts": 800,
+    "exploration": 0.2,
+    "fast_practices": 200,
+    "maximum_extra_noise_fraction": 0.05,
+    "minimum_competence_advantage": 0.1,
+    "noise_penalty": 2.0,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "slow_practices": 400,
+    "window": 20
+  },
+  "protocol_sha256": "42123a2f4b8381b420c4be2bf1938f8708813172872978b94256a0351476de2f",
+  "python": "3.12.10",
+  "source_sha256": {
+    "competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "sim.py": "3bb57a2eb6090c08656de21b9477b851d660cb423e43e221c3fd3d37f53b879d"
+  }
+}

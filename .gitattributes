@@ -9,3 +9,4 @@ experiments/session-03/*.json text eol=lf
 experiments/session-04/*.json text eol=lf
 experiments/session-05/*.json text eol=lf
 experiments/session-06-*/**/*.json text eol=lf
+experiments/session-07-competence/*.json text eol=lf

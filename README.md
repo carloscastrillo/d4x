@@ -4,6 +4,12 @@
 
 **Project status:** Reproducible ground simulation baseline. No physical flight or autonomous learning capability is claimed to exist yet.
 
+TRA-59 adds a bounded competence-progress goal selector; run
+`uv run --offline --frozen python -m d4x.competence --output experiments/runs/competence-run`.
+[Session 07](experiments/session-07-competence/RESULTS.md) validates its mathematical
+contract against uniform/error-seeking controls. These synthetic results are
+separate from learned goal-reaching skills, which remain TRA-60.
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),

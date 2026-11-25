@@ -322,3 +322,27 @@ This document records **verified progress**, not a speculative transcript. Entri
   byte-identical and final manifests replay exactly. ADR 0007 records amendment.
   Final local suite after this correction: 76 passed (32.50 s); lint/format,
   strict mypy and all four cleanup angles checked again for the focused diff.
+
+## 2026-11-25 — Integrated baseline and competence selector
+- Owner instructed continued execution of the proposed next steps without
+  stopping. Verified private repository, exact heads, successful CI and absence
+  of outstanding review threads/change requests. PR #3 merged as
+  `6c5d6e2c5d01c9ccc7415efe28db824fdcdb22ff`; PR #4 retargeted to main then
+  merged as `462aa3e442652c00819a8015196282ee525abbd1`. Historical protocol
+  commits preserved. New branch `tra-59-competence-progress` from updated main.
+- TRA-59 unblocked by accepted TRA-58; marked In Progress. Protocol frozen
+  as `3942889` before outcomes. Implements bounded score histories, balanced
+  initialization, positive progress with empirical variance penalty and uniform
+  exploration; no model error, pose/map or actuator authority in selector inputs.
+- Synthetic controlled benchmark: progress/uniform/error final increasing-arm
+  competence 0.90250 / 0.49975 / 0.56125; noise fractions
+  0.07175 / 0.16425 / 0.15725. Limited gate passes, no post-outcome retuning.
+  These are known mathematical learning curves, not evidence of robot skills.
+- 86 tests passed (29.02 s), lint/format and strict mypy pass (23 files).
+  Independent review approves; four simplify angles completed. Two full runs
+  match all artifacts, sockets/DNS denied. Evidence: `session-07-competence/`;
+  full 12,000-event log remains in ignored runs and is SHA-referenced.
+- Research selector contract can be accepted separately from actual skill
+  learning. Next dependent work is TRA-60 goal-conditioned practice in the
+  simulator, with a protocol committed before real outcomes. No physical gate
+  or autonomous-competence claim follows from this selector benchmark.
