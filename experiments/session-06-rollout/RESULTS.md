@@ -3,7 +3,9 @@
 Protocol ADR 0007 / `rollout.toml` / recipe frozen as `1213608` before new data
 or outcomes. Frozen session-03 ridge; no fitting or model selection. Fresh
 evaluation 11000–11019, with scene ID/seed exclusion against sessions 02/04/05.
-Original training/validation records and environment checked unchanged.
+Original training/validation seeds/geometry IDs and environment checked unchanged.
+The frozen model is SHA-pinned; those two bundled partitions are not fitted or
+used as prediction inputs. Their serialization may differ across platforms.
 
 Every horizon/predictor uses 15,840 identical starting windows: 40 episodes
 of 400 transitions, retaining 396 starts per episode for maximum horizon 5.
@@ -40,3 +42,9 @@ Use new directories. Evaluation scenes 11000–11019 are now spent; reserved
 descriptive quantiles are not independent-step confidence guarantees. Exact
 replay is verified within this Python/platform only. Integrated tests and CI
 are recorded in the PR and LOG.
+
+Ubuntu CI exposed an unnecessary byte-identity check against Windows training
+records. ADR 0007 documents its replacement with scene-identity checks; all
+dataset integrity, environment, TEST-exclusion and model/prior SHA guards remain.
+The regression fails before that correction and passes afterwards. The complete
+archived numerical report remains byte-identical, with a repeated final manifest.

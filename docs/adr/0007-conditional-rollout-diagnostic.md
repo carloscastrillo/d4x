@@ -30,3 +30,14 @@ Tests must show recursion against independent arithmetic, future target
 invariance, episode boundaries and identical horizon window counts. Persist
 input/model/config/source hashes and deterministic compact reports. Physical
 execution, OOD confidence and goals reaching remain outside this diagnostic.
+
+## 2026-11-25 portability amendment
+
+Ubuntu CI reproduced that regenerated TRAIN/VALIDATION learner-file hashes can
+differ from archived Windows bytes. This diagnostic never loads those partitions
+as model inputs or fits; the original model and prior report are independently
+SHA-pinned. Check their original seeds/geometry IDs rather than requiring byte
+identity of unused records. Full dataset checksum/lifecycle checks, TEST scene
+exclusions, environment identity and frozen-model/prior hashes remain enforced.
+Raw provenance remains recorded. No consumed observation, fit, threshold or
+numerical result is changed or retuned by this identity amendment.

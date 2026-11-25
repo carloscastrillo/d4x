@@ -59,8 +59,12 @@ def run(dataset: Path, protocol_path: Path, output: Path) -> dict[str, Any]:
         raise ValueError("Evaluation seeds do not match frozen protocol")
     old = strict_json(Path("experiments/session-02/dataset-manifest.json").read_text())
     for split in ("train", "validation"):
-        if manifest["files"][f"{split}.jsonl"] != old["files"][f"{split}.jsonl"]:
-            raise ValueError("Original training/selection records changed")
+        # These partitions are not used for fitting or prediction in this diagnostic.
+        if (
+            manifest["splits"][split] != old["splits"][split]
+            or manifest["scenes"][split] != old["scenes"][split]
+        ):
+            raise ValueError("Original training/selection scenes changed")
     for name in (
         "session-02/dataset-manifest.json",
         "session-04/fresh-data-manifest.json",

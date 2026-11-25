@@ -310,3 +310,15 @@ This document records **verified progress**, not a speculative transcript. Entri
   Evaluation seeds 10000–10019 and 11000–11019 are now spent; reserve 100–104
   untouched. Publication commit/CI and accepted task states linked in PR #4
   and Linear; PR #4 stays stacked on open PR #3, with no automatic merge.
+- Ubuntu CI at `96efe37` then exposed an integration-test portability failure:
+  75 passed / 1 failed because regenerated unused TRAIN/VALIDATION bytes differed
+  from the Windows archive. Rollout does no fitting or feature loading from
+  those partitions; original-model/prior SHA pins bind the predictor separately.
+  Replaced their unnecessary byte comparison with original seed/geometry identity,
+  retaining full checksum/lifecycle validation, TEST exclusions and environment.
+  No platform skip, test-only production hook, model/data/gate retuning or change
+  to consumed evaluation features. Regression reproduced failure before the fix
+  and passes afterwards; independent review approves. Full rollout report is
+  byte-identical and final manifests replay exactly. ADR 0007 records amendment.
+  Final local suite after this correction: 76 passed (32.50 s); lint/format,
+  strict mypy and all four cleanup angles checked again for the focused diff.

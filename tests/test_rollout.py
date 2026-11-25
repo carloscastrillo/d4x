@@ -1,3 +1,4 @@
+import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -7,6 +8,7 @@ import pytest
 
 from d4x.dataset import build
 from d4x.dynamics import RidgeModel
+from d4x.experiment import write_json
 from d4x.rollout import recursive, run
 
 
@@ -44,6 +46,22 @@ def test_rollout_matches_episode_windows_and_future_target_offsets(tmp_path: Pat
     )
     dataset = tmp_path / "data"
     build(recipe, dataset)
+    # Unused training rows may have different serialization/platform lineage.
+    train_path = dataset / "train.jsonl"
+    train_path.write_text(
+        "".join(
+            json.dumps(json.loads(line), separators=(",", ":")) + "\n"
+            for line in train_path.read_text().splitlines()
+        ),
+        encoding="utf-8",
+        newline="\n",
+    )
+    manifest_path = dataset / "dataset-manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    original_digest = manifest["files"]["train.jsonl"]
+    manifest["files"]["train.jsonl"] = hashlib.sha256(train_path.read_bytes()).hexdigest()
+    assert manifest["files"]["train.jsonl"] != original_digest
+    write_json(manifest_path, manifest)
     protocol = tmp_path / "rollout.toml"
     protocol.write_text(
         Path("experiments/rollout.toml")
