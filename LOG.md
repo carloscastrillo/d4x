@@ -467,3 +467,45 @@ This document records **verified progress**, not a speculative transcript. Entri
 - PR #8 publication verified via REST after connector/GraphQL errors; exact-head
   Ubuntu CI passed at `d083a11`, run `45648825617`. TRA-63 remains In Progress
   despite successful software checks; no negative research gate bypassed.
+
+## 2026-11-25 — Planar inertial sensing and calibrated relative yaw
+- TRA-44 accepted at `b5a6e42`/PR #9 after exact-head Ubuntu CI138 passed,
+  run `45650293698`. TRA-23 stays In Progress. TRA-45 unblocked, branch
+  `tra-45-planar-imu`; protocol139b714 published before benchmark outcomes.
+- Added gyro3/accelerometer3 surrogate with FLU axes, explicit discrete noise
+  and constant bias; actual pose increments live inside the transducer/audit.
+  Acceleration is an endpoint finite-difference proxy, not contact/flight physics.
+  Five independent200-sample rest calibrations fit bias from measurements+g;
+  all saved before moving trials. RelativeYaw takes only gyro rate/time/bias,
+  starts0 without global heading and uses actual capture intervals.
+- Frozen motion:20 fresh scenes20000--20019 x five noise seeds x random/heuristic
+  x200steps =200 episodes/40,000 telemetry samples. Old controllers/features
+  unchanged. Actual inertial/yaw packets use TRA-44; truth stays outside packets.
+- Gate passes for each policy,5/5 seed improvements. Random raw/corrected
+  endpoint RMS0.401664/0.016394rad (95.92% reduction); heuristic0.399306/
+  0.018776rad (95.30%). Command odometry diagnostic is1.390384rad for random,
+  ~1.06e-14 for heuristic: no universal claim that noisy sensing beats ideal
+  wheel kinematics. Bias estimation errors are recorded, not used by estimator.
+- 148 tests passed (210.42s); Ruff lint/format and strict mypy33 files pass.
+  Ten focused tests passed (22.68s). Independent correctness review approves;
+  four cleanup angles complete. Frame.to_dict removes one dump/parse per sample
+  and returns independent containers; mutation isolation checked. Every prior
+  nonmanifest raw artifact remains byte-identical after cleanup.
+- Full frozen protocol twice under socket/connection/DNS denial: five identical
+  artifacts/run,73,428,110 bytes each, including calibration samples/fits,
+  episode metrics and40,000 raw sensor/audit rows. Final source/protocol/lock/
+  artifact hashes checked. Compact evidence `experiments/session-12-imu/`;
+  full raw traces ignored. Publication/CI/acceptance linked in GitHub/Linear.
+- Accept only bounded planar inertial sensing and relative orientation. No
+  absolute yaw, roll/pitch, flight stabilization, random-walk bias, real sensor
+  calibration, physical safety or policy-learning improvement claimed. Prior
+  failed planning/skill/exploration gates remain open. Evaluation20000--20019
+  spent; reserve100--104 untouched. Next useful unblocked work is TRA-54
+  contextual recurrent/episodic memory, with persistence/quota/corruption checks
+  and an independent test of any predictive benefit.
+- Prepublication staged comparison caught uv.lock CRLF on Windows versus LF in
+  Git. Declared LF for the lock and normalized its working bytes; parsed TOML
+  and dependency versions unchanged. Repeated all10 IMU tests (19.46s), including
+  two full offline protocols under the final lock hash. Scientific source is
+  identical to the148-test run and every nonmanifest artifact remains unchanged.
+  Final verification/compact manifest refer to this last preserved replay.

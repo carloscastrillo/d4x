@@ -44,6 +44,13 @@ units, capture times, missing-data masks and calibration/confidence metadata.
 frame from the current simulator. Existing learner observations remain unchanged;
 this contract does not add physical sensors or temporal fusion.
 
+TRA-45's [planar IMU experiment](experiments/session-12-imu/RESULTS.md) adds
+simulated noisy gyro/accelerometer channels and measurement-only relative yaw.
+Stationary bias calibration reduces endpoint yaw RMS from about0.40rad to
+0.016–0.019rad across the frozen scenarios. This is a controlled planar sensor
+test, not new policy learning, absolute localization or flight attitude.
+Run `uv run --offline --frozen python -m d4x.imu --output experiments/runs/imu-run`.
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),

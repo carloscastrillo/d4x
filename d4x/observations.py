@@ -3,6 +3,7 @@
 import json
 import math
 from dataclasses import asdict, dataclass
+from typing import Any
 
 from d4x.dataset import strict_json
 from d4x.sim import GroundEnv, Observation
@@ -81,21 +82,20 @@ class Frame:
         if any(channel.time_ns > self.time_ns for channel in self.channels):
             raise ValueError("A capture cannot come from after frame assembly")
 
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "schema_version": 1,
+            "episode_id": self.episode_id,
+            "sequence": self.sequence,
+            "time_ns": self.time_ns,
+            "channels": [
+                {**asdict(channel), "values": list(channel.values), "valid": list(channel.valid)}
+                for channel in self.channels
+            ],
+        }
+
     def to_json(self) -> str:
-        return json.dumps(
-            {
-                "schema_version": 1,
-                "episode_id": self.episode_id,
-                "sequence": self.sequence,
-                "time_ns": self.time_ns,
-                "channels": [
-                    {**asdict(channel), "valid": channel.valid} for channel in self.channels
-                ],
-            },
-            sort_keys=True,
-            allow_nan=False,
-            separators=(",", ":"),
-        )
+        return json.dumps(self.to_dict(), sort_keys=True, allow_nan=False, separators=(",", ":"))
 
     @classmethod
     def from_json(cls, payload: str) -> "Frame":

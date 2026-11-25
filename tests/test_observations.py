@@ -38,6 +38,10 @@ def test_wire_packet_preserves_zero_missing_stale_and_calibration_metadata() -> 
     assert channel.time_ns < frame.time_ns
     assert channel.confidence == 0.5 and channel.calibration_id is None
     assert json.loads(frame.to_json()) == packet()
+    exported = frame.to_dict()
+    assert exported == packet()
+    exported["channels"][0]["values"][0] = 99
+    assert channel.values == (0.0, None, 1.5)
     assert Frame.from_json(frame.to_json()).to_json() == frame.to_json()
     with pytest.raises(FrozenInstanceError):
         channel.unit = "rad"  # type: ignore[misc]

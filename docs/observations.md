@@ -72,6 +72,26 @@ assert restored == frame
 ```
 
 CLI: `uv run --offline --frozen python -m d4x.observations`.
+`Frame.to_dict()` exports the same wire fields as independent mutable containers
+for embedding in a larger local log; changing them cannot mutate the frame.
+
+## Planar inertial extension (TRA-45)
+
+The [IMU protocol](adr/0014-planar-inertial-sensing.md) adds three channels:
+
+| Channel | Shape/unit | Frame and calibration |
+|---|---|---|
+| gyro | 3,rad/s | body-flu(x forward,y left,z up), raw sampled rates; sim-imu-noisy-v1 |
+| accel | 3,m/s^2 | body-flu, raw specific force(+g on z at level rest); sim-imu-noisy-v1 |
+| relative_yaw | 1,rad | episode-heading(initial yaw0, positive counterclockwise), bias-corrected; sim-imu-fit:SHA256 |
+
+Raw inertial channels include modeled bias/noise; their model ID does not mean
+that fitted bias was subtracted. The fitted ID on relative_yaw references the
+saved measurement-derived BiasFit used by the integrator. All confidence values
+stay null. Ground truth is separate audit data, not a channel. This surrogate
+resolves only planar motion and finite-difference acceleration, not3D flight,
+real impact dynamics, absolute heading or drift-free localization.
+
 Adding a producer requires its dimensions/unit/axes/calibration/clock description
-and tests. Camera/audio/tactile/IMU producers, temporal fusion, deployment and
-sensor-loss motor responses are not implemented by this contract.
+and tests. Camera/audio/tactile producers, temporal fusion, deployment and
+sensor-loss motor responses remain separate work.
