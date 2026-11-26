@@ -603,3 +603,17 @@ This document records **verified progress**, not a speculative transcript. Entri
 - Fusion API example executed with all three Python socket hooks blocked, zero
   attempts; 29 local Markdown links resolve and all three compact JSON files parse.
   Final documentation format/check passes (88 files). No new dependency.
+
+## 2026-11-26 — Observable-state aliasing protocol
+- PR #13 atd929195 passed CI45794222198:172 tests (74.65s), Ruff88 files and
+  strict mypy39 files. Local172 passed (931.92s), reviewed source/evidence and
+  published API/protocol/results. TRA-50 simulation gates pass; Linear status
+  sync stays pending because tools report not found. No major PR merged.
+- Continue existing TRA-55 from accepted TRA-53, following ADR0006's still-open
+  broader boundary. Branch tra-55-observation-aliasing starts at PR #13. Freeze
+  ADR0017/aliasing.toml before physical-simulator fixture generation/outcomes.
+- Five designed pairs test identical observable input/action with differing next
+  ranges. Exact finite-population controls separate representation aliasing from
+  known bounded added noise. Conditional-mean/hidden-world oracles are audit-only;
+  no trained predictor, reward loop, policy improvement or physical claim. No
+  procedural holdout scene is consumed and reserve100--104 remains untouched.
