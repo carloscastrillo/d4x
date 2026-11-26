@@ -558,6 +558,33 @@ This document records **verified progress**, not a speculative transcript. Entri
   documented example successfully using a fresh ignored checkpoint path.
   Documentation-only correction; no scientific source/data/method changed.
 
+## 2026-11-26 — Privacy and disconnected-operation policy
+- Verified PR #11 at8906adc: CI45660425795 passed Ruff lint/format, strict
+  mypy36 source files and161 tests (143.67s). The documentation correction did
+  not change scientific code or outcomes. GitHub PR links the successful run.
+  Linear connector returns Tool RetrieveEntities/UpdateIssue not found; browser
+  fallback also failed. TRA-54 tracker closure remains pending, not reported
+  as completed in Linear.
+- TRA-35, previously verified unblocked by accepted TRA-31, branch
+  `tra-35-offline-privacy-policy` stacked on PR #11. Added policy v1 separating
+  authorized online development from fully local deployed operation. Scoped
+  source audit finds no named network/process primitives in d4x; reviewed the
+  test socket denial, lock/dependency inventory, Git exclusions and checkpoint
+  limits. Documented these checks' boundaries instead of asserting OS isolation.
+- Operational data must use local non-synchronized storage. The development
+  checkout is under a OneDrive-named path; actual sync/radio state is unknown.
+  No host settings, radios or user data changed. Future real sensor retention,
+  OS traffic isolation, dependency/runtime audit and integrated TRA-96 testing
+  remain required. TRA-35 stays In Progress under its original acceptance
+  criteria; no completed prerequisite is inferred for TRA-82.
+- Fresh-process import probe: all18 d4x modules imported with socket/connection/
+  DNS hooks blocked before import, zero attempted hook calls. Inspected pinned
+  Gymnasium/Farama notification import (static messages), recorded runtime
+  dependency versions and native/optional-feature audit limits. Ruff check and
+  whole-tree format pass (83 files); uv initially failed to persist interpreter
+  cache inside the sandbox, so checks used the existing .venv executables
+  directly without provisioning, network use or dependency changes.
+
 ## 2026-11-26 — Temporal synchronization protocol
 - Published privacy policy as PR #12 /0b92682 (TRA-35 remains In Progress;
   OS/traffic/radio acceptance pending). Its branch is preserved independently.
@@ -709,3 +736,22 @@ This document records **verified progress**, not a speculative transcript. Entri
 - Record session18 provenance/assumptions and publish PR/CI. Actual curiosity
   reward-loop integration, stationarity under embodied control, transfer and
   physical/offline OS acceptance still need evidence. No major merge automatic.
+
+## 2026-11-26 — Reviewable integration checkpoint
+- PR16/b03cb2a passed complete CI45868753351:226 tests101.66s, Ruff102/mypy45;
+  linked exact-head evidence in GitHub/Linear. TRA-55 remains In Progress.
+- Refreshed all78 Linear issues/priorities/statuses;18 Done,11 In Progress,
+  49 Backlog after parent TRA-29 entered In Progress for accepted TRA-88.
+  No epic closed or task recreated. Updated stale tracker wording in PR12/13.
+- Prepared a separate integration branch from freshly fetched main462aa3e;
+  includes PR5--16 line plus parallel privacy PR12. Preserved both LOG append
+  histories in its only conflict. All68 source/test/protocol/lock files remain
+  byte-identical to PR16; scientific artifacts/results unchanged.
+- docs/integration-2026-11-26.md maps every included PR to its Linear acceptance
+  and limitations. Publish a reviewable integration PR and verify combined CI.
+  Main and all individual major PRs remain unmerged; AGENTS.md requires explicit
+  authorization before integrating this major change. No physical claims added.
+- Executed the policy's fresh-process pre-import probe over all23 integrated
+  modules:0 socket/connection/DNS attempts. Scoped primitive search exits1 with
+  no matches. Appended measured refresh while preserving historical18-module
+  baseline. No OS/radio/privacy acceptance promoted. Runtime inventory unchanged.
