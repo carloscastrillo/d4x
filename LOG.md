@@ -641,3 +641,22 @@ This document records **verified progress**, not a speculative transcript. Entri
   resolve and all four evidence JSON files parse. Final documentation format
   check passes (92 files). Full regression CI follows publication; no fresh
   Windows-wide rerun was needed after the unchanged172-test parent passed.
+
+## 2026-11-26 — Scientific checkpoint and integration handoff
+- PR #14 at8ef8215 passed full CI45799538400:181 tests (72.85s), Ruff92 files and
+  strict mypy41 files; results linked in its body. Scientific source/data remain
+  unchanged after publication. PR #12/13 also have verified green CI; all remain
+  open for integration rather than silently merging major changes.
+- Updated the conceptual roadmap with measured strengths/limits and next research
+  order. Preserve all original gates and actual Linear dependencies; no phase or
+  physical milestone closed. Pose/map interventions prove conditional ambiguity,
+  not its frequency in natural scenes or standard-reset reachability.
+- Recovered Linear traceability through its dedicated signed-in browser tab after
+  connector failures. Verified final CI/acceptance comments on TRA-54 and TRA-50;
+  both now Done for their functional/simulation scope. TRA-35/55 received PR12/14
+  evidence and retain In Progress; OS/radio isolation and noise-aware learning are
+  not passed. No account, radio or synchronization settings changed.
+- TRA-54 completion removed the blocker on TRA-88. Inspected its actual criteria
+  and relations, moved it to In Progress and recorded the minimal format scope
+  before implementation. Reuse checkpoint/Frame v1, bound local telemetry, reject
+  unsupported/corrupt/incomplete data. System boot recovery remains TRA-90.
