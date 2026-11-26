@@ -1,0 +1,6 @@
+schema_version = 1
+seeds = [11, 23, 37, 51, 71]
+training_counts = [4, 16, 64]
+validation_count = 512
+family_delta = 0.05
+aliasing_protocol_sha256 = "7bd9e339106f2cbbfe5faa17c93e34d59d7be93accf309e0363cfe3172d11ca1"
