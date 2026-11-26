@@ -571,3 +571,35 @@ This document records **verified progress**, not a speculative transcript. Entri
   simulator episode replays, known multirate/delay/dropout faults, independent
   last-delivered hold control and two byte-identical runs required. Use only
   already spent scenes20000/20001; no new learning or hardware claim.
+
+- Protocol6810328 published before implementation/outcomes. Added a single-clock
+  latest-capture synchronizer with atomic schema/order checks, delayed-old capture
+  rejection, stable masked output, actual ages/skew and five-channel bounded
+  storage. No old Frame/producer/learner API or archived result changed.
+- Focused11 tests pass (4.34s); full suite172 passes (931.92s) with Python
+  socket/connection/DNS hooks denied. Ruff lint/format and strict mypy39 source
+  files pass. These are Python-level network checks, not OS/native isolation.
+- Four episodes,800 source/aligned frames,2760 deliveries: baseline208 stale-valid
+  channel/tick pairs and4 capture regressions; aligned0 freshness/mask violations
+  and0 valid-capture regressions. Four delayed-old captures ignored; gyro recovers
+  at step100 every episode. Maximum skew400ms is retained, not compensated.
+- Six byte-identical artifacts/run,5,114,666 bytes each. Full/focused runs also
+  match. Verified26 working/staged source/protocol/lock/test hashes and every raw
+  artifact hash. Compact evidence experiments/session-15-fusion; raw traces stay
+  ignored in session-15-fusion-full-checks/test_full_frozen_fault_replay_0.
+- Analytical timeline checks confirm49 stale gyro ticks,2 stale range ticks,
+  startup masks, partial/missing components and recovery per episode. An initial
+  helper required five statistical seeds; fixed local validation before motion
+  collection, preserving the frozen two-scene protocol and previous validator.
+- Independent reuse/simplification/efficiency reviews clean. Altitude review
+  derives tick validation from Config.dt_s rather than a separate clock constant;
+  independent correctness review approves the final source. PR #12 privacy
+  CI45786186005 passed161 tests (143.93s); TRA-35 stays open for OS/traffic/radio
+  acceptance. Linear still reports missing tools, so tracker sync is pending.
+- Faults affect channel delivery after source generation. Upstream IMU and its
+  derived yaw remain active: this is not physical whole-IMU failure/dependency
+  propagation validation. No controller, learning improvement, physical timing,
+  clock-drift or flight-safety claim. All previous failed scientific gates remain.
+- Fusion API example executed with all three Python socket hooks blocked, zero
+  attempts; 29 local Markdown links resolve and all three compact JSON files parse.
+  Final documentation format/check passes (88 files). No new dependency.

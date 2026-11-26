@@ -58,6 +58,13 @@ reset-state MSE0.008244. Functional persistence and a predictive benefit are
 separate outcomes. Run
 `uv run --offline --frozen python -m d4x.memory_experiment --output experiments/runs/memory-run`.
 
+TRA-50 adds [causal sensor alignment](docs/fusion.md) with explicit ages, stale/
+missing masks and bounded latest-capture storage. [Session 15](experiments/session-15-fusion/RESULTS.md)
+replays actual sensor packets with multirate delay/dropout faults: zero aligned
+freshness violations versus208 stale-valid channel/tick pairs in last-delivered
+hold. No physical timing, estimator accuracy or new learning benefit is claimed.
+Run `uv run --offline --frozen python -m d4x.fusion_experiment --output experiments/runs/fusion-run`.
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),

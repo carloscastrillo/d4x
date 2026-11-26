@@ -1,0 +1,233 @@
+{
+  "clock_drift_estimated": false,
+  "episodes": [
+    {
+      "aligned_capture_regressions": 0,
+      "baseline_capture_regressions": 1,
+      "baseline_stale_valid": {
+        "accel": 0,
+        "energy": 0,
+        "gyro": 49,
+        "ranges": 3,
+        "relative_yaw": 0
+      },
+      "episode": "imu-11-20000-random",
+      "freshness_or_mask_violations": 0,
+      "gate_passed": true,
+      "gyro_first_recovery_step": 100,
+      "ignored_older": {
+        "accel": 0,
+        "energy": 0,
+        "gyro": 0,
+        "ranges": 1,
+        "relative_yaw": 0
+      },
+      "input_packets": 690,
+      "maximum_buffered_channels": 5,
+      "maximum_capture_skew_ns": 400000000,
+      "maximum_valid_age_ns": {
+        "accel": 50000000,
+        "energy": 450000000,
+        "gyro": 150000000,
+        "ranges": 150000000,
+        "relative_yaw": 50000000
+      },
+      "status_counts": {
+        "accel": {
+          "fresh": 199,
+          "missing": 1
+        },
+        "energy": {
+          "fresh": 196,
+          "unseen": 4
+        },
+        "gyro": {
+          "fresh": 151,
+          "stale": 49
+        },
+        "ranges": {
+          "fresh": 195,
+          "partial": 2,
+          "stale": 2,
+          "unseen": 1
+        },
+        "relative_yaw": {
+          "fresh": 200
+        }
+      },
+      "ticks": 200
+    },
+    {
+      "aligned_capture_regressions": 0,
+      "baseline_capture_regressions": 1,
+      "baseline_stale_valid": {
+        "accel": 0,
+        "energy": 0,
+        "gyro": 49,
+        "ranges": 3,
+        "relative_yaw": 0
+      },
+      "episode": "imu-11-20000-heuristic",
+      "freshness_or_mask_violations": 0,
+      "gate_passed": true,
+      "gyro_first_recovery_step": 100,
+      "ignored_older": {
+        "accel": 0,
+        "energy": 0,
+        "gyro": 0,
+        "ranges": 1,
+        "relative_yaw": 0
+      },
+      "input_packets": 690,
+      "maximum_buffered_channels": 5,
+      "maximum_capture_skew_ns": 400000000,
+      "maximum_valid_age_ns": {
+        "accel": 50000000,
+        "energy": 450000000,
+        "gyro": 150000000,
+        "ranges": 150000000,
+        "relative_yaw": 50000000
+      },
+      "status_counts": {
+        "accel": {
+          "fresh": 199,
+          "missing": 1
+        },
+        "energy": {
+          "fresh": 196,
+          "unseen": 4
+        },
+        "gyro": {
+          "fresh": 151,
+          "stale": 49
+        },
+        "ranges": {
+          "fresh": 195,
+          "partial": 2,
+          "stale": 2,
+          "unseen": 1
+        },
+        "relative_yaw": {
+          "fresh": 200
+        }
+      },
+      "ticks": 200
+    },
+    {
+      "aligned_capture_regressions": 0,
+      "baseline_capture_regressions": 1,
+      "baseline_stale_valid": {
+        "accel": 0,
+        "energy": 0,
+        "gyro": 49,
+        "ranges": 3,
+        "relative_yaw": 0
+      },
+      "episode": "imu-11-20001-random",
+      "freshness_or_mask_violations": 0,
+      "gate_passed": true,
+      "gyro_first_recovery_step": 100,
+      "ignored_older": {
+        "accel": 0,
+        "energy": 0,
+        "gyro": 0,
+        "ranges": 1,
+        "relative_yaw": 0
+      },
+      "input_packets": 690,
+      "maximum_buffered_channels": 5,
+      "maximum_capture_skew_ns": 400000000,
+      "maximum_valid_age_ns": {
+        "accel": 50000000,
+        "energy": 450000000,
+        "gyro": 150000000,
+        "ranges": 150000000,
+        "relative_yaw": 50000000
+      },
+      "status_counts": {
+        "accel": {
+          "fresh": 199,
+          "missing": 1
+        },
+        "energy": {
+          "fresh": 196,
+          "unseen": 4
+        },
+        "gyro": {
+          "fresh": 151,
+          "stale": 49
+        },
+        "ranges": {
+          "fresh": 195,
+          "partial": 2,
+          "stale": 2,
+          "unseen": 1
+        },
+        "relative_yaw": {
+          "fresh": 200
+        }
+      },
+      "ticks": 200
+    },
+    {
+      "aligned_capture_regressions": 0,
+      "baseline_capture_regressions": 1,
+      "baseline_stale_valid": {
+        "accel": 0,
+        "energy": 0,
+        "gyro": 49,
+        "ranges": 3,
+        "relative_yaw": 0
+      },
+      "episode": "imu-11-20001-heuristic",
+      "freshness_or_mask_violations": 0,
+      "gate_passed": true,
+      "gyro_first_recovery_step": 100,
+      "ignored_older": {
+        "accel": 0,
+        "energy": 0,
+        "gyro": 0,
+        "ranges": 1,
+        "relative_yaw": 0
+      },
+      "input_packets": 690,
+      "maximum_buffered_channels": 5,
+      "maximum_capture_skew_ns": 400000000,
+      "maximum_valid_age_ns": {
+        "accel": 50000000,
+        "energy": 450000000,
+        "gyro": 150000000,
+        "ranges": 150000000,
+        "relative_yaw": 50000000
+      },
+      "status_counts": {
+        "accel": {
+          "fresh": 199,
+          "missing": 1
+        },
+        "energy": {
+          "fresh": 196,
+          "unseen": 4
+        },
+        "gyro": {
+          "fresh": 151,
+          "stale": 49
+        },
+        "ranges": {
+          "fresh": 195,
+          "partial": 2,
+          "stale": 2,
+          "unseen": 1
+        },
+        "relative_yaw": {
+          "fresh": 200
+        }
+      },
+      "ticks": 200
+    }
+  ],
+  "gate_passed": true,
+  "learning_benefit_evaluated": false,
+  "physical_safety_validated": false,
+  "simulated_delays_only": true
+}
