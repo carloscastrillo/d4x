@@ -72,6 +72,13 @@ added noise using exact audit controls. These are designed counterexamples, not
 new learned performance or natural failure-frequency estimates; TRA-55 stays open.
 Run `uv run --offline --frozen python -m d4x.aliasing --output experiments/runs/aliasing-run`.
 
+TRA-55 also adds a [paired progress signal](docs/progress.md) from independent
+measurement loss comparisons. [Session18](experiments/session-18-progress/RESULTS.md)
+certifies fitted-mean improvement in50/50 frozen64-target cases, with0/150 positive
+certificates against a mean-oracle negative control. This is a controlled batch
+signal, not an autonomous reward policy or a classifier of physical noise.
+`uv run --offline --frozen python -m d4x.progress --output experiments/runs/progress-run`.
+
 TRA-88 adds [bounded local storage formats](docs/storage.md): immutable telemetry
 chunks, existing memory checkpoints, checksums/quotas and an explicit legacy IMU
 projection. It does not certify power-loss recovery, offline OS isolation or

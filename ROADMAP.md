@@ -55,6 +55,10 @@ This checkpoint does not promote any entire gate above or certify physical opera
 Linear dependencies and priorities remain authoritative. Browser verification on
 2026-11-26 confirms TRA-54 (functional memory) and TRA-50 (simulated temporal
 alignment) Done, with final CI and acceptance evidence linked. TRA-35 and TRA-55
-retain their unpassed broader acceptance requirements. TRA-88 is now unblocked and
-In Progress: reuse the existing memory/Frame formats for bounded local telemetry.
+retain their unpassed broader acceptance requirements. TRA-88 is Done after
+[PR15/204 passing CI tests](https://github.com/carloscastrillo/d4x/actions/runs/45866962458):
+versioned bounded storage and explicit legacy migration, without boot durability.
+TRA-55's [paired progress study](experiments/session-18-progress/RESULTS.md) now
+validates a measurement-derived batch signal under fixed iid assumptions;
+its actual reward-policy integration and natural-scene generalization remain open.
 No major PR has been automatically merged.

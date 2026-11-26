@@ -684,3 +684,28 @@ This document records **verified progress**, not a speculative transcript. Entri
   OS/radio privacy or safe boot claim. Incomplete directories remain rejected,
   not erased/repaired. TRA-90 needs its own acceptance. Publish PR and full CI
   before accepting TRA-88; no major PR automatically merged.
+
+## 2026-11-26 — TRA-88 accepted; TRA-55 paired progress signal
+- PR15/f79ea50 passed full CI45866962458:204 tests144.94s, Ruff97/mypy43.
+  Linked PR/CI in Linear, recorded scope and moved TRA-88 to Done. Its format
+  contract is accepted; boot/physical durability is not. Major PR remains open.
+- Returned to high-priority TRA-55 (TRA-53 Done). Pushed frozen ADR0019/protocol
+  8b55f75 before source, sampling or outcomes. Fitted conditional means from
+  measurements only; independent validation after predictions fixed. Paired
+  loss-improvement LCB uses bounded iid assumptions anddelta0.05/300. Exact mean
+  and risks stay labelled audit controls. No physical-noise classifier/RL claim.
+- Reused five ADR0017 populations, five RNG seeds, training4/16/64, validation512.
+  All300 observed bounds respect exact gains. Persistence certificates49/50,
+  50/50,50/50 by training prefix; mean-oracle certificates0/150 despite positive
+  residual floor. Frozen gate passes; broader TRA-55 remains In Progress.
+- Initial19 tests pass2.28s; final31 progress/aliasing tests pass2.27s. Ruff102
+  and strict mypy45 pass. Four raw artifacts2,214,617B/run identical twice and
+  against documented uv offline CLI; earlier/final nonmanifest data unchanged.
+  Independent arithmetic/cube-corner oracles, source/seed drift and domain guards.
+- All four cleanup angles and independent static mathematics/protocol review
+  complete. Reproduced missing frozen-seed guard (expected DID NOT RAISE failure)
+  before fixing; final rejection precedes output. Hoisted invariant risks without
+  cache/framework. No new dependency or natural holdout/reserve consumed.
+- Record session18 provenance/assumptions and publish PR/CI. Actual curiosity
+  reward-loop integration, stationarity under embodied control, transfer and
+  physical/offline OS acceptance still need evidence. No major merge automatic.
