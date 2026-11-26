@@ -65,6 +65,13 @@ freshness violations versus208 stale-valid channel/tick pairs in last-delivered
 hold. No physical timing, estimator accuracy or new learning benefit is claimed.
 Run `uv run --offline --frozen python -m d4x.fusion_experiment --output experiments/runs/fusion-run`.
 
+TRA-55's [observable-aliasing diagnostic](experiments/session-16-aliasing/RESULTS.md)
+finds five constructed pairs with identical range/action inputs and about0.55m
+next-range disagreement. It separates this representation ambiguity from known
+added noise using exact audit controls. These are designed counterexamples, not
+new learned performance or natural failure-frequency estimates; TRA-55 stays open.
+Run `uv run --offline --frozen python -m d4x.aliasing --output experiments/runs/aliasing-run`.
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),

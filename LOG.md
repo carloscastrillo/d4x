@@ -617,3 +617,27 @@ This document records **verified progress**, not a speculative transcript. Entri
   known bounded added noise. Conditional-mean/hidden-world oracles are audit-only;
   no trained predictor, reward loop, policy improvement or physical claim. No
   procedural holdout scene is consumed and reserve100--104 remains untouched.
+- Implemented the unchanged-physics counterfactual diagnostic after protocol
+  freeze6e9ae0d. Five pairs/ten one-step transitions have byte-identical current
+  packets/features and accepted equal commands; central next ranges differ~0.55m.
+  No collision/clipping. Pose/map/world labels stay in audit, not observable keys.
+- Exact four-point populations give aliasing MSE floor~0.025208333m2 (three-range
+  average), plus0.0003m2 for known +/-0.03m central noise. Minimum95% L-infinity
+  radius~0.275/0.305m; best possible0.2m-radius coverage50% in these populations.
+  Conditional-mean and hidden-world controls are oracles, not learned models.
+- Nine focused tests pass (0.37s), including two complete offline runs, independent
+  numeric identities and an identical-world negative control. Ruff lint/format91
+  files and strict mypy41 files pass. Three byte-identical artifacts/run45,302B;
+  earlier/final pairs/report also match after finite-noise bound validation.
+  Verified26 working/staged source/protocol/lock/test hashes and artifact hashes.
+- All four cleanup angles complete; independent correctness review approves.
+  Complete small synthetic pairs/report/manifest/verification in session-16-aliasing.
+  These are manual state/map interventions, not holdout/frequency estimates or a
+  standard-reset reachability proof. Broader TRA-55 noise-aware learning/reward
+  remains unpassed. Prior negative studies/physical gates unchanged; no new
+  natural-scene evaluation block consumed. Linear synchronization still pending.
+- Executed the documented uv --offline --frozen CLI in a fresh directory; all
+  three artifacts match the tested replay hashes. 28 local Markdown links
+  resolve and all four evidence JSON files parse. Final documentation format
+  check passes (92 files). Full regression CI follows publication; no fresh
+  Windows-wide rerun was needed after the unchanged172-test parent passed.

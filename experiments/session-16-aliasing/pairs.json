@@ -1,0 +1,1257 @@
+[
+  {
+    "fixture": 0,
+    "worlds": [
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.21600000000000003
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.3,
+              "x": 4.758172604986734,
+              "y": 3.385783736145218
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-0",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.45,
+          0.45
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.5000000000000009,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9983166666666666
+              ]
+            }
+          ],
+          "episode_id": "aliasing-0",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "far"
+      },
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.21600000000000003
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.25,
+              "x": 4.172115069991156,
+              "y": 3.2571891574301453
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-0",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.45,
+          0.45
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                0.9500000000000004,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9983166666666666
+              ]
+            }
+          ],
+          "episode_id": "aliasing-0",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "near"
+      }
+    ]
+  },
+  {
+    "fixture": 1,
+    "worlds": [
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.264
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.3,
+              "x": 4.785904765985293,
+              "y": 3.482746482981507
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-1",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.55,
+          0.55
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.5500000000000007,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9980166666666667
+              ]
+            }
+          ],
+          "episode_id": "aliasing-1",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "far"
+      },
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.264
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.25,
+              "x": 4.206692409449523,
+              "y": 3.326180056068586
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-1",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.55,
+          0.55
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.0000000000000004,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9980166666666667
+              ]
+            }
+          ],
+          "episode_id": "aliasing-1",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "near"
+      }
+    ]
+  },
+  {
+    "fixture": 2,
+    "worlds": [
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.312
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.3,
+              "x": 4.808270941870826,
+              "y": 3.5832291151730984
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-2",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.65,
+          0.65
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.5999999999999994,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9977166666666667
+              ]
+            }
+          ],
+          "episode_id": "aliasing-2",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "far"
+      },
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.312
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.25,
+              "x": 4.237238012858986,
+              "y": 3.399051499855278
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-2",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.65,
+          0.65
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.0499999999999998,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9977166666666667
+              ]
+            }
+          ],
+          "episode_id": "aliasing-2",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "near"
+      }
+    ]
+  },
+  {
+    "fixture": 3,
+    "worlds": [
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.36
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.3,
+              "x": 4.824998806171973,
+              "y": 3.6869347548864253
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-3",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.75,
+          0.75
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.6500000000000004,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9974166666666666
+              ]
+            }
+          ],
+          "episode_id": "aliasing-3",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "far"
+      },
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.36
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.25,
+              "x": 4.263460711965212,
+              "y": 3.4755702149213716
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-3",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.75,
+          0.75
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.1000000000000019,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9974166666666666
+              ]
+            }
+          ],
+          "episode_id": "aliasing-3",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "near"
+      }
+    ]
+  },
+  {
+    "fixture": 4,
+    "worlds": [
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.40800000000000003
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.3,
+              "x": 4.835832413400121,
+              "y": 3.793548580686454
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-4",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.85,
+          0.85
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.7000000000000006,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9971166666666667
+              ]
+            }
+          ],
+          "episode_id": "aliasing-4",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "far"
+      },
+      {
+        "audit": {
+          "body_after": [
+            3.0,
+            3.0,
+            0.40800000000000003
+          ],
+          "body_before": [
+            3.0,
+            3.0,
+            0.0
+          ],
+          "obstacles": [
+            {
+              "radius": 0.25,
+              "x": 4.285082689380085,
+              "y": 3.5554840064805178
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "radius": 0.25,
+              "x": 1,
+              "y": 5.0
+            },
+            {
+              "radius": 0.25,
+              "x": 5.0,
+              "y": 1
+            }
+          ]
+        },
+        "collision": false,
+        "current": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 0,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 0,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                1.0
+              ]
+            }
+          ],
+          "episode_id": "aliasing-4",
+          "schema_version": 1,
+          "sequence": 0,
+          "time_ns": 0
+        },
+        "executed": [
+          -0.85,
+          0.85
+        ],
+        "following": {
+          "channels": [
+            {
+              "calibration_id": "sim-ideal-range-v1",
+              "confidence": null,
+              "frame_id": "sim-planar",
+              "name": "ranges",
+              "time_ns": 100000000,
+              "unit": "m",
+              "valid": [
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2.0,
+                1.1500000000000008,
+                2.0
+              ]
+            },
+            {
+              "calibration_id": "sim-energy-proxy-v1",
+              "confidence": null,
+              "frame_id": "body",
+              "name": "energy",
+              "time_ns": 100000000,
+              "unit": "1",
+              "valid": [
+                true
+              ],
+              "values": [
+                0.9971166666666667
+              ]
+            }
+          ],
+          "episode_id": "aliasing-4",
+          "schema_version": 1,
+          "sequence": 1,
+          "time_ns": 100000000
+        },
+        "safety": "accepted",
+        "world": "near"
+      }
+    ]
+  }
+]
