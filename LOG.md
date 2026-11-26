@@ -660,3 +660,27 @@ This document records **verified progress**, not a speculative transcript. Entri
   and relations, moved it to In Progress and recorded the minimal format scope
   before implementation. Reuse checkpoint/Frame v1, bound local telemetry, reject
   unsupported/corrupt/incomplete data. System boot recovery remains TRA-90.
+
+## 2026-11-26 — TRA-88 local memory and telemetry formats
+- Started from actual TRA-54 Done dependency; inspected criteria/relations in
+  Linear, marked TRA-88 In Progress, recorded scope before implementation.
+  Protocol f33e5e7 was pushed before source/outcomes. This is a storage contract,
+  not a new learner or a physical/boot guarantee.
+- Reused unchanged Memory/Frame v1. Added create-only telemetry bundle v1 with
+  manifest-last seal, 1MiB per data file, 256 frames/records and4KiB manifest.
+  Explicit IMU JSONL projection preserves source hash/Frames and drops actions,
+  policy/scene/audit. Reject unknown versions, corruption, incomplete writes,
+  ordering/cursor mismatch and exceeded quotas. No new dependency.
+- 23 initial cases passed1.84s. Final owner checks:55 pass1.57s, one unchanged
+  full memory study excluded locally; parent d055f84 passed181 CI tests75.94s.
+  Ruff97/mypy43 pass. Executed documented API under pre-import network denial;
+  exact telemetry/state/recall recovery. Two IMU migrations produce identical
+  three-file bundles4,393B, source5,270B unchanged,26 source/lock/test hashes.
+- Four cleanup angles and independent correctness review complete. Reproduced
+  eager-consumption defect before correction; incremental validation now consumes
+  only first overflowing Frame. Checkpoint quota validated before directory
+  creation. Retain owner reload validation rather than duplicate its parser.
+- Session17 records limits/evidence. No fsync/power-cut durability, joules/RAM,
+  OS/radio privacy or safe boot claim. Incomplete directories remain rejected,
+  not erased/repaired. TRA-90 needs its own acceptance. Publish PR and full CI
+  before accepting TRA-88; no major PR automatically merged.

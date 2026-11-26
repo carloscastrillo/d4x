@@ -72,6 +72,11 @@ added noise using exact audit controls. These are designed counterexamples, not
 new learned performance or natural failure-frequency estimates; TRA-55 stays open.
 Run `uv run --offline --frozen python -m d4x.aliasing --output experiments/runs/aliasing-run`.
 
+TRA-88 adds [bounded local storage formats](docs/storage.md): immutable telemetry
+chunks, existing memory checkpoints, checksums/quotas and an explicit legacy IMU
+projection. It does not certify power-loss recovery, offline OS isolation or
+physical energy use. See [storage verification](experiments/session-17-storage/RESULTS.md).
+
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
 scaling/known noise (TRA-55), conditional recursive predictions (TRA-56),
