@@ -755,3 +755,8 @@ This document records **verified progress**, not a speculative transcript. Entri
   modules:0 socket/connection/DNS attempts. Scoped primitive search exits1 with
   no matches. Appended measured refresh while preserving historical18-module
   baseline. No OS/radio/privacy acceptance promoted. Runtime inventory unchanged.
+- Published draft integration PR17 at6fd9ace, preserving all12 PR heads as
+  ancestors. Main remains462aa3e; worktree clean. Combined CI45869612923 passed
+  all226 tests145.84s, Ruff104/mypy45. Added this documentation-only closeout;
+  final-head CI is linked in PR17. PR15/16 and all Linear results are synchronized.
+  Explicit approval is still needed to integrate the major change into main.
