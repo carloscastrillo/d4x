@@ -557,3 +557,30 @@ This document records **verified progress**, not a speculative transcript. Entri
   the example, then whole-tree Ruff format/check pass (82 files). Executed the
   documented example successfully using a fresh ignored checkpoint path.
   Documentation-only correction; no scientific source/data/method changed.
+
+## 2026-11-26 — Privacy and disconnected-operation policy
+- Verified PR #11 at8906adc: CI45660425795 passed Ruff lint/format, strict
+  mypy36 source files and161 tests (143.67s). The documentation correction did
+  not change scientific code or outcomes. GitHub PR links the successful run.
+  Linear connector returns Tool RetrieveEntities/UpdateIssue not found; browser
+  fallback also failed. TRA-54 tracker closure remains pending, not reported
+  as completed in Linear.
+- TRA-35, previously verified unblocked by accepted TRA-31, branch
+  `tra-35-offline-privacy-policy` stacked on PR #11. Added policy v1 separating
+  authorized online development from fully local deployed operation. Scoped
+  source audit finds no named network/process primitives in d4x; reviewed the
+  test socket denial, lock/dependency inventory, Git exclusions and checkpoint
+  limits. Documented these checks' boundaries instead of asserting OS isolation.
+- Operational data must use local non-synchronized storage. The development
+  checkout is under a OneDrive-named path; actual sync/radio state is unknown.
+  No host settings, radios or user data changed. Future real sensor retention,
+  OS traffic isolation, dependency/runtime audit and integrated TRA-96 testing
+  remain required. TRA-35 stays In Progress under its original acceptance
+  criteria; no completed prerequisite is inferred for TRA-82.
+- Fresh-process import probe: all18 d4x modules imported with socket/connection/
+  DNS hooks blocked before import, zero attempted hook calls. Inspected pinned
+  Gymnasium/Farama notification import (static messages), recorded runtime
+  dependency versions and native/optional-feature audit limits. Ruff check and
+  whole-tree format pass (83 files); uv initially failed to persist interpreter
+  cache inside the sandbox, so checks used the existing .venv executables
+  directly without provisioning, network use or dependency changes.

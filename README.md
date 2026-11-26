@@ -67,6 +67,7 @@ demonstrate goal reaching or competence acquisition; physical gates stay open.
 
 ## Core constraints
 - The deployed robot operates entirely offline; local wired/removable-media diagnostics and updates only.
+- [Privacy/offline policy v1](docs/privacy-offline.md) records current source evidence and pending OS, traffic and radio checks (TRA-35).
 - No hard-coded catalog of high-level behaviors; evaluate autotelic goals, intrinsic motivation, and skill discovery empirically.
 - Safety and low-level stabilization remain independent from learned policies.
 - Simulation and baselines precede physical robot builds and flight tests.
