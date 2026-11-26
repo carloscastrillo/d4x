@@ -1,0 +1,33 @@
+schema_version = 1
+scenes = [20000, 20001]
+noise_seed = 11
+steps = 200
+tick_offset_ns = 50000000
+imu_protocol_sha256 = "3d881151445aa41dc2e59b0231e464b55249218184be499d0ad59a136734573d"
+gyro_outage_start = 50
+gyro_outage_stop = 100
+accel_missing_step = 120
+ranges_partial_step = 126
+late_range_step = 80
+late_range_delay_ns = 500000000
+
+[period_steps]
+ranges = 2
+energy = 5
+gyro = 1
+accel = 1
+relative_yaw = 1
+
+[latency_ns]
+ranges = 20000000
+energy = 30000000
+gyro = 40000000
+accel = 40000000
+relative_yaw = 40000000
+
+[max_age_ns]
+ranges = 200000000
+energy = 500000000
+gyro = 150000000
+accel = 150000000
+relative_yaw = 150000000

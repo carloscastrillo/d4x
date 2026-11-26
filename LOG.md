@@ -557,3 +557,17 @@ This document records **verified progress**, not a speculative transcript. Entri
   the example, then whole-tree Ruff format/check pass (82 files). Executed the
   documented example successfully using a fresh ignored checkpoint path.
   Documentation-only correction; no scientific source/data/method changed.
+
+## 2026-11-26 — Temporal synchronization protocol
+- Published privacy policy as PR #12 /0b92682 (TRA-35 remains In Progress;
+  OS/traffic/radio acceptance pending). Its branch is preserved independently.
+- Start TRA-50 from the accepted TRA-45 planar IMU/TRA-44 observation contract.
+  Linear's last verified dependency state unblocks it, but the connector still
+  fails and no new tracker status is claimed. Branch `tra-50-temporal-fusion`
+  starts at8906adc/PR #11; privacy PR #12 is not a code prerequisite.
+- Freeze ADR0016 and fusion.toml before implementation or outcomes: five-channel
+  causal composition, bounded latest-capture storage, measured capture ages,
+  stale/missing masks, ordering/schema guards and explicit recovery. Four actual
+  simulator episode replays, known multirate/delay/dropout faults, independent
+  last-delivered hold control and two byte-identical runs required. Use only
+  already spent scenes20000/20001; no new learning or hardware claim.
