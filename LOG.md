@@ -773,3 +773,15 @@ This document records **verified progress**, not a speculative transcript. Entri
   Two final-source offline replays match each other and all 23 original artifacts
   (57,494,263 bytes). Uniform models match; progress allocation changes in 3/5
   seeds. Portable manifest pins final source and canonical LF ADR.
+# 2026-11-27 — TRA-55 coupled progress isolation
+
+ADR0025 was frozen in 2e74678 before implementation and outcomes. Paired
+800-attempt clean practice used 320 warmup and 480 subsequent attempts per
+model, shared selection and motor draws, and disjoint scenes. Across five seeds,
+progress diverted 46 choices but did not meet the benefit gate: paired success
+differences were -0.0062893, 0, -0.0188679, 0, -0.0125786. Two offline runs
+matched byte-for-byte; see `experiments/session-21-coupled/RESULTS.md` and
+manifest. Focused tests: 26 passed; Ruff, formatting and mypy passed. Simulation
+alone does not validate physical safety or complete TRA-55. Next: review this
+negative result and its limited population before considering another protocol.
+
