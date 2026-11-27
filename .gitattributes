@@ -19,3 +19,4 @@ experiments/session-13-memory/*.json text eol=lf
 experiments/session-19-depth/*.json text eol=lf
 experiments/session-20-planning/*.json text eol=lf
 experiments/session-21-movement/*.json text eol=lf
+experiments/session-22-multi-length/*.json text eol=lf

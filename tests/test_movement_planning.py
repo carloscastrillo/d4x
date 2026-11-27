@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from d4x import movement_planning as planning
+from d4x.multi_length_planning import SETS as MULTI_LENGTH_SETS
 from d4x.sim import Action, GroundEnv, Step
 
 
@@ -91,3 +92,12 @@ def test_incidents_are_failures_and_excluded_from_oracle(
             if not outcome["safe"]:
                 assert not outcome["success"] and outcome["regret_m"] is None
             assert outcome["oracle_error_m"] == choice["outcomes"]["turn"]["oracle_error_m"]
+
+
+def test_long_advance_prediction_and_repertoire() -> None:
+    profile = (1.0,) * 9
+    plan = (planning.ADVANCE, planning.LONG_ADVANCE, planning.ADVANCE)
+    assert planning.predict(profile, plan) == pytest.approx((0.973, 0.919, 0.892))
+    assert len(MULTI_LENGTH_SETS["turn"]) == 64
+    assert len(MULTI_LENGTH_SETS["advance"]) == 125
+    assert set(MULTI_LENGTH_SETS["turn"]) < set(MULTI_LENGTH_SETS["advance"])

@@ -15,6 +15,7 @@ from d4x.vision import HALF_FOV, capture, interpolate
 
 TURNS: tuple[Action, ...] = ((-0.45, 0.45), (0.0, 0.0), (0.45, -0.45))
 ADVANCE: Action = (0.45, 0.45)
+LONG_ADVANCE: Action = (0.90, 0.90)
 SETS = {
     "turn": tuple(product(TURNS, repeat=3)),
     "advance": tuple(product((*TURNS, ADVANCE), repeat=3)),
@@ -26,20 +27,21 @@ def predict(profile: tuple[float, ...], plan: tuple[Action, ...]) -> tuple[float
     """Predict each prefix using only the initial profile and nominal motion."""
     if len(profile) != 9 or any(type(v) not in (int, float) or not 0 <= v <= 2 for v in profile):
         raise ValueError("Need a complete nine-value profile within 2m")
-    if len(plan) != 3 or any(action not in (*TURNS, ADVANCE) for action in plan):
+    if len(plan) != 3 or any(action not in (*TURNS, ADVANCE, LONG_ADVANCE) for action in plan):
         raise ValueError("Need exactly three allowed actions")
     cfg = Config()
     yaw = 0.0
-    advances: list[float] = []
+    advances: list[tuple[float, float]] = []
     predictions = []
     for left, right in plan:
         yaw += (right - left) * cfg.wheel_speed_m_s * cfg.dt_s / cfg.wheel_base_m
         if abs(yaw) > HALF_FOV:
             raise ValueError("Plan leaves the measured stripe")
         if left == right and left > 0:
-            advances.append(yaw)
+            advances.append((yaw, left))
         projected = sum(
-            0.45 * cfg.wheel_speed_m_s * cfg.dt_s * math.cos(yaw - angle) for angle in advances
+            magnitude * cfg.wheel_speed_m_s * cfg.dt_s * math.cos(yaw - angle)
+            for angle, magnitude in advances
         )
         predictions.append(max(0.0, min(cfg.range_m, interpolate(profile, yaw) - projected)))
     return tuple(predictions)
@@ -58,12 +60,18 @@ def choose(
     return plan, predict(profile, plan)
 
 
-def run(output: Path) -> dict[str, Any]:
+def run(
+    output: Path,
+    *,
+    sets: dict[str, tuple[tuple[Action, ...], ...]] = SETS,
+    seeds: range = range(26000, 26020),
+    protocol: Path = Path("docs/adr/0022-turn-and-advance.md"),
+) -> dict[str, Any]:
     """Fix all choices, then audit the candidates and save replay evidence."""
     env = GroundEnv(Config(max_steps=3))
     output.mkdir(parents=True, exist_ok=False)
     scenes: list[dict[str, Any]] = []
-    for seed in range(26000, 26020):
+    for seed in seeds:
         obs = env.reset(seed=seed)
         frame, raw = capture(env, f"movement-{seed}")
         channel = frame.channels[-1]
@@ -73,7 +81,7 @@ def run(output: Path) -> dict[str, Any]:
         choices = [
             {
                 "goal_m": goal,
-                "selected": {name: choose(profile, goal, plans) for name, plans in SETS.items()},
+                "selected": {name: choose(profile, goal, plans) for name, plans in sets.items()},
             }
             for goal in GOALS
         ]
@@ -81,7 +89,7 @@ def run(output: Path) -> dict[str, Any]:
 
     for scene in scenes:
         actual: dict[tuple[Action, ...], dict[str, Any]] = {}
-        for plan in SETS["advance"]:
+        for plan in sets["advance"]:
             env.reset(seed=scene["seed"])
             steps: list[dict[str, Any]] = []
             for action in plan:
@@ -108,7 +116,7 @@ def run(output: Path) -> dict[str, Any]:
         for choice in scene["choices"]:
             goal = choice["goal_m"]
             choice["outcomes"] = {}
-            for name, plans in SETS.items():
+            for name, plans in sets.items():
                 safe_errors = [
                     abs(actual[p]["steps"][-1]["observed_m"] - goal)
                     for p in plans
@@ -129,7 +137,7 @@ def run(output: Path) -> dict[str, Any]:
                 }
     rows = [choice for scene in scenes for choice in scene["choices"]]
     summary = {}
-    for name in SETS:
+    for name in sets:
         outcomes = [row["outcomes"][name] for row in rows]
         safe_regrets = [o["regret_m"] for o in outcomes if o["regret_m"] is not None]
         summary[name] = {
@@ -148,7 +156,7 @@ def run(output: Path) -> dict[str, Any]:
     report = {
         "scene_count": len(scenes),
         "query_count": len(rows),
-        "candidates_per_scene": {name: len(plans) for name, plans in SETS.items()},
+        "candidates_per_scene": {name: len(plans) for name, plans in sets.items()},
         "audited_steps": sum(len(c["steps"]) for s in scenes for c in s["audit_candidates"]),
         "modes": summary,
         "scene_wins_advance": wins,
@@ -164,7 +172,7 @@ def run(output: Path) -> dict[str, Any]:
         {
             "python": platform.python_version(),
             "protocol_sha256": hashlib.sha256(
-                Path("docs/adr/0022-turn-and-advance.md").read_text(encoding="utf-8").encode()
+                protocol.read_text(encoding="utf-8").encode()
             ).hexdigest(),
             "lock_sha256": hashlib.sha256(Path("uv.lock").read_bytes()).hexdigest(),
             "source_sha256": {
