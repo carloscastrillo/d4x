@@ -1,0 +1,20 @@
+{
+  "gate_passed": false,
+  "mean_absolute_goal_error_m": {
+    "compact9": 0.25437851989814364,
+    "legacy3": 0.3165582885481169,
+    "raw17": 0.2525662261319988,
+    "stationary": 0.5690786839732567
+  },
+  "mean_regret_m": {
+    "compact9": 0.0018321288426245085,
+    "legacy3": 0.0640118974925978,
+    "raw17": 1.9835076479675826e-05,
+    "stationary": 0.3165322929177376
+  },
+  "oracle_goals_over_0_1m_error": 40,
+  "physical_validation": false,
+  "query_count": 60,
+  "scene_count": 20,
+  "scene_wins_compact9_vs_legacy3": 12
+}

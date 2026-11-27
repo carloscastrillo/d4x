@@ -1,0 +1,54 @@
+{
+  "artifacts": {
+    "manifest.json": {
+      "bytes": 2707,
+      "sha256": "2a2b8aee82cc8720dd62d7cb9da8c4b2268bf5dcd60a8ec1e12c27b81178258b"
+    },
+    "report.json": {
+      "bytes": 534,
+      "sha256": "174fedc3b1a8cd44a81ea9209129e06500a75f4beaaa3a3ac4612c7d479e0238"
+    },
+    "scenes.json": {
+      "bytes": 265826,
+      "sha256": "11eb0fbe10983f56071f35b2504eef916553fcb40995d70db323bcd26222c162"
+    }
+  },
+  "before_after_review_numerical_artifacts_equal": true,
+  "offline_cli_and_two_replays_byte_identical": true,
+  "protocol_commit": "cc1598a72840c29a907da07d086ff852ce369ddf",
+  "raw_path": "experiments/runs/session-20-planning-release/test_offline_frozen_choices_pr0",
+  "schema_version": 1,
+  "source_sha256": {
+    "d4x/__init__.py": "e1985e3cd570c34774dcbe80a5c9509d225566603abf1f30ef0c130f512a5d2c",
+    "d4x/aliasing.py": "c43c5c187671459d11e1f5fae6fd7a7c7b6da4f7647bcec35029f162c8c67115",
+    "d4x/calibration.py": "315355e2e139b23237190511ee40fe43ee6b22b5ec24c151d5db3932ed4d6566",
+    "d4x/competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "d4x/dataset.py": "58571e0ca2e3fd89e1504f7b51a0af1afe29e37d1d6539df63b325cd19ac2ed5",
+    "d4x/discovery.py": "544d91ac63d7b382f4e8aa142e642ee5063c80ca7dd84d46c7fdb0f73d8519a2",
+    "d4x/dynamics.py": "1931507e84ce486acb6c20d68b0f1d2b9704188855fa655b0e04cfdc635a25c3",
+    "d4x/experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "d4x/exploration.py": "9a5f03586b4d52310b8410310e6fe84a214b1b2c2d96774ba444cb9b1fc7b2a4",
+    "d4x/fusion.py": "3cee33da7474c85fdc407e062226eba83f457911f3a346ebe2bdeff6c261c6ec",
+    "d4x/fusion_experiment.py": "a7c1beb4288c435ac733210380733d19e5bd4c1720f6ab46c5f677cc4a6225e0",
+    "d4x/goals.py": "71cf653873a9766827408c997cba9c37ae0f00783a8fe50c79511212c0d89732",
+    "d4x/gym_env.py": "a3c2b7e0766ecce850815b178fdafa4337dd6e62c63546adfaa80e6aadafb796",
+    "d4x/imu.py": "542b3aeec27222b7455e8c2e087d8e877342892af82d90f364eaa2c62a504e50",
+    "d4x/memory.py": "92084e879c487b73f437b0a7fc3fa34105e89e292b4d479919760d0e33dfd0fe",
+    "d4x/memory_experiment.py": "ef573022108b7f0cd69d1bf020f1bc3e571beb92088785286e16af6f5e306ca3",
+    "d4x/observations.py": "133c5a1d86a77492e678a8ed1cf4685693dda69571e843b45f5a3857a5a3fbab",
+    "d4x/policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "d4x/progress.py": "b95ef0a535c4f5fa364f28145bb57fcfa58c85f8fa5f8b5cbd972814f3825252",
+    "d4x/reaching.py": "754f06ddad1807097e544576884237ff2e70119d9a8db542707c3bafeca7c2fd",
+    "d4x/rollout.py": "576b645ae88b67870ef2465f5c59d3ea0489b6f73505d30c62c3e593eb1ff4ab",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "d4x/storage.py": "a567a7bbf77e1513d64232c9aef53d8e250f6998ed6475a77cc211320a95f51b",
+    "d4x/turn_planning.py": "17c19a323e1c54d06b4c3388ce9d95f8cc4efe66f8b11e00ce42e0e2ae38f41e",
+    "d4x/uncertainty.py": "0b37318120374b046319c8e43acfeb0ffefef0157e428688a80a8e79ad50f680",
+    "d4x/vision.py": "0ab0d9c0eae31b9a1caf245cabd43f34931d75f8c4860889807d69ef08b36fe3",
+    "tests/conftest.py": "4e4c2661ef83ca182c9f815fb6c0a66b760d7a8bc735eadc6e273d28780307b0",
+    "tests/test_turn_planning.py": "36146f5b009edb9f0e2830cc7d2d3887369f701cb7d3f48e6ff8297fb1173df7",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  },
+  "tests": "29 passed in 1.02s",
+  "total_bytes_per_run": 269067
+}

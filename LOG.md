@@ -780,3 +780,20 @@ This document records **verified progress**, not a speculative transcript. Entri
   Four deterministic artifacts 292,251B/run match both test runs and the
   documented CLI. Canonical LF ADR hash matches Git. Review retained 17 total
   scan rays, preserved recorded baseline inputs and stored per-world actions.
+- PR18 at3e6a42e passed full CI45976034686:235 tests102.05s, Ruff108 and mypy47.
+  Linked exact CI and limits in GitHub/Linear. TRA-46 remains In Progress.
+
+## 2026-11-27 — TRA-56 causal turn selection
+- Published frozen ADR0021/cc1598a before coding or measuring. TRA-53 Done;
+  stacked on TRA-46 PR18's passing simulated profile contract. Only initial
+  Frame/profile and nominal command model enter selection. The exhaustive
+  simulator oracle runs after all choices are fixed.
+- 20 fresh seeds25000–25019, 60 goals, 27 candidate plans/scene; 1,620 accepted
+  steps without contact or translation. Compact9 goal MAE0.254379m versus
+  legacy3 0.316558m and raw17 0.252566m. Improvement19.64%, wins12/20; fails
+  the frozen20% gate. Oracle error exceeds0.10m in40/60 queries. Seeds spent.
+- 29 targeted offline tests pass1.02s, Ruff and strict mypy49 pass. Three
+  artifacts 269,067B/run match two test runs and documented CLI. Independent
+  causality/protocol review approved; no data changed after cleanup. Frozen
+  source hashes and results in session-20-planning. No thresholds tuned.
+- Broader TRA-56 and its prior confidence gate stay open. TRA-57 is blocked.
