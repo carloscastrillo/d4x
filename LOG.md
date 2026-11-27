@@ -780,3 +780,5 @@ This document records **verified progress**, not a speculative transcript. Entri
   Four deterministic artifacts 292,251B/run match both test runs and the
   documented CLI. Canonical LF ADR hash matches Git. Review retained 17 total
   scan rays, preserved recorded baseline inputs and stored per-world actions.
+- PR18 at3e6a42e passed full CI45976034686:235 tests102.05s, Ruff108 and mypy47.
+  Linked exact CI and limits in GitHub/Linear. TRA-46 remains In Progress.
