@@ -857,3 +857,17 @@ other and all original scientific artifacts; the manifest pins final sources.
   evidence. Seeds 28300–28319 spent; original reserve untouched.
 - Whole-tree Ruff, format, mypy and focused tests passed. Simulator results do
   not demonstrate physical safety or navigation; TRA-56 remains open.
+
+## 2026-11-27 — Reserve shifted scenes for TRA-57
+- Reserved seeds 28400–28439 in ADR0027, with paired nominal, geometry,
+  sensor-noise/missing, and combined conditions. Fixed query scope, success,
+  incident and robustness thresholds before any observations.
+- No simulation, fitting, tuning or inspection used this block. Execution
+  remains gated on TRA-56 acceptance and a frozen candidate/reference.
+
+## 2026-11-27 - Integrate simulation experiment results
+
+- Merged PR20, PR22 and PR25 in movement dependency order, then PR21 and
+  PR24 for practice and progress isolation. Combined main at fd848b1.
+- TRA-55 and TRA-56 remain open against their published criteria. Keep
+  the TRA-57 evaluation block sealed until TRA-56 is accepted.
