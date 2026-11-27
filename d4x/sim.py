@@ -118,10 +118,11 @@ class GroundEnv:
         return self.observe()
 
     def observe(self) -> Observation:
-        ranges = (self._ray(-math.pi / 4), self._ray(0), self._ray(math.pi / 4))
+        ranges = (self.range_at(-math.pi / 4), self.range_at(0), self.range_at(math.pi / 4))
         return Observation(self.time_s, ranges, self.energy / self.config.energy_j)
 
-    def _ray(self, offset: float) -> float:
+    def range_at(self, offset: float) -> float:
+        """Measure an ideal ray at a body-relative angle in radians."""
         dx, dy = math.cos(self.theta + offset), math.sin(self.theta + offset)
         distances = [self.config.range_m]
         for position, direction in ((self.x, dx), (self.y, dy)):

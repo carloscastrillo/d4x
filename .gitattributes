@@ -19,3 +19,5 @@ experiments/session-13-memory/*.json text eol=lf
 experiments/session-23-practice/*.json text eol=lf
 experiments/session-21-coupled/*.json text eol=lf
 docs/adr/0023-noisy-goal-practice.md text eol=lf
+experiments/session-19-depth/*.json text eol=lf
+experiments/session-20-planning/*.json text eol=lf

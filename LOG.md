@@ -784,4 +784,43 @@ matched byte-for-byte; see `experiments/session-21-coupled/RESULTS.md` and
 manifest. Focused tests: 26 passed; Ruff, formatting and mypy passed. Simulation
 alone does not validate physical safety or complete TRA-55. Next: review this
 negative result and its limited population before considering another protocol.
+After integrating PR21's base, two final-source offline replays matched each
+other and all original scientific artifacts; the manifest pins final sources.
 
+
+## 2026-11-27 — TRA-46 compact planar depth
+- Verified integration PR17 final 2239fd1 CI45870267327: 226 tests104.37s,
+  Ruff104 and mypy45. Synchronized GitHub/Linear. The draft awaits integration
+  approval. TRA-90 still depends on incomplete TRA-34. TRA-44 Done unblocks TRA-46.
+- Pushed ADR0020 at9dd83cd before implementation and outcomes. Reused the
+  existing simulator ray intersection and Frame v1. Encoded 17 angles as 9
+  normalized samples with explicit null masks and calibration tied to range.
+- The same nominal-turn interpolation gave MSE0.07182608 / 0.00064890 /
+  0.00027796m² at 3 / 9 / 17 rays. Compact improves 99.10%, wins20/20 scenes,
+  and separates5/5 prior designed aliasing pairs with the same accepted command.
+  Both frozen simulation gates pass. Scenes24000–24019 spent, reserve untouched.
+- Comparative source, replay and artifact evidence is in session-19-depth.
+  Host-only scan+encode median148.58µs/call, highest batch mean171.80µs/call
+  across7x1000 after100 warmups. No GPU or runtime dependency added. TRA-46
+  remains In Progress for RGB, actual latency/power and deployment evidence.
+- Final focused offline checks: 51 passed13.47s, strict mypy47 and Ruff lint.
+  Four deterministic artifacts 292,251B/run match both test runs and the
+  documented CLI. Canonical LF ADR hash matches Git. Review retained 17 total
+  scan rays, preserved recorded baseline inputs and stored per-world actions.
+- PR18 at3e6a42e passed full CI45976034686:235 tests102.05s, Ruff108 and mypy47.
+  Linked exact CI and limits in GitHub/Linear. TRA-46 remains In Progress.
+
+## 2026-11-27 — TRA-56 causal turn selection
+- Published frozen ADR0021/cc1598a before coding or measuring. TRA-53 Done;
+  stacked on TRA-46 PR18's passing simulated profile contract. Only initial
+  Frame/profile and nominal command model enter selection. The exhaustive
+  simulator oracle runs after all choices are fixed.
+- 20 fresh seeds25000–25019, 60 goals, 27 candidate plans/scene; 1,620 accepted
+  steps without contact or translation. Compact9 goal MAE0.254379m versus
+  legacy3 0.316558m and raw17 0.252566m. Improvement19.64%, wins12/20; fails
+  the frozen20% gate. Oracle error exceeds0.10m in40/60 queries. Seeds spent.
+- 29 targeted offline tests pass1.02s, Ruff and strict mypy49 pass. Three
+  artifacts 269,067B/run match two test runs and documented CLI. Independent
+  causality/protocol review approved; no data changed after cleanup. Frozen
+  source hashes and results in session-20-planning. No thresholds tuned.
+- Broader TRA-56 and its prior confidence gate stay open. TRA-57 is blocked.
