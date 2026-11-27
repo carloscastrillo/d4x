@@ -155,7 +155,12 @@ def log_row(handle: TextIO, row: dict[str, Any]) -> None:
 
 
 def train(
-    protocol: dict[str, Any], goals: list[list[float]], seed: int, strategy: str, log: TextIO
+    protocol: dict[str, Any],
+    goals: list[list[float]],
+    seed: int,
+    strategy: str,
+    log: TextIO,
+    feedback: Callable[[float, int], float] | None = None,
 ) -> tuple[InverseMemory, dict[str, Any]]:
     memory = InverseMemory(protocol["attempts"])
     selector = CompetenceSelector(
@@ -167,8 +172,11 @@ def train(
     )
     counts, scores = [0] * len(goals), []
     trivial, collision_steps, steps = 0, 0, 0
+    priority_slots = 0
     env = GroundEnv(Config(max_steps=protocol["steps"]))
     for index in range(protocol["attempts"]):
+        if feedback is not None:
+            priority_slots += sum(selector.priority(goal) > 0 for goal in range(len(goals)))
         goal = selector.choose(strategy)
         scene = protocol["train_scenes"][index % len(protocol["train_scenes"])]
         initial = [v / env.config.range_m for v in env.reset(seed=scene).ranges_m]
@@ -198,7 +206,10 @@ def train(
             if any(row["executed"] != executed for row in result["trace"]):
                 raise RuntimeError("Constant primitive execution changed within attempt")
             memory.record(result["initial_ranges"], result["final_ranges"], executed)
-        selector.record(goal, result["competence"])
+        observed = (
+            result["competence"] if feedback is None else feedback(result["competence"], index)
+        )
+        selector.record(goal, observed)
         counts[goal] += 1
         scores.append(result["competence"])
         trivial += result["initially_achieved"]
@@ -213,6 +224,7 @@ def train(
                 "scene": scene,
                 "goal": goal,
                 "parameters": parameters,
+                **({"observed_competence": observed} if feedback is not None else {}),
                 **result,
             },
         )
@@ -224,6 +236,7 @@ def train(
         "collision_steps": collision_steps,
         "steps": steps,
         "memory_examples": memory.count,
+        **({"positive_priority_slots": priority_slots} if feedback is not None else {}),
     }
 
 
