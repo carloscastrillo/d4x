@@ -872,6 +872,26 @@ other and all original scientific artifacts; the manifest pins final sources.
 - TRA-55 and TRA-56 remain open against their published criteria. Keep
   the TRA-57 evaluation block sealed until TRA-56 is accepted.
 
+## 2026-11-27 — TRA-46 added range action disambiguation
+
+- Froze ADR0030 at `cafe44b` before implementation or outcomes; root published
+  the exact protocol commit. Used only synthetic paired layouts 28600–28619.
+- All 20 compact9 pairs matched exactly. The +5.625-degree sample separated
+  two worlds with distinct unique one-step oracle actions in every pair. Fixed
+  augmented rule scored 40/40 worlds and 0.000m mean regret; compact9-only
+  constant baseline scored 20/40 and 0.56075m. All pre-registered gates passed.
+- One offline replay test passed; replay artifacts were byte-identical.
+  Ruff check/format and strict mypy on changed files passed. Full evidence and
+  hashes: `experiments/session-24-added-range/RESULTS.md`. These constructed
+  cases do not estimate natural-scene frequency or validate physical sensing.
+- TRA-46 remains open for physical camera, power and domain evidence.
+
+## 2026-11-27 — TRA-56 paired safe reachability
+
+- Published frozen ADR0029 as ab3c6ca before implementation or evaluation.
+- Paired fresh scenes 28500–28519: safe ceilings 22/60 baseline and 27/60 with long advance and forward arcs; 5/20 scene wins. The required +6 and 12/20 gate fails. 20,580 audited steps, zero candidate incidents.
+- Two offline replays matched in full; focused tests 6 passed, Ruff and mypy passed. Evidence and hashes: `experiments/session-24-reachability/RESULTS.md`. Conditional causal evaluation was not run; TRA-56 remains open.
+
 ## 2026-11-27 — Session 24: controlled noise discrimination (TRA-55)
 - Protocol ADR 0028 published as `2dcc9ac` before collection. Twenty fresh
   matched simulator scenes, synthetic noise and independent train/test draws.
