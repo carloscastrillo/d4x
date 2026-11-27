@@ -760,3 +760,11 @@ This document records **verified progress**, not a speculative transcript. Entri
   all226 tests145.84s, Ruff104/mypy45. Added this documentation-only closeout;
   final-head CI is linked in PR17. PR15/16 and all Linear results are synchronized.
   Explicit approval is still needed to integrate the major change into main.
+
+## 2026-11-27 — TRA-55 progress-selected practice under feedback noise
+- Published ADR0023 at 8eb56b3 before code and observations. Controlled scalar
+  competence noise only; fixed 400 attempts and five paired training seeds.
+- Two offline runs matched artifact hashes. Progress success 31.39% versus
+  uniform 32.15% both clean and noisy; frozen gate fails. Broader TRA-55 open.
+- Focused feedback, legacy behavior and uniform invariance tests passed; source
+  provenance and limits are in experiments/session-23-practice/RESULTS.md.
