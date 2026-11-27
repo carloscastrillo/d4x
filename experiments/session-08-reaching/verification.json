@@ -1,0 +1,37 @@
+{
+  "all_artifact_bytes_equal": true,
+  "artifact_sha256": {
+    "attempts.jsonl": "725373b791e0ff5c3a5406a81fe2c4c0b01d312b18062b58ac3267aa9ce6fe05",
+    "evaluation.jsonl": "744e09617735cd4ec65ee1020e64819082c50e0c6dae7871e9e2247be06b8a8b",
+    "manifest.json": "fcff41f9c7f3c555e446d855b20984ac737b5bd06dd40ec15dd241514c72ec64",
+    "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
+    "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
+    "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
+    "model-progress-44.json": "69e0ac0507ee2f186307589f99fa4e6991b85734042c95ee6a4af55c27814fe2",
+    "model-progress-55.json": "48ba7d5c09d3be2f1077edbfaa6216376370656d275455c3efb9557f06a5c6a9",
+    "model-uniform-11.json": "cc5c9d8f96762b51aac8c0a86645dfe3b5500d8333aec5ea02a4b243a134a0f0",
+    "model-uniform-22.json": "fb0c0a9864a02b5fa496cd778cb4ca7f99c25b579e34f0b187d741d40f9eb3ab",
+    "model-uniform-33.json": "f0af6dfc0162abef68283160556ad8d0b5f4cb13b9a107c34a33104fc0461004",
+    "model-uniform-44.json": "209d11a0ffdb4a719cb3406554ef43d73d8f1a9b346c06cb992a5aefc9f676f9",
+    "model-uniform-55.json": "bbae6c7a152ec38a950494af19ae6a1897cdbfa74ecb6236b6a049cc58db1f72",
+    "report.json": "6d03b2403533e531326a2a493ebfdbfd991ee4530cc5d0261af0a8dce773076a"
+  },
+  "complete_runs": 2,
+  "executed_checks": {
+    "mypy_scoped": "passed",
+    "preserved_full_replay_test": "1 passed in 48.63s",
+    "reaching_tests": "12 passed in 50.62s",
+    "ruff_scoped": "passed"
+  },
+  "network_denied": [
+    "socket.socket",
+    "socket.create_connection",
+    "socket.getaddrinfo"
+  ],
+  "protocol_frozen_commit": "9b9e13b43b1a3e175d020d9cb328076252ea98fa",
+  "raw_run_directories": [
+    "experiments/runs/session-08-reaching-offline-evidence/test_full_preregistered_experi0/first",
+    "experiments/runs/session-08-reaching-offline-evidence/test_full_preregistered_experi0/replay"
+  ],
+  "replay_test": "test_full_preregistered_experiment_replays_offline_and_hashes_all_evidence"
+}

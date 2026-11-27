@@ -1,0 +1,155 @@
+# Privacy and disconnected operation — policy v1
+
+TRA-35 / E00-05. Technical policy and source audit, 2026-11-26.
+This defines the deployment contract; it does not certify this development
+computer or a physical robot as disconnected. The original acceptance criteria
+in [the PRD](PRD.md) remain in force, including traffic inspection and inactive
+radios during operation. TRA-35 remains In Progress until that evidence exists.
+
+## Development and operation
+
+Development may use the private GitHub repository, Linear and package registries
+as allowed by [AGENTS.md](../AGENTS.md). Provision Python, locked dependencies,
+models and calibration files before disconnecting. Record versions and hashes;
+test from a complete local environment with `--offline --frozen`.
+
+The deployed robot must perform sensing, inference, learning, persistence and
+diagnostics without internet, cloud APIs, remote authentication or wireless
+communications. There must be no runtime download, telemetry or cloud fallback.
+Missing or invalid local assets must produce an explicit failure; they must not
+trigger a network request or relax the independent safety controls. Dependency
+installation and updates belong to a separate, stopped maintenance phase using
+local wired or removable media, with integrity checks and rollback.
+
+Deployment must disable or omit Wi-Fi, Bluetooth and other radios. Account for
+OS services and drivers as well as application code. Updates and diagnostics
+must not silently reactivate radios. Python monkeypatches and package-manager
+offline flags are development checks, not deployment isolation controls.
+
+## Data and storage
+
+Current experiments generate synthetic ranges, energy, planar inertial readings,
+actions and simulator audit truth. They contain no captured camera, microphone
+or personal data. Preserve the frozen protocols, source hashes, compact results
+and negative outcomes needed to reproduce the studies. Full traces and model
+outputs use the ignored local paths in [.gitignore](../.gitignore); ignoring a
+file only excludes normal Git staging, not cloud synchronization or forced adds.
+
+Future real images, audio, locations, observations, learned representations and
+memories must be treated as potentially sensitive. Do not enable raw real-media
+retention by default. Each real-data collector must define its purpose, minimum
+retained fields, byte/age quota, expiration and operator export/deletion procedure
+before activation. Derived representations are not assumed anonymous. This
+policy does not assert that these future controls are already implemented.
+
+Operational data must stay on local, non-synchronized storage, outside OneDrive
+or other backup/sync roots. Export only selected evidence through a deliberate
+wired/removable-media operation; exclude credentials and raw personal captures.
+The current checkout is under a directory named OneDrive. Synchronization status
+was not inspected, so it is not approved as a deployment data location. No user
+files or host settings were moved, deleted or changed for this audit.
+
+The [memory prototype](memory.md) bounds each FIFO to 256 records in the frozen
+study and each checkpoint to 1 MiB. Its JSON files are create-only and checked
+for schema, encoder identity and SHA-256 integrity. They are not encrypted or
+authenticated. Those bounds do not implement a total disk quota, retention
+schedule or confidential storage. Do not overwrite scientific evidence or claim
+secure erasure from a file deletion; real deployment storage needs its own
+tested access, retention and recovery controls.
+
+## Audit evidence and limits
+
+Audit baseline: scientific source at `8906adc` (PR #11); this policy changes no
+runtime code, dependencies or frozen results.
+
+| Check | Observed evidence | Limit |
+|---|---|---|
+| Application source | No matches for the network/process primitives in the scoped search below in `d4x/`. | Text search cannot prove absence of indirect, native or future network calls. |
+| Python tests | [Autouse fixture](../tests/conftest.py) rejects `socket.socket`, `socket.create_connection` and `socket.getaddrinfo`; PR #11 CI passed all 161 tests. | Active during test execution, not before fixture setup; does not cover a subprocess, native code, other processes or the OS. |
+| Import probe | A fresh Python process imported all 18 `d4x` modules with those hooks blocked before import; zero calls reached the hooks. | The installed import paths were exercised; this is not a native-code, optional-feature or OS network audit. |
+| Provisioning | [pyproject.toml](../pyproject.toml) and [uv.lock](../uv.lock) declare and pin the environment. Runtime dependencies are Gymnasium and NumPy. | A lockfile and hashes establish reproducibility, not dependency trust or network isolation. Review imports and optional features before deployment. |
+| Persistence | Checkpoint corruption, record/byte quotas, create-only writes and exact recovery are tested. | Checksums do not establish origin, authorization or privacy; no physical power-loss certification. |
+| Git hygiene | Secrets and full experiment/model output paths are ignored. Compact committed evidence is synthetic. | Git ignore rules do not stop OS backups, synchronization, manual exports or forced staging. |
+| Deployment | Requirements above specify local data and inactive radios. | No packet capture, radio inspection or OS isolation test has been performed. No physical deployment is accepted. |
+
+The passing CI is [run 45660425795](https://github.com/carloscastrillo/d4x/actions/runs/45660425795),
+at commit `8906adcaaff11f809467dc609cfacbdfdac50e99`.
+
+The pinned runtime inventory is Gymnasium 1.4.0 and NumPy 2.5.5, with
+cloudpickle 3.1.3, farama-notifications 0.0.6 and typing-extensions 4.16.0.
+The remaining locked packages are development tools or their dependencies.
+Inspected Gymnasium's notification import and the installed Farama notification
+module: the latter supplies static message data, not an HTTP client. Its name
+alone does not establish telemetry. NumPy and optional Gymnasium features still
+require deployment review; the socket probe is not a full dependency security
+audit. The memory format uses JSON, not cloudpickle serialization.
+
+Reproduce the scoped source/manifest checks from the repository root:
+
+```powershell
+rg -n 'socket|requests|httpx|urllib|urlopen|create_connection|subprocess|Popen|ctypes' d4x
+rg '^name = ' uv.lock
+uv run --offline --frozen pytest
+```
+
+For the first command, exit status 1 means no matching lines; an error is not a
+clean result. Record the actual environment and test outcome when rerunning.
+`uv --offline` only constrains uv's network use. The test fixture separately
+constrains the three Python socket hooks; neither establishes an OS air gap.
+
+Run this import probe in a fresh process using the provisioned Python. It reports
+the module count and fails even if an imported dependency catches a blocked call:
+
+```python
+import importlib
+import pkgutil
+import socket
+
+attempts = []
+
+
+def denied(*args, **kwargs):
+    attempts.append("blocked socket hook")
+    raise AssertionError("network forbidden")
+
+
+for hook in ("socket", "create_connection", "getaddrinfo"):
+    setattr(socket, hook, denied)
+
+import d4x
+
+modules = sorted(m.name for m in pkgutil.walk_packages(d4x.__path__, "d4x."))
+for name in modules:
+    importlib.import_module(name)
+assert not attempts, attempts
+print(len(modules), len(attempts))
+```
+
+## Integration audit refresh — 2026-11-26
+
+The scientific line through PR16/b03cb2a keeps the runtime inventory unchanged.
+A fresh process executed the same pre-import denial probe above across all23
+current D4X modules: zero blocked-hook attempts. The scoped source search again
+returned exit1 (no matching primitives). [PR16 CI](https://github.com/carloscastrillo/d4x/actions/runs/45868753351)
+passed226 tests101.66s, Ruff102 and strict mypy45. The18-module/161-test evidence
+above remains the explicitly dated original baseline, not the current count.
+These checks retain every OS/native/radio/storage limitation above; TRA-35 and
+TRA-82 deployment acceptance are not promoted by the refresh.
+
+## Acceptance still required
+
+TRA-82 can use this policy as input, but it does not inherit a completed TRA-35
+gate. Before deployment acceptance, record the artifact/dependency inventory,
+startup and failure paths, OS services, storage paths and actual radio state.
+Observe traffic during startup, representative operation, persistence, failures
+and maintenance transitions; report interfaces, duration, instrumentation and
+coverage. Demonstrate operation with external communication unavailable and
+verify that no fallback or reactivation occurs. Perform this in the relevant
+isolated test environment after its prerequisites, not by changing the owner's
+development workstation during a simulation session.
+
+The later end-to-end privacy/offline test (TRA-96) must independently exercise
+the integrated system. These checks are separate from the
+[physical safety protocol](safety/test-protocol.md), learned-policy performance
+and flight gates. Reassess this policy when dependencies, sensors, persistence,
+OS image or maintenance paths change; version the decision and evidence in LOG.

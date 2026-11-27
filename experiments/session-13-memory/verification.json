@@ -1,0 +1,39 @@
+{
+  "all_artifact_bytes_equal": true,
+  "artifact_sha256": {
+    "calibration.json": "1ef3ab3416a22c1fa235d8b64bcd50348ca8244fd28ba4dcd9206a0e55946564",
+    "manifest.json": "24724b7ae7b40f3042043b87b84130c75f125894266cf9390993662e33c6f3b9",
+    "memory-11.json": "c656b3f751885884397ea2e7f608e48dba304a76fff8f9d6a74e28f15f6f4d07",
+    "memory-22.json": "6c245f27140916a19f120c72eafcb893de383610072d671f25d7469175490cbb",
+    "memory-33.json": "b00818aa66656ecb35367cee9b1b5e5cb7a5b2e20c1b5ec926573e564dcea03d",
+    "memory-44.json": "43b8d2a9e66959324cc56566ca8611bc513f525f50a7e189a52998a0c2401084",
+    "memory-55.json": "3fd06d5dcae80c8c84c217346ba25f7cdcef4d73badcfaafdf0cbe56b5e917a8",
+    "models.json": "1beb055747178d9515fa379dc6f088f06d61b0d07ed2ad58250c1f4a04a5ffad",
+    "predictions.jsonl": "c6eb705da782f96a56735310e3b1e49d72f4228739c6b6530a50e8f68a5fd37d",
+    "report.json": "e4dc0f04dd99fc7e84a83a6fe5709885fe04100e091c9ebfcb4d0c27271069cd",
+    "test.jsonl": "abb5f9ca5c50407a459a463d5355a96b8031ac03347ce2a2d0c661e2f7c1e314",
+    "train.jsonl": "f639b90e9715d93da5cdb391873e1590d09715be879095ab32fee088030f8030",
+    "validation.jsonl": "5d3593b01f319e334cd6f36e341aebd90980e0c34ea5bf906794e28e2fed542d"
+  },
+  "bytes_per_run": 47185194,
+  "complete_runs": 2,
+  "executed_checks": {
+    "focused": "12 passed in 37.97s",
+    "format": "passed",
+    "full_suite": "160 passed in 264.22s",
+    "memory_unit_and_readout_oracle": "12 passed, 1 full-study deselected in 2.06s",
+    "ruff": "passed",
+    "strict_mypy": "36 source files passed"
+  },
+  "initial_and_final_runs_all_bytes_equal": true,
+  "network_denied": [
+    "socket.socket",
+    "socket.create_connection",
+    "socket.getaddrinfo"
+  ],
+  "protocol_frozen_commit": "8b7a7b2",
+  "raw_run_directories": [
+    "experiments/runs/session-13-memory-final-checks/test_frozen_memory_study_repla0/first",
+    "experiments/runs/session-13-memory-final-checks/test_frozen_memory_study_repla0/replay"
+  ]
+}

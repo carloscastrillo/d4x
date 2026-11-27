@@ -2,7 +2,87 @@
 
 **D4X ("Dax")** is an experimental, completely offline, embodied autonomous agent research project. Its long-term hardware target is a lightweight ground–air hybrid robot with multimodal sensing, a learned world model, self-generated goals, reusable learned skills, and independent safety controls.
 
-**Project status:** Reproducible ground simulation baseline. No physical flight or autonomous learning capability is claimed to exist yet.
+**Project status:** Reproducible ground simulation with bounded sensory goal learning.
+Physical flight, general navigation and emergent autotelia remain unvalidated.
+
+TRA-59 adds a bounded competence-progress goal selector; run
+`uv run --offline --frozen python -m d4x.competence --output experiments/runs/competence-run`.
+[Session 07](experiments/session-07-competence/RESULTS.md) validates its mathematical
+contract against uniform/error-seeking controls. These synthetic results are
+separate from learned goal-reaching skills, evaluated in TRA-60.
+
+TRA-60's [bounded sensor-goal experiment](experiments/session-08-reaching/RESULTS.md)
+now demonstrates improvement after practice: 28.50% held-out sensory success
+versus 10.75% untrained. A uniform curriculum reaches 28.875%, so no advantage
+for progress-based selection is established. In the locked environment:
+
+```powershell
+python -m d4x.reaching --output experiments/runs/reaching-run
+```
+
+Constant motor
+primitives and sensory goals are explicit limits; no physical navigation or
+emergent-autotelia capability is claimed.
+
+TRA-61 tests whether unlabeled sensory-effect diversity transfers to new scenes.
+[Session 09](experiments/session-09-discovery/RESULTS.md) finds that selecting
+diverse training effects is insufficient: transfer is 7.5–8.56%, and held-out
+effect coverage is worse than random selection. TRA-61 stays In Progress;
+repertoire reuse (TRA-62) remains blocked. Reproduce with
+`uv run --offline --frozen python -m d4x.discovery --output experiments/runs/discovery-run`.
+
+TRA-63's [sensory-response calibration](experiments/session-10-exploration/RESULTS.md)
+rejects every tested nonzero motor-noise intensity for all ten trained memories.
+The explicit zero-noise fallback preserves its bound but provides no exploration;
+TRA-63 stays In Progress. A fixed sigma0.2 keeps response within0.1 in only
+15–19% of held-out queries. Run
+`uv run --offline --frozen python -m d4x.exploration --output experiments/runs/exploration-run`.
+
+TRA-44 adds a [versioned sensor-frame contract](docs/observations.md) with explicit
+units, capture times, missing-data masks and calibration/confidence metadata.
+`uv run --offline --frozen python -m d4x.observations` emits a real range/energy
+frame from the current simulator. Existing learner observations remain unchanged;
+this contract does not add physical sensors or temporal fusion.
+
+TRA-45's [planar IMU experiment](experiments/session-12-imu/RESULTS.md) adds
+simulated noisy gyro/accelerometer channels and measurement-only relative yaw.
+Stationary bias calibration reduces endpoint yaw RMS from about0.40rad to
+0.016–0.019rad across the frozen scenarios. This is a controlled planar sensor
+test, not new policy learning, absolute localization or flight attitude.
+Run `uv run --offline --frozen python -m d4x.imu --output experiments/runs/imu-run`.
+
+TRA-54 adds [bounded recurrent/episodic memory](docs/memory.md), create-only
+checkpoints and corruption/quota guards. Its [fresh prediction study](experiments/session-13-memory/RESULTS.md)
+does not establish a benefit from history: recurrent MSE0.008262 versus matched
+reset-state MSE0.008244. Functional persistence and a predictive benefit are
+separate outcomes. Run
+`uv run --offline --frozen python -m d4x.memory_experiment --output experiments/runs/memory-run`.
+
+TRA-50 adds [causal sensor alignment](docs/fusion.md) with explicit ages, stale/
+missing masks and bounded latest-capture storage. [Session 15](experiments/session-15-fusion/RESULTS.md)
+replays actual sensor packets with multirate delay/dropout faults: zero aligned
+freshness violations versus208 stale-valid channel/tick pairs in last-delivered
+hold. No physical timing, estimator accuracy or new learning benefit is claimed.
+Run `uv run --offline --frozen python -m d4x.fusion_experiment --output experiments/runs/fusion-run`.
+
+TRA-55's [observable-aliasing diagnostic](experiments/session-16-aliasing/RESULTS.md)
+finds five constructed pairs with identical range/action inputs and about0.55m
+next-range disagreement. It separates this representation ambiguity from known
+added noise using exact audit controls. These are designed counterexamples, not
+new learned performance or natural failure-frequency estimates; TRA-55 stays open.
+Run `uv run --offline --frozen python -m d4x.aliasing --output experiments/runs/aliasing-run`.
+
+TRA-55 also adds a [paired progress signal](docs/progress.md) from independent
+measurement loss comparisons. [Session18](experiments/session-18-progress/RESULTS.md)
+certifies fitted-mean improvement in50/50 frozen64-target cases, with0/150 positive
+certificates against a mean-oracle negative control. This is a controlled batch
+signal, not an autonomous reward policy or a classifier of physical noise.
+`uv run --offline --frozen python -m d4x.progress --output experiments/runs/progress-run`.
+
+TRA-88 adds [bounded local storage formats](docs/storage.md): immutable telemetry
+chunks, existing memory checkpoints, checksums/quotas and an explicit legacy IMU
+projection. It does not certify power-loss recovery, offline OS isolation or
+physical energy use. See [storage verification](experiments/session-17-storage/RESULTS.md).
 
 TRA-53's research baseline is accepted ([decision](docs/acceptance/TRA-53.md));
 its models are not approved for planning. Parallel follow-ups investigate data
@@ -13,6 +93,7 @@ demonstrate goal reaching or competence acquisition; physical gates stay open.
 
 ## Core constraints
 - The deployed robot operates entirely offline; local wired/removable-media diagnostics and updates only.
+- [Privacy/offline policy v1](docs/privacy-offline.md) records current source evidence and pending OS, traffic and radio checks (TRA-35).
 - No hard-coded catalog of high-level behaviors; evaluate autotelic goals, intrinsic motivation, and skill discovery empirically.
 - Safety and low-level stabilization remain independent from learned policies.
 - Simulation and baselines precede physical robot builds and flight tests.
@@ -147,7 +228,8 @@ compared to the frozen ridge controls. [Session 04](experiments/session-04/RESUL
 reports 9.65% lower ridge error on the fresh test, but intervals occupy 94.54%
 of sensor support. The compressed PCA model is worse. Every model fails the
 predeclared interval usefulness gate. These models are not ready for planning.
-TRA-53 remains In Progress; no physical or autonomous-goal capability is claimed.
+That run did not satisfy planning readiness; TRA-53's research baseline was later
+accepted separately. No physical or autonomous-goal capability follows from it.
 
 ## One preceding observation/action
 

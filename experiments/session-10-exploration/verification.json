@@ -1,0 +1,41 @@
+{
+  "added_clipping_diagnostic_preserves_prior_outcomes": true,
+  "all_artifact_bytes_equal": true,
+  "artifact_sha256": {
+    "calibration-executions.jsonl": "982d20ad94a6ad29b9ffb517c1be6911feab61d07729bd67112fa20888c406df",
+    "calibration.json": "5e04b3c497434ec5da2062f5bbc44fcc45fc4c072dafe28d0073e55e84fb9ffd",
+    "evaluation.jsonl": "eac08e64a69767d455862f3a642c5e08fa4d44e1580bde9bcee362fbd6be38b6",
+    "manifest.json": "c8741a5d16e70d18112e4f3c41b2c8f387ed8fb7bee79691a39801a92539c89b",
+    "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
+    "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
+    "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
+    "model-progress-44.json": "69e0ac0507ee2f186307589f99fa4e6991b85734042c95ee6a4af55c27814fe2",
+    "model-progress-55.json": "48ba7d5c09d3be2f1077edbfaa6216376370656d275455c3efb9557f06a5c6a9",
+    "model-uniform-11.json": "cc5c9d8f96762b51aac8c0a86645dfe3b5500d8333aec5ea02a4b243a134a0f0",
+    "model-uniform-22.json": "fb0c0a9864a02b5fa496cd778cb4ca7f99c25b579e34f0b187d741d40f9eb3ab",
+    "model-uniform-33.json": "f0af6dfc0162abef68283160556ad8d0b5f4cb13b9a107c34a33104fc0461004",
+    "model-uniform-44.json": "209d11a0ffdb4a719cb3406554ef43d73d8f1a9b346c06cb992a5aefc9f676f9",
+    "model-uniform-55.json": "bbae6c7a152ec38a950494af19ae6a1897cdbfa74ecb6236b6a049cc58db1f72",
+    "report.json": "3a8a6f8ffb1fae6805c66408ccc0aaf22a645649abed257e39fd94922de5e9e5",
+    "training.jsonl": "449bbee4272a251218cccdbf32319394a6f8a8f384f5cb7c9a7200fe36a0a24f"
+  },
+  "bytes_per_run": 54365234,
+  "complete_runs": 2,
+  "executed_checks": {
+    "focused": "9 passed in 44.43s",
+    "format": "passed",
+    "full_suite": "118 passed in 187.95s",
+    "ruff": "passed",
+    "strict_mypy": "29 source files passed"
+  },
+  "network_denied": [
+    "socket.socket",
+    "socket.create_connection",
+    "socket.getaddrinfo"
+  ],
+  "protocol_frozen_commit": "fcab199",
+  "raw_run_directories": [
+    "experiments/runs/session-10-exploration-final-checks/test_full_calibrated_experimen0/first",
+    "experiments/runs/session-10-exploration-final-checks/test_full_calibrated_experimen0/replay"
+  ]
+}

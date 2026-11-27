@@ -1,0 +1,14 @@
+{
+  "certified_persistence_at64": 50,
+  "comparisons": 300,
+  "delta": 0.0001666666666666667,
+  "false_oracle_certificates": 0,
+  "family_delta": 0.05,
+  "gate_passed": true,
+  "lower_bound_violations": 0,
+  "minimum_audit_residual_floor": 0.0063020833333332985,
+  "persistence_at64": 50,
+  "physical_safety_validated": false,
+  "reused_designed_populations_not_new_scenes": true,
+  "reward_policy_evaluated": false
+}

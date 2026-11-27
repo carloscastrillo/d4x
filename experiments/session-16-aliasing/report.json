@@ -1,0 +1,454 @@
+{
+  "cases": [
+    {
+      "accepted_unclipped_no_contact": true,
+      "central_target_gap_m": 0.5500000000000005,
+      "fixture": 0,
+      "gate_passed": true,
+      "identical_current_packets_and_features": true,
+      "levels": [
+        {
+          "aliasing_mse_floor_m2": 0.025208333333333378,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.025208333333333378,
+          "conditional_mean_oracle_normalized_mse": 0.006302083333333344,
+          "decomposition_error": 7.28583859910259e-17,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0,
+          "known_noise_mse_floor_m2": 0.0,
+          "minimum_radius95_m": 0.27500000000000024,
+          "noise_amplitude_m": 0.0,
+          "outcomes_m": [
+            [
+              2.0,
+              1.5000000000000009,
+              2.0
+            ],
+            [
+              2.0,
+              1.5000000000000009,
+              2.0
+            ],
+            [
+              2.0,
+              0.9500000000000004,
+              2.0
+            ],
+            [
+              2.0,
+              0.9500000000000004,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.22541666666666638,
+          "valid_noisy_targets": true
+        },
+        {
+          "aliasing_mse_floor_m2": 0.025208333333333378,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.02550833333333338,
+          "conditional_mean_oracle_normalized_mse": 0.006377083333333345,
+          "decomposition_error": 7.81167665275806e-17,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0003000000000000005,
+          "known_noise_mse_floor_m2": 0.0003,
+          "minimum_radius95_m": 0.30500000000000027,
+          "noise_amplitude_m": 0.03,
+          "outcomes_m": [
+            [
+              2.0,
+              1.4700000000000009,
+              2.0
+            ],
+            [
+              2.0,
+              1.530000000000001,
+              2.0
+            ],
+            [
+              2.0,
+              0.9200000000000004,
+              2.0
+            ],
+            [
+              2.0,
+              0.9800000000000004,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.22571666666666637,
+          "valid_noisy_targets": true
+        }
+      ],
+      "observable_key": [
+        2.0,
+        2.0,
+        2.0,
+        -0.45,
+        0.45
+      ],
+      "side_ranges_equal": true
+    },
+    {
+      "accepted_unclipped_no_contact": true,
+      "central_target_gap_m": 0.5500000000000003,
+      "fixture": 1,
+      "gate_passed": true,
+      "identical_current_packets_and_features": true,
+      "levels": [
+        {
+          "aliasing_mse_floor_m2": 0.025208333333333357,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.025208333333333357,
+          "conditional_mean_oracle_normalized_mse": 0.006302083333333339,
+          "decomposition_error": 2.42861286636753e-17,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0,
+          "known_noise_mse_floor_m2": 0.0,
+          "minimum_radius95_m": 0.27500000000000013,
+          "noise_amplitude_m": 0.0,
+          "outcomes_m": [
+            [
+              2.0,
+              1.5500000000000007,
+              2.0
+            ],
+            [
+              2.0,
+              1.5500000000000007,
+              2.0
+            ],
+            [
+              2.0,
+              1.0000000000000004,
+              2.0
+            ],
+            [
+              2.0,
+              1.0000000000000004,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.20041666666666638,
+          "valid_noisy_targets": true
+        },
+        {
+          "aliasing_mse_floor_m2": 0.025208333333333357,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.025508333333333355,
+          "conditional_mean_oracle_normalized_mse": 0.006377083333333339,
+          "decomposition_error": 1.7889335846010823e-18,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0003000000000000005,
+          "known_noise_mse_floor_m2": 0.0003,
+          "minimum_radius95_m": 0.30500000000000016,
+          "noise_amplitude_m": 0.03,
+          "outcomes_m": [
+            [
+              2.0,
+              1.5200000000000007,
+              2.0
+            ],
+            [
+              2.0,
+              1.5800000000000007,
+              2.0
+            ],
+            [
+              2.0,
+              0.9700000000000004,
+              2.0
+            ],
+            [
+              2.0,
+              1.0300000000000005,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.2007166666666664,
+          "valid_noisy_targets": true
+        }
+      ],
+      "observable_key": [
+        2.0,
+        2.0,
+        2.0,
+        -0.55,
+        0.55
+      ],
+      "side_ranges_equal": true
+    },
+    {
+      "accepted_unclipped_no_contact": true,
+      "central_target_gap_m": 0.5499999999999996,
+      "fixture": 2,
+      "gate_passed": true,
+      "identical_current_packets_and_features": true,
+      "levels": [
+        {
+          "aliasing_mse_floor_m2": 0.025208333333333294,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.025208333333333294,
+          "conditional_mean_oracle_normalized_mse": 0.006302083333333324,
+          "decomposition_error": 6.591949208711867e-17,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0,
+          "known_noise_mse_floor_m2": 0.0,
+          "minimum_radius95_m": 0.2749999999999998,
+          "noise_amplitude_m": 0.0,
+          "outcomes_m": [
+            [
+              2.0,
+              1.5999999999999994,
+              2.0
+            ],
+            [
+              2.0,
+              1.5999999999999994,
+              2.0
+            ],
+            [
+              2.0,
+              1.0499999999999998,
+              2.0
+            ],
+            [
+              2.0,
+              1.0499999999999998,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.17708333333333348,
+          "valid_noisy_targets": true
+        },
+        {
+          "aliasing_mse_floor_m2": 0.025208333333333294,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.0255083333333333,
+          "conditional_mean_oracle_normalized_mse": 0.006377083333333325,
+          "decomposition_error": 3.290553593493506e-17,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0003000000000000005,
+          "known_noise_mse_floor_m2": 0.0003,
+          "minimum_radius95_m": 0.3049999999999998,
+          "noise_amplitude_m": 0.03,
+          "outcomes_m": [
+            [
+              2.0,
+              1.5699999999999994,
+              2.0
+            ],
+            [
+              2.0,
+              1.6299999999999994,
+              2.0
+            ],
+            [
+              2.0,
+              1.0199999999999998,
+              2.0
+            ],
+            [
+              2.0,
+              1.0799999999999998,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.17738333333333345,
+          "valid_noisy_targets": true
+        }
+      ],
+      "observable_key": [
+        2.0,
+        2.0,
+        2.0,
+        -0.65,
+        0.65
+      ],
+      "side_ranges_equal": true
+    },
+    {
+      "accepted_unclipped_no_contact": true,
+      "central_target_gap_m": 0.5499999999999985,
+      "fixture": 3,
+      "gate_passed": true,
+      "identical_current_packets_and_features": true,
+      "levels": [
+        {
+          "aliasing_mse_floor_m2": 0.025208333333333194,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.025208333333333194,
+          "conditional_mean_oracle_normalized_mse": 0.0063020833333332985,
+          "decomposition_error": 0.0,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0,
+          "known_noise_mse_floor_m2": 0.0,
+          "minimum_radius95_m": 0.27499999999999925,
+          "noise_amplitude_m": 0.0,
+          "outcomes_m": [
+            [
+              2.0,
+              1.6500000000000004,
+              2.0
+            ],
+            [
+              2.0,
+              1.6500000000000004,
+              2.0
+            ],
+            [
+              2.0,
+              1.1000000000000019,
+              2.0
+            ],
+            [
+              2.0,
+              1.1000000000000019,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.15541666666666606,
+          "valid_noisy_targets": true
+        },
+        {
+          "aliasing_mse_floor_m2": 0.025208333333333194,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.0255083333333332,
+          "conditional_mean_oracle_normalized_mse": 0.0063770833333333,
+          "decomposition_error": 5.2583805365546965e-18,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0003000000000000005,
+          "known_noise_mse_floor_m2": 0.0003,
+          "minimum_radius95_m": 0.30499999999999927,
+          "noise_amplitude_m": 0.03,
+          "outcomes_m": [
+            [
+              2.0,
+              1.6200000000000003,
+              2.0
+            ],
+            [
+              2.0,
+              1.6800000000000004,
+              2.0
+            ],
+            [
+              2.0,
+              1.0700000000000018,
+              2.0
+            ],
+            [
+              2.0,
+              1.130000000000002,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.15571666666666606,
+          "valid_noisy_targets": true
+        }
+      ],
+      "observable_key": [
+        2.0,
+        2.0,
+        2.0,
+        -0.75,
+        0.75
+      ],
+      "side_ranges_equal": true
+    },
+    {
+      "accepted_unclipped_no_contact": true,
+      "central_target_gap_m": 0.5499999999999998,
+      "fixture": 4,
+      "gate_passed": true,
+      "identical_current_packets_and_features": true,
+      "levels": [
+        {
+          "aliasing_mse_floor_m2": 0.02520833333333332,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.02520833333333332,
+          "conditional_mean_oracle_normalized_mse": 0.00630208333333333,
+          "decomposition_error": 0.0,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0,
+          "known_noise_mse_floor_m2": 0.0,
+          "minimum_radius95_m": 0.2749999999999999,
+          "noise_amplitude_m": 0.0,
+          "outcomes_m": [
+            [
+              2.0,
+              1.7000000000000006,
+              2.0
+            ],
+            [
+              2.0,
+              1.7000000000000006,
+              2.0
+            ],
+            [
+              2.0,
+              1.1500000000000008,
+              2.0
+            ],
+            [
+              2.0,
+              1.1500000000000008,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.13541666666666638,
+          "valid_noisy_targets": true
+        },
+        {
+          "aliasing_mse_floor_m2": 0.02520833333333332,
+          "best_coverage_at_probe_radius": 0.5,
+          "conditional_mean_oracle_mse_m2": 0.025508333333333317,
+          "conditional_mean_oracle_normalized_mse": 0.006377083333333329,
+          "decomposition_error": 5.2583805365546965e-18,
+          "gate_passed": true,
+          "hidden_world_oracle_mse_m2": 0.0003000000000000005,
+          "known_noise_mse_floor_m2": 0.0003,
+          "minimum_radius95_m": 0.30499999999999994,
+          "noise_amplitude_m": 0.03,
+          "outcomes_m": [
+            [
+              2.0,
+              1.6700000000000006,
+              2.0
+            ],
+            [
+              2.0,
+              1.7300000000000006,
+              2.0
+            ],
+            [
+              2.0,
+              1.1200000000000008,
+              2.0
+            ],
+            [
+              2.0,
+              1.1800000000000008,
+              2.0
+            ]
+          ],
+          "persistence_mse_m2": 0.13571666666666637,
+          "valid_noisy_targets": true
+        }
+      ],
+      "observable_key": [
+        2.0,
+        2.0,
+        2.0,
+        -0.85,
+        0.85
+      ],
+      "side_ranges_equal": true
+    }
+  ],
+  "designed_interventions_not_holdout": true,
+  "gate_passed": true,
+  "learner_or_curiosity_policy_evaluated": false,
+  "oracles_are_audit_controls": true,
+  "physical_safety_validated": false
+}

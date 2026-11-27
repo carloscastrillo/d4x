@@ -1,0 +1,8 @@
+practice_protocol_sha256 = "481f53d46f75abc55a35db303f9a9539b3d75868e21156e97ef1f06d3f62eb1c"
+evaluation_scenes = [17000, 17001, 17002, 17003, 17004, 17005, 17006, 17007, 17008, 17009, 17010, 17011, 17012, 17013, 17014, 17015, 17016, 17017, 17018, 17019]
+skill_count = 16
+reference_count = 32
+transfer_tolerance = 0.15
+minimum_transfer_fraction = 0.5
+minimum_coverage_reduction = 0.1
+minimum_improved_seeds = 4

@@ -1,0 +1,32 @@
+{
+  "all_artifact_bytes_equal": true,
+  "artifact_sha256": {
+    "calibration.json": "10bf81779efc93a87638fcd76410bc380b94c6a13dbda1f361fca0cc13fefaff",
+    "episodes.json": "7d5482df6e339bc5045ea0b5453ef02747b237dc0bf7fa55bcac9dfaec8c0571",
+    "manifest.json": "e30290121ee0624cdb3425976c5ef4e90fff36a51e5da55d641806dca07b09e9",
+    "report.json": "3947c399c0c91e3c78782cc2a86ddaa44dbb9c59fb4708ab2ef921ed4849b71a",
+    "telemetry.jsonl": "8c282142c7bceed4a9f62c127a99a7b160aa5f0ccacee176c5c8d65ca3be0fcd"
+  },
+  "bytes_per_run": 73428110,
+  "cleanup_preserves_every_nonmanifest_artifact": true,
+  "complete_runs": 2,
+  "executed_checks": {
+    "focused": "10 passed in 22.68s",
+    "format": "passed",
+    "full_suite": "148 passed in 210.42s",
+    "ruff": "passed",
+    "strict_mypy": "33 source files passed"
+  },
+  "lock_line_endings": "LF; parsed dependency TOML unchanged",
+  "lock_replay": "10 passed in 19.46s after normalization; scientific source identical to full-suite run",
+  "network_denied": [
+    "socket.socket",
+    "socket.create_connection",
+    "socket.getaddrinfo"
+  ],
+  "protocol_frozen_commit": "139b714",
+  "raw_run_directories": [
+    "experiments/runs/session-12-imu-lock-lf-checks/test_full_frozen_imu_protocol_0/first",
+    "experiments/runs/session-12-imu-lock-lf-checks/test_full_frozen_imu_protocol_0/replay"
+  ]
+}

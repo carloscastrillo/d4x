@@ -322,3 +322,441 @@ This document records **verified progress**, not a speculative transcript. Entri
   byte-identical and final manifests replay exactly. ADR 0007 records amendment.
   Final local suite after this correction: 76 passed (32.50 s); lint/format,
   strict mypy and all four cleanup angles checked again for the focused diff.
+
+## 2026-11-25 — Integrated baseline and competence selector
+- Owner instructed continued execution of the proposed next steps without
+  stopping. Verified private repository, exact heads, successful CI and absence
+  of outstanding review threads/change requests. PR #3 merged as
+  `6c5d6e2c5d01c9ccc7415efe28db824fdcdb22ff`; PR #4 retargeted to main then
+  merged as `462aa3e442652c00819a8015196282ee525abbd1`. Historical protocol
+  commits preserved. New branch `tra-59-competence-progress` from updated main.
+- TRA-59 unblocked by accepted TRA-58; marked In Progress. Protocol frozen
+  as `3942889` before outcomes. Implements bounded score histories, balanced
+  initialization, positive progress with empirical variance penalty and uniform
+  exploration; no model error, pose/map or actuator authority in selector inputs.
+- Synthetic controlled benchmark: progress/uniform/error final increasing-arm
+  competence 0.90250 / 0.49975 / 0.56125; noise fractions
+  0.07175 / 0.16425 / 0.15725. Limited gate passes, no post-outcome retuning.
+  These are known mathematical learning curves, not evidence of robot skills.
+- 86 tests passed (29.02 s), lint/format and strict mypy pass (23 files).
+  Independent review approves; four simplify angles completed. Two full runs
+  match all artifacts, sockets/DNS denied. Evidence: `session-07-competence/`;
+  full 12,000-event log remains in ignored runs and is SHA-referenced.
+- Research selector contract can be accepted separately from actual skill
+  learning. Next dependent work is TRA-60 goal-conditioned practice in the
+  simulator, with a protocol committed before real outcomes. No physical gate
+  or autonomous-competence claim follows from this selector benchmark.
+
+## 2026-11-25 — Goal-conditioned practice in the simulator
+- TRA-59 accepted for its controlled selector contract, CI86passed at `6ef6b88`,
+  [PR #5](https://github.com/carloscastrillo/d4x/pull/5). TRA-60 unblocked and
+  started; protocol frozen as `9b9e13b` before actual simulator outcomes, with
+  separate implementation/review roles. Branch `tra-60-goal-conditioned-practice`
+  is based on PR #5 and does not imply its automatic merge.
+- Learned inverse memory maps initial/desired sensor ranges to observed continuous
+  constant wheel parameters; 800 attempts per learner/seed, progress and uniform,
+  five training seeds and five training geometries. No pose/map/scene-ID feature.
+  Frozen evaluation: 20 unseen scenes x eight pinned sensor goals x five seeds,
+  twenty steps maximum, common success/stopping rule. Zero initially achieved
+  exclusions in this frozen set; no updates during evaluation.
+- Sensory success: trained progress 28.50%, untrained constant 10.75%, random
+  10.25%, heuristic 5.00%; improvement in 5/5 seeds. Gate passes. Uniform learner
+  reaches 28.875%, slightly higher: policy practice improves performance, but
+  progress selection has no demonstrated advantage over uniform here.
+- 98 integrated tests passed (73.19 s), lint/format and strict mypy pass
+  (25 files). Twelve focused tests include two complete offline experiments.
+  All fourteen artifacts/run match byte-for-byte; 8,000 training attempts,
+  4,000 evaluation attempts and ten frozen model exports are SHA-referenced
+  in ignored raw evidence. Root verified full replay, compact copies, source
+  and input/protocol hashes. Independent correctness review approves; four
+  cleanup angles found no justified changes. Evidence `session-08-reaching/`.
+- This accepts bounded sensory goal-conditioned practice only. Motor primitive
+  family, five training geometries, partial-observation aliasing and frozen
+  previous goal candidates limit generality. No physical position reaching,
+  world-model planning, emergent autotelia or hardware safety claim. Evaluation
+  15000–15019 now spent; reserved 100–104 remain unused. Publication CI and
+  Linear acceptance are recorded at the exact head; broad gates stay unpassed.
+
+## 2026-11-25 — Unlabeled effect discovery and transfer diagnostic
+- Continued at owner's request. Verified TRA-59/60 Done, PR #5/#6 open with
+  successful exact-head CI; no additional major PR merged. Account five-hour
+  window renewed automatically; no reset credit or purchase consumed.
+- TRA-61 unblocked by TRA-60; started branch `tra-61-unlabeled-effects`, stacked
+  on PR #6. ADR 0011 and experiment protocol frozen/published as `04a4446` before
+  new outcomes. Only TRAIN practice regenerated; no old evaluation input.
+- Selected 16 unlabeled sensory-effect options by farthest/random/repeated from
+  800 examples per seed/source (five seeds, progress and uniform practice).
+  Actual commands and 1--20-step durations retained; all options fixed before
+  executing new scenes 17000--17019. Independent 32-option reference per scene.
+- Negative result: FPS mean scene p95 coverage distance 0.367993 / 0.415159
+  (progress/uniform sources), versus random 0.325105 / 0.337086: 13.19% / 23.16%
+  worse, only 1/5 seed wins each. Transfer fraction 8.5625% / 7.5%, below 50%.
+  Every repeated control collapses; exact same-scene training replay passes.
+  Novel training effects alone do not establish context-independent skills.
+- 109 tests passed (144.40 s); ruff lint/format and strict mypy pass (27 files).
+  Eleven focused tests passed (72.16 s) before bounded-memory hash/comparison
+  cleanup. Final full suite executes the frozen protocol twice with sockets/DNS
+  denied: all six artifacts/run match exactly, 90,169,400 bytes each, including
+  8,000 training attempts, 640 reference and 9,600 evaluation executions.
+  Cleanup preserves numerical reports; current source/input/artifact hashes
+  verified. Independent correctness review approves; all four cleanup angles
+  complete. No dependency or scientific threshold changed after outcomes.
+- Compact evidence: `experiments/session-09-discovery/`. Raw traces ignored;
+  hash/comparison now stream large files. Actual durations and contact counts
+  differ between strategies; no equal-consumed-budget or efficiency claim.
+- TRA-61 remains In Progress and TRA-62 remains blocked. No physical, planning,
+  general skill-discovery or emergent-autotelia gate passed. Evaluation
+  17000--17019 now spent, reserve 100--104 untouched. Next unblocked work:
+  TRA-63 calibration of stochastic exploration, without assuming transfer works.
+
+## 2026-11-25 — Calibrated stochastic exploration abstains
+- TRA-63 unblocked by accepted TRA-60. Branch `tra-63-calibrated-exploration`
+  uses PR #7's bounded executor as a software dependency, without consuming
+  discovery outcomes. ADR 0012/protocol committed/published as `fcab199` before
+  outcomes. PR #7 CI passed on Ubuntu at `5207a48`, run `45646088939`.
+- Regenerated only TRAIN; froze ten inverse memories before calibration.
+  Four candidate Gaussian intensities, 40 calibration scenes 18000--18039,
+  20 evaluation scenes 19000--19019, common queries/draws and true repeated
+  control executions. Reused conformal order statistic with alpha/4 correction
+  for per-model selection; rank40/40. No conditional/physical coverage claim.
+- Negative result: all ten select inactive sigma0. Smallest-candidate radii
+  0.328375--0.892612 exceed response tolerance0.1. Fixed sigma0.2 held-out
+  response coverage is19%/15% for progress/uniform sources, mean response
+  0.406140/0.415893; motor clipping21%/28%. Zero fallback has100% coverage but
+  no exploration and continues the underlying learned action; it is not a stop.
+- 118 tests passed (187.95 s); ruff lint/format and strict mypy29 files pass.
+  Nine focused tests passed (44.43 s). Independent correctness review approves;
+  all four cleanup angles complete. Final full protocol twice with socket/
+  connection/DNS denied:16 byte-identical artifacts/run,54,365,234 bytes each,
+  including8,000 training attempts,2,000 calibration and600 evaluation controls,
+  ten model exports. Source/input/artifact hashes checked against final files.
+  Explicit clipping diagnostics added without changing earlier outcomes.
+- Evidence: `experiments/session-10-exploration/`; raw traces ignored. TRA-63
+  remains In Progress (active seeds0/5 each, gate requires4/5). TRA-61 remains
+  In Progress, TRA-62 blocked. No planner, hardware, intrinsic-information-gain
+  or learning-benefit claim. Calibration18000--18039 is calibration-only;
+  evaluation19000--19019 spent, reserve100--104 untouched.
+- Refreshed all78 Linear issues:13 Done,8 In Progress (four epics/four children),
+  57 Backlog. TRA-64 remains blocked by TRA-62; no bypass. Next useful unblocked
+  foundation is TRA-44 observation contracts (blocker TRA-38 Done), which can
+  support explicit sensor units/timing/validity before expanding observations.
+
+## 2026-11-25 — Versioned observation contract
+- TRA-44 unblocked by TRA-38; branch `tra-44-observation-contract`, stacked on
+  PR #8. Perception epic TRA-23 started, not completed. New ADR0013 and
+  `docs/observations.md` define version1 clock/units/masks/calibration/confidence.
+- Frozen Channel/Frame and strict JSON decoder reject duplicate/unknown fields,
+  nonfinite or Boolean readings, bad units, inconsistent masks, future captures
+  and invalid header types. Missing components use None/false; unavailable
+  modalities are absent. Metadata confidence stays unknown unless supplied.
+- Real GroundEnv adapter maps three metric rays and synthetic energy without
+  adding pose/map/scene features or changing existing Observation/Gym/datasets.
+  CLI emits a404-byte valid example, SHA256
+  `4b09171a28ac60b6e28b4b8d8014ff136b315fb6d904c315d12a3717cfa3a520`.
+- 20 focused tests passed (0.22s); full suite138 passed (186.38s), Ruff check/
+  format and strict mypy31 files pass. Tests execute two complete40-step
+  simulator episodes with exact packet replay, real readings and explicit clocks;
+  network denied across the entire suite. Independent correctness review
+  approves; four cleanup angles found no justified changes.
+- This delivers the contract, not physical sensing, temporal fusion, stream
+  ordering/freshness, calibrated confidence probabilities or new policy inputs.
+  No new scientific evaluation scenes consumed. Task acceptance/CI linked in
+  PR/Linear; after acceptance, TRA-45 can test planar inertial sensing/bias and
+  relative orientation against audit-only truth. Other perception tasks and
+  hardware/planning/physical safety gates stay separate.
+- PR #8 publication verified via REST after connector/GraphQL errors; exact-head
+  Ubuntu CI passed at `d083a11`, run `45648825617`. TRA-63 remains In Progress
+  despite successful software checks; no negative research gate bypassed.
+
+## 2026-11-25 — Planar inertial sensing and calibrated relative yaw
+- TRA-44 accepted at `b5a6e42`/PR #9 after exact-head Ubuntu CI138 passed,
+  run `45650293698`. TRA-23 stays In Progress. TRA-45 unblocked, branch
+  `tra-45-planar-imu`; protocol139b714 published before benchmark outcomes.
+- Added gyro3/accelerometer3 surrogate with FLU axes, explicit discrete noise
+  and constant bias; actual pose increments live inside the transducer/audit.
+  Acceleration is an endpoint finite-difference proxy, not contact/flight physics.
+  Five independent200-sample rest calibrations fit bias from measurements+g;
+  all saved before moving trials. RelativeYaw takes only gyro rate/time/bias,
+  starts0 without global heading and uses actual capture intervals.
+- Frozen motion:20 fresh scenes20000--20019 x five noise seeds x random/heuristic
+  x200steps =200 episodes/40,000 telemetry samples. Old controllers/features
+  unchanged. Actual inertial/yaw packets use TRA-44; truth stays outside packets.
+- Gate passes for each policy,5/5 seed improvements. Random raw/corrected
+  endpoint RMS0.401664/0.016394rad (95.92% reduction); heuristic0.399306/
+  0.018776rad (95.30%). Command odometry diagnostic is1.390384rad for random,
+  ~1.06e-14 for heuristic: no universal claim that noisy sensing beats ideal
+  wheel kinematics. Bias estimation errors are recorded, not used by estimator.
+- 148 tests passed (210.42s); Ruff lint/format and strict mypy33 files pass.
+  Ten focused tests passed (22.68s). Independent correctness review approves;
+  four cleanup angles complete. Frame.to_dict removes one dump/parse per sample
+  and returns independent containers; mutation isolation checked. Every prior
+  nonmanifest raw artifact remains byte-identical after cleanup.
+- Full frozen protocol twice under socket/connection/DNS denial: five identical
+  artifacts/run,73,428,110 bytes each, including calibration samples/fits,
+  episode metrics and40,000 raw sensor/audit rows. Final source/protocol/lock/
+  artifact hashes checked. Compact evidence `experiments/session-12-imu/`;
+  full raw traces ignored. Publication/CI/acceptance linked in GitHub/Linear.
+- Accept only bounded planar inertial sensing and relative orientation. No
+  absolute yaw, roll/pitch, flight stabilization, random-walk bias, real sensor
+  calibration, physical safety or policy-learning improvement claimed. Prior
+  failed planning/skill/exploration gates remain open. Evaluation20000--20019
+  spent; reserve100--104 untouched. Next useful unblocked work is TRA-54
+  contextual recurrent/episodic memory, with persistence/quota/corruption checks
+  and an independent test of any predictive benefit.
+- Prepublication staged comparison caught uv.lock CRLF on Windows versus LF in
+  Git. Declared LF for the lock and normalized its working bytes; parsed TOML
+  and dependency versions unchanged. Repeated all10 IMU tests (19.46s), including
+  two full offline protocols under the final lock hash. Scientific source is
+  identical to the148-test run and every nonmanifest artifact remains unchanged.
+  Final verification/compact manifest refer to this last preserved replay.
+
+## 2026-11-25 — Bounded recurrent and episodic memory
+- TRA-45 accepted for planar sensing at `d6a1008`/PR #10 after exact-head CI148
+  passed (45653288226); no physical/3D attitude gate closed. TRA-54 unblocked by
+  accepted TRA-53, branch `tra-54-recurrent-episodic-memory` stacked on PR #10.
+  Protocol8b7a7b2 published before fits or study outcomes.
+- Added32-state fixed contractive reservoir (TRAIN normalizer, learned ridge
+  readouts), FIFO256 contextual examples, deterministic nearest retrieval and
+  create-only JSON checkpoints bounded to1MiB. Encoder identity/checksum/schema,
+  state/cursor, finite domains, quotas and broken sequences checked on load/use.
+  Frozen stores reject labels while allowing inference-state updates.
+- Fresh70episodes/14,000 packets from TRA-45 transducer: TRAIN21000--21009,
+  VALIDATION22000--22004, TEST23000--23019. Transitions3980/1990/7960, matched
+  across current-linear/reset/recurrent/persistence/episodic controls. Inputs
+  are current packet features plus actual executed next action; audit ignored.
+  Five reservoir seeds share one dataset/device profile, not independent data.
+  All models/checkpoints saved before TEST collection. Frame.from_dict reuses
+  the same decoder without extra JSON round-trips; raw NDJSON remains strict.
+- Predictive gate fails: recurrent mean scene MSE0.008261922 versus matched
+  reset0.008243939 (0.218% worse),3/5 seed wins. Linear0.008546855,
+  persistence0.008767721, episodic1NN0.094487200. No history benefit or tuning
+  after TEST; poor FIFO predictor not promoted. Functional memory acceptance
+  is separate from this predeclared predictive evidence gate.
+- Full suite160 passed (264.22s), Ruff lint/format and strict mypy36 files pass.
+  Thirteen memory tests now include an additional analytical ridge oracle;
+  final unit group12 passed/1full-study deselected (2.06s). The unchanged study
+  already ran twice in both focused12-test run (37.97s) and full suite.
+  Checkpoint tests preserve nonzero-state continuation/recall and protect FIFO,
+  freeze, corruption/recomputed invalid payloads, byte/record quota and overwrite.
+- Full offline study:13 byte-identical artifacts/run,47,185,194 bytes each.
+  Initial/final runs also match every artifact. Five recovered256-record
+  checkpoints220,804--221,337 bytes;39,800 prediction rows. Source/protocol/IMU
+  input/lock/artifact hashes checked; compact `experiments/session-13-memory/`.
+  Independent code review approves; four cleanup angles complete. Gram/RHS
+  cached once per design across four penalties before any outcomes; no new deps.
+- Accept bounded recurrent state/contextual recall/persistence only after final
+  publication checks. This is a fixed reservoir with learned readout, not a
+  trained GRU or improved agent policy. Prediction/planner/skill/exploration/
+  hardware gates remain unpassed. TEST23000--23019 spent, VALIDATION22000--22004
+  selection-only, reserve100--104 untouched. TRA-88 can follow accepted storage
+  foundations; TRA-50 is separately unblocked by the accepted IMU contract.
+- Account five-hour remaining14% observed during validation; owner requested
+  stop when either window exhausts. No reset credit or purchase consumed.
+- Ubuntu CI at de6734b caught an unformatted Python fence in docs/memory.md,
+  added after the last whole-tree format check. Reproduced locally, formatted
+  the example, then whole-tree Ruff format/check pass (82 files). Executed the
+  documented example successfully using a fresh ignored checkpoint path.
+  Documentation-only correction; no scientific source/data/method changed.
+
+## 2026-11-26 — Privacy and disconnected-operation policy
+- Verified PR #11 at8906adc: CI45660425795 passed Ruff lint/format, strict
+  mypy36 source files and161 tests (143.67s). The documentation correction did
+  not change scientific code or outcomes. GitHub PR links the successful run.
+  Linear connector returns Tool RetrieveEntities/UpdateIssue not found; browser
+  fallback also failed. TRA-54 tracker closure remains pending, not reported
+  as completed in Linear.
+- TRA-35, previously verified unblocked by accepted TRA-31, branch
+  `tra-35-offline-privacy-policy` stacked on PR #11. Added policy v1 separating
+  authorized online development from fully local deployed operation. Scoped
+  source audit finds no named network/process primitives in d4x; reviewed the
+  test socket denial, lock/dependency inventory, Git exclusions and checkpoint
+  limits. Documented these checks' boundaries instead of asserting OS isolation.
+- Operational data must use local non-synchronized storage. The development
+  checkout is under a OneDrive-named path; actual sync/radio state is unknown.
+  No host settings, radios or user data changed. Future real sensor retention,
+  OS traffic isolation, dependency/runtime audit and integrated TRA-96 testing
+  remain required. TRA-35 stays In Progress under its original acceptance
+  criteria; no completed prerequisite is inferred for TRA-82.
+- Fresh-process import probe: all18 d4x modules imported with socket/connection/
+  DNS hooks blocked before import, zero attempted hook calls. Inspected pinned
+  Gymnasium/Farama notification import (static messages), recorded runtime
+  dependency versions and native/optional-feature audit limits. Ruff check and
+  whole-tree format pass (83 files); uv initially failed to persist interpreter
+  cache inside the sandbox, so checks used the existing .venv executables
+  directly without provisioning, network use or dependency changes.
+
+## 2026-11-26 — Temporal synchronization protocol
+- Published privacy policy as PR #12 /0b92682 (TRA-35 remains In Progress;
+  OS/traffic/radio acceptance pending). Its branch is preserved independently.
+- Start TRA-50 from the accepted TRA-45 planar IMU/TRA-44 observation contract.
+  Linear's last verified dependency state unblocks it, but the connector still
+  fails and no new tracker status is claimed. Branch `tra-50-temporal-fusion`
+  starts at8906adc/PR #11; privacy PR #12 is not a code prerequisite.
+- Freeze ADR0016 and fusion.toml before implementation or outcomes: five-channel
+  causal composition, bounded latest-capture storage, measured capture ages,
+  stale/missing masks, ordering/schema guards and explicit recovery. Four actual
+  simulator episode replays, known multirate/delay/dropout faults, independent
+  last-delivered hold control and two byte-identical runs required. Use only
+  already spent scenes20000/20001; no new learning or hardware claim.
+
+- Protocol6810328 published before implementation/outcomes. Added a single-clock
+  latest-capture synchronizer with atomic schema/order checks, delayed-old capture
+  rejection, stable masked output, actual ages/skew and five-channel bounded
+  storage. No old Frame/producer/learner API or archived result changed.
+- Focused11 tests pass (4.34s); full suite172 passes (931.92s) with Python
+  socket/connection/DNS hooks denied. Ruff lint/format and strict mypy39 source
+  files pass. These are Python-level network checks, not OS/native isolation.
+- Four episodes,800 source/aligned frames,2760 deliveries: baseline208 stale-valid
+  channel/tick pairs and4 capture regressions; aligned0 freshness/mask violations
+  and0 valid-capture regressions. Four delayed-old captures ignored; gyro recovers
+  at step100 every episode. Maximum skew400ms is retained, not compensated.
+- Six byte-identical artifacts/run,5,114,666 bytes each. Full/focused runs also
+  match. Verified26 working/staged source/protocol/lock/test hashes and every raw
+  artifact hash. Compact evidence experiments/session-15-fusion; raw traces stay
+  ignored in session-15-fusion-full-checks/test_full_frozen_fault_replay_0.
+- Analytical timeline checks confirm49 stale gyro ticks,2 stale range ticks,
+  startup masks, partial/missing components and recovery per episode. An initial
+  helper required five statistical seeds; fixed local validation before motion
+  collection, preserving the frozen two-scene protocol and previous validator.
+- Independent reuse/simplification/efficiency reviews clean. Altitude review
+  derives tick validation from Config.dt_s rather than a separate clock constant;
+  independent correctness review approves the final source. PR #12 privacy
+  CI45786186005 passed161 tests (143.93s); TRA-35 stays open for OS/traffic/radio
+  acceptance. Linear still reports missing tools, so tracker sync is pending.
+- Faults affect channel delivery after source generation. Upstream IMU and its
+  derived yaw remain active: this is not physical whole-IMU failure/dependency
+  propagation validation. No controller, learning improvement, physical timing,
+  clock-drift or flight-safety claim. All previous failed scientific gates remain.
+- Fusion API example executed with all three Python socket hooks blocked, zero
+  attempts; 29 local Markdown links resolve and all three compact JSON files parse.
+  Final documentation format/check passes (88 files). No new dependency.
+
+## 2026-11-26 — Observable-state aliasing protocol
+- PR #13 atd929195 passed CI45794222198:172 tests (74.65s), Ruff88 files and
+  strict mypy39 files. Local172 passed (931.92s), reviewed source/evidence and
+  published API/protocol/results. TRA-50 simulation gates pass; Linear status
+  sync stays pending because tools report not found. No major PR merged.
+- Continue existing TRA-55 from accepted TRA-53, following ADR0006's still-open
+  broader boundary. Branch tra-55-observation-aliasing starts at PR #13. Freeze
+  ADR0017/aliasing.toml before physical-simulator fixture generation/outcomes.
+- Five designed pairs test identical observable input/action with differing next
+  ranges. Exact finite-population controls separate representation aliasing from
+  known bounded added noise. Conditional-mean/hidden-world oracles are audit-only;
+  no trained predictor, reward loop, policy improvement or physical claim. No
+  procedural holdout scene is consumed and reserve100--104 remains untouched.
+- Implemented the unchanged-physics counterfactual diagnostic after protocol
+  freeze6e9ae0d. Five pairs/ten one-step transitions have byte-identical current
+  packets/features and accepted equal commands; central next ranges differ~0.55m.
+  No collision/clipping. Pose/map/world labels stay in audit, not observable keys.
+- Exact four-point populations give aliasing MSE floor~0.025208333m2 (three-range
+  average), plus0.0003m2 for known +/-0.03m central noise. Minimum95% L-infinity
+  radius~0.275/0.305m; best possible0.2m-radius coverage50% in these populations.
+  Conditional-mean and hidden-world controls are oracles, not learned models.
+- Nine focused tests pass (0.37s), including two complete offline runs, independent
+  numeric identities and an identical-world negative control. Ruff lint/format91
+  files and strict mypy41 files pass. Three byte-identical artifacts/run45,302B;
+  earlier/final pairs/report also match after finite-noise bound validation.
+  Verified26 working/staged source/protocol/lock/test hashes and artifact hashes.
+- All four cleanup angles complete; independent correctness review approves.
+  Complete small synthetic pairs/report/manifest/verification in session-16-aliasing.
+  These are manual state/map interventions, not holdout/frequency estimates or a
+  standard-reset reachability proof. Broader TRA-55 noise-aware learning/reward
+  remains unpassed. Prior negative studies/physical gates unchanged; no new
+  natural-scene evaluation block consumed. Linear synchronization still pending.
+- Executed the documented uv --offline --frozen CLI in a fresh directory; all
+  three artifacts match the tested replay hashes. 28 local Markdown links
+  resolve and all four evidence JSON files parse. Final documentation format
+  check passes (92 files). Full regression CI follows publication; no fresh
+  Windows-wide rerun was needed after the unchanged172-test parent passed.
+
+## 2026-11-26 — Scientific checkpoint and integration handoff
+- PR #14 at8ef8215 passed full CI45799538400:181 tests (72.85s), Ruff92 files and
+  strict mypy41 files; results linked in its body. Scientific source/data remain
+  unchanged after publication. PR #12/13 also have verified green CI; all remain
+  open for integration rather than silently merging major changes.
+- Updated the conceptual roadmap with measured strengths/limits and next research
+  order. Preserve all original gates and actual Linear dependencies; no phase or
+  physical milestone closed. Pose/map interventions prove conditional ambiguity,
+  not its frequency in natural scenes or standard-reset reachability.
+- Recovered Linear traceability through its dedicated signed-in browser tab after
+  connector failures. Verified final CI/acceptance comments on TRA-54 and TRA-50;
+  both now Done for their functional/simulation scope. TRA-35/55 received PR12/14
+  evidence and retain In Progress; OS/radio isolation and noise-aware learning are
+  not passed. No account, radio or synchronization settings changed.
+- TRA-54 completion removed the blocker on TRA-88. Inspected its actual criteria
+  and relations, moved it to In Progress and recorded the minimal format scope
+  before implementation. Reuse checkpoint/Frame v1, bound local telemetry, reject
+  unsupported/corrupt/incomplete data. System boot recovery remains TRA-90.
+
+## 2026-11-26 — TRA-88 local memory and telemetry formats
+- Started from actual TRA-54 Done dependency; inspected criteria/relations in
+  Linear, marked TRA-88 In Progress, recorded scope before implementation.
+  Protocol f33e5e7 was pushed before source/outcomes. This is a storage contract,
+  not a new learner or a physical/boot guarantee.
+- Reused unchanged Memory/Frame v1. Added create-only telemetry bundle v1 with
+  manifest-last seal, 1MiB per data file, 256 frames/records and4KiB manifest.
+  Explicit IMU JSONL projection preserves source hash/Frames and drops actions,
+  policy/scene/audit. Reject unknown versions, corruption, incomplete writes,
+  ordering/cursor mismatch and exceeded quotas. No new dependency.
+- 23 initial cases passed1.84s. Final owner checks:55 pass1.57s, one unchanged
+  full memory study excluded locally; parent d055f84 passed181 CI tests75.94s.
+  Ruff97/mypy43 pass. Executed documented API under pre-import network denial;
+  exact telemetry/state/recall recovery. Two IMU migrations produce identical
+  three-file bundles4,393B, source5,270B unchanged,26 source/lock/test hashes.
+- Four cleanup angles and independent correctness review complete. Reproduced
+  eager-consumption defect before correction; incremental validation now consumes
+  only first overflowing Frame. Checkpoint quota validated before directory
+  creation. Retain owner reload validation rather than duplicate its parser.
+- Session17 records limits/evidence. No fsync/power-cut durability, joules/RAM,
+  OS/radio privacy or safe boot claim. Incomplete directories remain rejected,
+  not erased/repaired. TRA-90 needs its own acceptance. Publish PR and full CI
+  before accepting TRA-88; no major PR automatically merged.
+
+## 2026-11-26 — TRA-88 accepted; TRA-55 paired progress signal
+- PR15/f79ea50 passed full CI45866962458:204 tests144.94s, Ruff97/mypy43.
+  Linked PR/CI in Linear, recorded scope and moved TRA-88 to Done. Its format
+  contract is accepted; boot/physical durability is not. Major PR remains open.
+- Returned to high-priority TRA-55 (TRA-53 Done). Pushed frozen ADR0019/protocol
+  8b55f75 before source, sampling or outcomes. Fitted conditional means from
+  measurements only; independent validation after predictions fixed. Paired
+  loss-improvement LCB uses bounded iid assumptions anddelta0.05/300. Exact mean
+  and risks stay labelled audit controls. No physical-noise classifier/RL claim.
+- Reused five ADR0017 populations, five RNG seeds, training4/16/64, validation512.
+  All300 observed bounds respect exact gains. Persistence certificates49/50,
+  50/50,50/50 by training prefix; mean-oracle certificates0/150 despite positive
+  residual floor. Frozen gate passes; broader TRA-55 remains In Progress.
+- Initial19 tests pass2.28s; final31 progress/aliasing tests pass2.27s. Ruff102
+  and strict mypy45 pass. Four raw artifacts2,214,617B/run identical twice and
+  against documented uv offline CLI; earlier/final nonmanifest data unchanged.
+  Independent arithmetic/cube-corner oracles, source/seed drift and domain guards.
+- All four cleanup angles and independent static mathematics/protocol review
+  complete. Reproduced missing frozen-seed guard (expected DID NOT RAISE failure)
+  before fixing; final rejection precedes output. Hoisted invariant risks without
+  cache/framework. No new dependency or natural holdout/reserve consumed.
+- Record session18 provenance/assumptions and publish PR/CI. Actual curiosity
+  reward-loop integration, stationarity under embodied control, transfer and
+  physical/offline OS acceptance still need evidence. No major merge automatic.
+
+## 2026-11-26 — Reviewable integration checkpoint
+- PR16/b03cb2a passed complete CI45868753351:226 tests101.66s, Ruff102/mypy45;
+  linked exact-head evidence in GitHub/Linear. TRA-55 remains In Progress.
+- Refreshed all78 Linear issues/priorities/statuses;18 Done,11 In Progress,
+  49 Backlog after parent TRA-29 entered In Progress for accepted TRA-88.
+  No epic closed or task recreated. Updated stale tracker wording in PR12/13.
+- Prepared a separate integration branch from freshly fetched main462aa3e;
+  includes PR5--16 line plus parallel privacy PR12. Preserved both LOG append
+  histories in its only conflict. All68 source/test/protocol/lock files remain
+  byte-identical to PR16; scientific artifacts/results unchanged.
+- docs/integration-2026-11-26.md maps every included PR to its Linear acceptance
+  and limitations. Publish a reviewable integration PR and verify combined CI.
+  Main and all individual major PRs remain unmerged; AGENTS.md requires explicit
+  authorization before integrating this major change. No physical claims added.
+- Executed the policy's fresh-process pre-import probe over all23 integrated
+  modules:0 socket/connection/DNS attempts. Scoped primitive search exits1 with
+  no matches. Appended measured refresh while preserving historical18-module
+  baseline. No OS/radio/privacy acceptance promoted. Runtime inventory unchanged.
+- Published draft integration PR17 at6fd9ace, preserving all12 PR heads as
+  ancestors. Main remains462aa3e; worktree clean. Combined CI45869612923 passed
+  all226 tests145.84s, Ruff104/mypy45. Added this documentation-only closeout;
+  final-head CI is linked in PR17. PR15/16 and all Linear results are synchronized.
+  Explicit approval is still needed to integrate the major change into main.

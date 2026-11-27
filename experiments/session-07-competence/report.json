@@ -1,0 +1,208 @@
+{
+  "competence_advantage": 0.40274999999999994,
+  "extra_noise_fraction": -0.09250000000000001,
+  "limited_gate_passed": true,
+  "means": {
+    "error": {
+      "increasing_arm_competence": 0.56125,
+      "noise_fraction": 0.15725
+    },
+    "progress": {
+      "increasing_arm_competence": 0.9025,
+      "noise_fraction": 0.07175
+    },
+    "uniform": {
+      "increasing_arm_competence": 0.49975,
+      "noise_fraction": 0.16425
+    }
+  },
+  "results": {
+    "error": {
+      "11": {
+        "counts": {
+          "decreasing": 114,
+          "fast": 140,
+          "impossible": 191,
+          "mastered": 61,
+          "noise": 125,
+          "slow": 169
+        },
+        "increasing_arm_competence": 0.56125,
+        "noise_fraction": 0.15625
+      },
+      "22": {
+        "counts": {
+          "decreasing": 97,
+          "fast": 144,
+          "impossible": 198,
+          "mastered": 69,
+          "noise": 126,
+          "slow": 166
+        },
+        "increasing_arm_competence": 0.5675,
+        "noise_fraction": 0.1575
+      },
+      "33": {
+        "counts": {
+          "decreasing": 90,
+          "fast": 140,
+          "impossible": 209,
+          "mastered": 63,
+          "noise": 130,
+          "slow": 168
+        },
+        "increasing_arm_competence": 0.5599999999999999,
+        "noise_fraction": 0.1625
+      },
+      "44": {
+        "counts": {
+          "decreasing": 101,
+          "fast": 139,
+          "impossible": 213,
+          "mastered": 61,
+          "noise": 123,
+          "slow": 163
+        },
+        "increasing_arm_competence": 0.55125,
+        "noise_fraction": 0.15375
+      },
+      "55": {
+        "counts": {
+          "decreasing": 97,
+          "fast": 144,
+          "impossible": 206,
+          "mastered": 63,
+          "noise": 125,
+          "slow": 165
+        },
+        "increasing_arm_competence": 0.5662499999999999,
+        "noise_fraction": 0.15625
+      }
+    },
+    "progress": {
+      "11": {
+        "counts": {
+          "decreasing": 58,
+          "fast": 236,
+          "impossible": 52,
+          "mastered": 61,
+          "noise": 59,
+          "slow": 334
+        },
+        "increasing_arm_competence": 0.9175,
+        "noise_fraction": 0.07375
+      },
+      "22": {
+        "counts": {
+          "decreasing": 62,
+          "fast": 242,
+          "impossible": 73,
+          "mastered": 69,
+          "noise": 56,
+          "slow": 298
+        },
+        "increasing_arm_competence": 0.8725,
+        "noise_fraction": 0.07
+      },
+      "33": {
+        "counts": {
+          "decreasing": 52,
+          "fast": 238,
+          "impossible": 59,
+          "mastered": 63,
+          "noise": 57,
+          "slow": 331
+        },
+        "increasing_arm_competence": 0.9137500000000001,
+        "noise_fraction": 0.07125
+      },
+      "44": {
+        "counts": {
+          "decreasing": 60,
+          "fast": 238,
+          "impossible": 62,
+          "mastered": 61,
+          "noise": 61,
+          "slow": 318
+        },
+        "increasing_arm_competence": 0.8975,
+        "noise_fraction": 0.07625
+      },
+      "55": {
+        "counts": {
+          "decreasing": 57,
+          "fast": 239,
+          "impossible": 58,
+          "mastered": 63,
+          "noise": 54,
+          "slow": 329
+        },
+        "increasing_arm_competence": 0.91125,
+        "noise_fraction": 0.0675
+      }
+    },
+    "uniform": {
+      "11": {
+        "counts": {
+          "decreasing": 133,
+          "fast": 136,
+          "impossible": 148,
+          "mastered": 131,
+          "noise": 106,
+          "slow": 146
+        },
+        "increasing_arm_competence": 0.5225,
+        "noise_fraction": 0.1325
+      },
+      "22": {
+        "counts": {
+          "decreasing": 137,
+          "fast": 124,
+          "impossible": 149,
+          "mastered": 132,
+          "noise": 144,
+          "slow": 114
+        },
+        "increasing_arm_competence": 0.4525,
+        "noise_fraction": 0.18
+      },
+      "33": {
+        "counts": {
+          "decreasing": 115,
+          "fast": 139,
+          "impossible": 135,
+          "mastered": 133,
+          "noise": 125,
+          "slow": 153
+        },
+        "increasing_arm_competence": 0.53875,
+        "noise_fraction": 0.15625
+      },
+      "44": {
+        "counts": {
+          "decreasing": 135,
+          "fast": 134,
+          "impossible": 132,
+          "mastered": 121,
+          "noise": 141,
+          "slow": 137
+        },
+        "increasing_arm_competence": 0.5062500000000001,
+        "noise_fraction": 0.17625
+      },
+      "55": {
+        "counts": {
+          "decreasing": 127,
+          "fast": 124,
+          "impossible": 138,
+          "mastered": 135,
+          "noise": 141,
+          "slow": 135
+        },
+        "increasing_arm_competence": 0.47875,
+        "noise_fraction": 0.17625
+      }
+    }
+  },
+  "robot_learning_evaluated": false
+}
