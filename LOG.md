@@ -797,3 +797,10 @@ This document records **verified progress**, not a speculative transcript. Entri
   causality/protocol review approved; no data changed after cleanup. Frozen
   source hashes and results in session-20-planning. No thresholds tuned.
 - Broader TRA-56 and its prior confidence gate stay open. TRA-57 is blocked.
+
+## 2026-11-27 — Reserve shifted scenes for TRA-57
+- Reserved seeds 28400–28439 in ADR0027, with paired nominal, geometry,
+  sensor-noise/missing, and combined conditions. Fixed query scope, success,
+  incident and robustness thresholds before any observations.
+- No simulation, fitting, tuning or inspection used this block. Execution
+  remains gated on TRA-56 acceptance and a frozen candidate/reference.
