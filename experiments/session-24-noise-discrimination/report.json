@@ -1,0 +1,11 @@
+{
+  "bound_violations": 0,
+  "cases_per_control": 20,
+  "certified": {
+    "mismatch": 0,
+    "noise": 0
+  },
+  "collisions": 0,
+  "min_residual_mse": 0.0002250000000000004,
+  "primary_pass": false
+}
