@@ -807,3 +807,14 @@ This document records **verified progress**, not a speculative transcript. Entri
 - Ten focused tests passed, strict mypy and Ruff passed. Three artifacts matched
   an independent replay byte for byte. Results and limitations are recorded in
   session-21-movement. TRA-56 and all physical gates remain open.
+
+## 2026-11-27 — TRA-56 multi-length advance
+
+- Frozen and pushed ADR 0024 (813e729) before evaluation. Compared the existing
+  three-step action set with the same set plus (0.90, 0.90), offline only.
+- On paired scenes 28000–28019, selected successes and safe ceilings were 25/60
+  versus 29/60; 4/20 scene wins and zero selected incidents. The frozen gate
+  fails. Both complete candidate audits matched byte for byte; see
+  `experiments/session-22-multi-length/RESULTS.md`. Original reserve untouched.
+- Focused prediction tests, whole-tree Ruff, formatting and mypy passed. No
+  physical safety or navigation claim follows. Broader TRA-56 remains open.
