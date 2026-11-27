@@ -797,3 +797,13 @@ This document records **verified progress**, not a speculative transcript. Entri
   causality/protocol review approved; no data changed after cleanup. Frozen
   source hashes and results in session-20-planning. No thresholds tuned.
 - Broader TRA-56 and its prior confidence gate stay open. TRA-57 is blocked.
+
+## 2026-11-27 — TRA-56 turn and advance
+- Froze ADR0022 at e1a5911 before implementation or evaluation. Same three-step
+  budget, initial compact9 profile and goals; simulator audit follows all choices.
+- 20 scenes 26000–26019: turn-only 19/60 successes, turn-plus-advance 29/60;
+  safe ceilings 19 and 29. Advance won 10/20 scenes, below the required 12:
+  frozen utility gate fails. No selected-plan incidents; 3,840 audited steps.
+- Ten focused tests passed, strict mypy and Ruff passed. Three artifacts matched
+  an independent replay byte for byte. Results and limitations are recorded in
+  session-21-movement. TRA-56 and all physical gates remain open.
