@@ -17,8 +17,10 @@ Sensitivity diagnosis: for mismatch, exact gains ranged 0.000223--0.003595
 (mean 0.001903), whereas full-unit-cube Hoeffding radii ranged
 0.002298--0.009847 (mean 0.006030); per case the radius exceeds the exact gain.
 The observed lower bounds ranged -0.006365 to -0.002081. Thus at the frozen
-512 readings the bound was too conservative to resolve this designed effect at
-its expected gain; sampling fluctuation could in principle cross the threshold.
+512 readings the bound could not certify any of the 20 realized mismatch
+comparisons, even if every test draw took the most favorable value in its
+finite support. Enumerating the eight support corners gave a maximum possible
+lower bound of -0.001647 across those fixed fitted predictors.
 This is a power limitation, not evidence that the mismatch is irreducible or
 that the estimator can distinguish real noise. The oracle and offset are
 experimental interventions, inaccessible to an operational policy. The
