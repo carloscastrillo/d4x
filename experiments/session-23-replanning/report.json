@@ -1,0 +1,65 @@
+{
+  "conditions": {
+    "ideal": {
+      "modes": {
+        "fixed": {
+          "executed_steps": 180,
+          "fallback_ticks": 0,
+          "incident_count": 0,
+          "mean_error_m": 0.2438250139781792,
+          "success_count": 27
+        },
+        "replan": {
+          "executed_steps": 180,
+          "fallback_ticks": 0,
+          "incident_count": 0,
+          "mean_error_m": 0.2438250139781792,
+          "success_count": 27
+        }
+      },
+      "scene_wins_replan": 0
+    },
+    "missing": {
+      "modes": {
+        "fixed": {
+          "executed_steps": 180,
+          "fallback_ticks": 117,
+          "incident_count": 0,
+          "mean_error_m": 0.5113514852878672,
+          "success_count": 8
+        },
+        "replan": {
+          "executed_steps": 180,
+          "fallback_ticks": 114,
+          "incident_count": 0,
+          "mean_error_m": 0.46349259771533236,
+          "success_count": 10
+        }
+      },
+      "scene_wins_replan": 5
+    },
+    "noisy": {
+      "modes": {
+        "fixed": {
+          "executed_steps": 180,
+          "fallback_ticks": 0,
+          "incident_count": 0,
+          "mean_error_m": 0.24614437900632227,
+          "success_count": 27
+        },
+        "replan": {
+          "executed_steps": 180,
+          "fallback_ticks": 0,
+          "incident_count": 0,
+          "mean_error_m": 0.24661819501117455,
+          "success_count": 27
+        }
+      },
+      "scene_wins_replan": 0
+    }
+  },
+  "gate_passed": false,
+  "physical_validation": false,
+  "queries_per_condition": 60,
+  "scene_count": 20
+}
