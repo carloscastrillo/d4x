@@ -885,3 +885,9 @@ other and all original scientific artifacts; the manifest pins final sources.
   hashes: `experiments/session-24-added-range/RESULTS.md`. These constructed
   cases do not estimate natural-scene frequency or validate physical sensing.
 - TRA-46 remains open for physical camera, power and domain evidence.
+
+## 2026-11-27 — TRA-56 paired safe reachability
+
+- Published frozen ADR0029 as ab3c6ca before implementation or evaluation.
+- Paired fresh scenes 28500–28519: safe ceilings 22/60 baseline and 27/60 with long advance and forward arcs; 5/20 scene wins. The required +6 and 12/20 gate fails. 20,580 audited steps, zero candidate incidents.
+- Two offline replays matched in full; focused tests 6 passed, Ruff and mypy passed. Evidence and hashes: `experiments/session-24-reachability/RESULTS.md`. Conditional causal evaluation was not run; TRA-56 remains open.

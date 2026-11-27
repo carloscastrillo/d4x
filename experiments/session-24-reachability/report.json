@@ -1,0 +1,24 @@
+{
+  "audited_steps": 20580,
+  "candidates_per_scene": {
+    "baseline": 64,
+    "richer": 343
+  },
+  "gate_passed": false,
+  "modes": {
+    "baseline": {
+      "candidate_incidents": 0,
+      "ceiling_count": 22,
+      "mean_best_safe_error_m": 0.34237237541361076
+    },
+    "richer": {
+      "candidate_incidents": 0,
+      "ceiling_count": 27,
+      "mean_best_safe_error_m": 0.3127942793501051
+    }
+  },
+  "physical_validation": false,
+  "query_count": 60,
+  "scene_count": 20,
+  "scene_wins_richer": 5
+}
