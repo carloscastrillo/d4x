@@ -891,3 +891,16 @@ other and all original scientific artifacts; the manifest pins final sources.
 - Published frozen ADR0029 as ab3c6ca before implementation or evaluation.
 - Paired fresh scenes 28500–28519: safe ceilings 22/60 baseline and 27/60 with long advance and forward arcs; 5/20 scene wins. The required +6 and 12/20 gate fails. 20,580 audited steps, zero candidate incidents.
 - Two offline replays matched in full; focused tests 6 passed, Ruff and mypy passed. Evidence and hashes: `experiments/session-24-reachability/RESULTS.md`. Conditional causal evaluation was not run; TRA-56 remains open.
+
+## 2026-11-27 — Session 24: controlled noise discrimination (TRA-55)
+- Protocol ADR 0028 published as `2dcc9ac` before collection. Twenty fresh
+  matched simulator scenes, synthetic noise and independent train/test draws.
+- Gate failed: mismatch 0/20, oracle-noise 0/20; zero bound violations. Minimum
+  normalized noise-floor MSE 0.000225. Mean exact mismatch gain 0.001903 versus
+  mean bound radius 0.006030; the frozen test lacked sensitivity at expected
+  gain. No selection phase, physical claim or TRA-55 closure.
+- Two offline runs matched all artifact hashes; focused tests 24 passed, Ruff
+  and mypy passed. Details, evidence, limitations and reproduction in
+  `experiments/session-24-noise-discrimination/RESULTS.md`.
+- Next: independent design work on sensitivity and deployable empirical
+  controls; no retuning against these spent scenes.
