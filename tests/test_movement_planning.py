@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from d4x import movement_planning as planning
-from d4x.sim import GroundEnv
+from d4x.sim import Action, GroundEnv, Step
 
 
 def test_prediction_uses_nominal_motion_and_validates_input() -> None:
@@ -28,14 +28,16 @@ def test_replay_causality_and_independent_summary(
     original_step = GroundEnv.step
     original_choose = planning.choose
 
-    def checked_step(*args, **kwargs):
+    def checked_step(env: GroundEnv, action: Action, *, emergency_stop: bool = False) -> Step:
         nonlocal stepped
         stepped = True
-        return original_step(*args, **kwargs)
+        return original_step(env, action, emergency_stop=emergency_stop)
 
-    def checked_choose(*args, **kwargs):
+    def checked_choose(
+        profile: tuple[float, ...], goal: float, candidates: tuple[tuple[Action, ...], ...]
+    ) -> tuple[tuple[Action, ...], tuple[float, ...]]:
         assert not stepped
-        return original_choose(*args, **kwargs)
+        return original_choose(profile, goal, candidates)
 
     monkeypatch.setattr(GroundEnv, "step", checked_step)
     monkeypatch.setattr(planning, "choose", checked_choose)
@@ -73,8 +75,10 @@ def test_incidents_are_failures_and_excluded_from_oracle(
 ) -> None:
     original_step = GroundEnv.step
 
-    def collision_on_advance(env, action, **kwargs):
-        step = original_step(env, action, **kwargs)
+    def collision_on_advance(
+        env: GroundEnv, action: Action, *, emergency_stop: bool = False
+    ) -> Step:
+        step = original_step(env, action, emergency_stop=emergency_stop)
         return replace(step, collision=True) if action == planning.ADVANCE else step
 
     monkeypatch.setattr(GroundEnv, "step", collision_on_advance)
