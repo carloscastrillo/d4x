@@ -6,7 +6,7 @@ from d4x.practice_noise import observed_competence
 from d4x.reaching import load_protocol, train
 
 
-def test_feedback_is_seeded_bounded_and_clean_is_unchanged():
+def test_feedback_is_seeded_bounded_and_clean_is_unchanged() -> None:
     assert observed_competence(0.5, 11, 1, True) == observed_competence(0.5, 11, 1, True)
     assert observed_competence(0.5, 11, 1, True) != observed_competence(0.5, 11, 2, True)
     assert observed_competence(0.5, 11, 1, False) == 0.5
@@ -14,11 +14,11 @@ def test_feedback_is_seeded_bounded_and_clean_is_unchanged():
     assert 0.9 <= observed_competence(1, 11, 1, True) <= 1
 
 
-def test_uniform_practice_is_invariant_to_feedback_noise():
+def test_uniform_practice_is_invariant_to_feedback_noise() -> None:
     protocol, goals = load_protocol(
         Path("experiments/reaching.toml"), Path("experiments/session-06-goals/goals.json")
     )
-    protocol.update(attempts=12, train_scenes=[27000, 27001])
+    protocol.update(attempts=48, window=2, train_scenes=[27000, 27001])
     clean, noisy = io.StringIO(), io.StringIO()
     first, summary = train(
         protocol,
@@ -36,6 +36,7 @@ def test_uniform_practice_is_invariant_to_feedback_noise():
         noisy,
         lambda score, index: observed_competence(score, 11, index, True),
     )
+    assert sum(summary["attempts_by_goal"]) == 48
     assert first.export() == second.export()
     assert summary == other
     clean_rows = [json.loads(line) for line in clean.getvalue().splitlines()]
@@ -46,7 +47,7 @@ def test_uniform_practice_is_invariant_to_feedback_noise():
         assert a == b
 
 
-def test_clean_feedback_preserves_legacy_practice():
+def test_clean_feedback_preserves_legacy_practice() -> None:
     protocol, goals = load_protocol(
         Path("experiments/reaching.toml"), Path("experiments/session-06-goals/goals.json")
     )

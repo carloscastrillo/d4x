@@ -17,18 +17,19 @@ The frozen gate fails in both conditions. Five seeds and the limited budget do
 not establish that all progress selectors fail. See report.json for full
 per-seed, per-goal results and training allocations.
 
-Two full executions denied Python socket creation, connection and DNS and
-produced identical manifests and all recorded artifact SHA256 hashes. Raw files
-are in ignored experiments/runs/session-23-a and session-23-b. The attempt
+Two final-source executions denied Python socket creation, connection and DNS and
+produced identical manifests and all 23 recorded artifact SHA256 hashes. Those
+scientific artifacts also match the original runs. Raw files are in ignored
+experiments/runs/session-23-final-c and session-23-final-d. The attempt
 rows have no condition field: their fixed order is seed, clean then noisy,
 progress then uniform, 400 sequential attempts per block. All 20 blocks and
 8,000 attempt indices were checked. Uniform's clean/noisy models are identical.
 
-The manifest records hashes of the actual executed source, including uv.lock.
-The source was subsequently formatted for lint and annotated with lint/type
-suppressions; Python AST equality (excluding location) was verified against the
-executed copies retained in session-23-a. Those executed hashes are not claimed
-to be hashes of the formatted files. No earlier evidence is overwritten.
+Progress goal allocations differed between clean and noisy runs in 3/5 seeds;
+the equal macro means do not imply an invariant progress selector. Both uniform
+controls produce identical frozen models. The manifest hashes the final source,
+uv.lock, the inputs, and the canonical LF ADR, with portable relative paths.
+No earlier evidence is overwritten.
 
 Reproduce from the repository root with a network-denying wrapper around
 `python -m d4x.practice_noise --output experiments/runs/NEW_NAME`.

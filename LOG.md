@@ -768,3 +768,8 @@ This document records **verified progress**, not a speculative transcript. Entri
   uniform 32.15% both clean and noisy; frozen gate fails. Broader TRA-55 open.
 - Focused feedback, legacy behavior and uniform invariance tests passed; source
   provenance and limits are in experiments/session-23-practice/RESULTS.md.
+- Follow-up: removed lint suppressions and corrected CI formatting; whole-tree
+  Ruff and format checks pass, strict mypy 47 files, focused tests 25 passed.
+  Two final-source offline replays match each other and all 23 original artifacts
+  (57,494,263 bytes). Uniform models match; progress allocation changes in 3/5
+  seeds. Portable manifest pins final source and canonical LF ADR.

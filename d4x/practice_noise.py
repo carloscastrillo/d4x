@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json  # noqa: F401
 import platform
 import random
 import statistics
@@ -17,8 +16,10 @@ from d4x.reaching import evaluate, load_protocol, train
 
 def observed_competence(score: float, seed: int, index: int, noisy: bool) -> float:
     """Return the selector's deterministic, bounded feedback."""
+    if not noisy:
+        return score
     noise = random.Random(f"d4x-practice-noise-v1:{seed}:{index}").uniform(-0.1, 0.1)
-    return max(0.0, min(1.0, score + noise)) if noisy else score
+    return max(0.0, min(1.0, score + noise))
 
 
 def run(output: Path) -> dict[str, Any]:
@@ -47,15 +48,22 @@ def run(output: Path) -> dict[str, Any]:
                 results[str(seed)][condition] = {}
                 training[str(seed)][condition] = {}
                 for strategy in ("progress", "uniform"):
+
+                    def feedback(
+                        score: float,
+                        index: int,
+                        seed: int = seed,
+                        noisy: bool = condition == "noisy",
+                    ) -> float:
+                        return observed_competence(score, seed, index, noisy)
+
                     memory, summary = train(
                         protocol,
                         goals,
                         seed,
                         strategy,
                         attempts,
-                        lambda score, index: observed_competence(
-                            score, seed, index, condition == "noisy"  # noqa: B023
-                        ),
+                        feedback,
                     )
                     name = f"{condition}-{strategy}"
                     write_json(output / f"model-{seed}-{name}.json", memory.export())
@@ -86,20 +94,26 @@ def run(output: Path) -> dict[str, Any]:
         Path("uv.lock"),
         Path("experiments/reaching.toml"),
         Path("experiments/session-06-goals/goals.json"),
-        Path(__file__),
+        Path("d4x/practice_noise.py"),
         *(
             Path("d4x") / name
             for name in ("reaching.py", "competence.py", "sim.py", "policies.py", "experiment.py")
         ),
     ]
-    digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+
+    def digest(path: Path) -> str:
+        data = path.read_bytes()
+        if path == Path("docs/adr/0023-noisy-goal-practice.md"):
+            data = data.replace(b"\r\n", b"\n")
+        return hashlib.sha256(data).hexdigest()
+
     write_json(
         output / "manifest.json",
         {
             "python": platform.python_version(),
             "numpy": np.__version__,
-            "sources": {str(p): digest(p) for p in sources},  # type: ignore[no-untyped-call]
-            "artifacts": {p.name: digest(p) for p in sorted(output.iterdir())},  # type: ignore[no-untyped-call]
+            "sources": {p.as_posix(): digest(p) for p in sources},
+            "artifacts": {p.name: digest(p) for p in sorted(output.iterdir())},
         },
     )
     return report
@@ -114,5 +128,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-

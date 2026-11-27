@@ -1,0 +1,13 @@
+{
+  "all_artifacts_identical": true,
+  "artifact_bytes": 57494263,
+  "artifact_count": 23,
+  "manifest_sha256": "b5d2ae21efd75e213a420e501bb144fa5c7319816e557d1c8fd2c9f6a597fdcd",
+  "progress_allocation_changed_seeds": 3,
+  "runs": [
+    "experiments/runs/session-23-final-c",
+    "experiments/runs/session-23-final-d"
+  ],
+  "scientific_artifacts_match_original": true,
+  "uniform_models_match": true
+}
