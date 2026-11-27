@@ -818,3 +818,15 @@ This document records **verified progress**, not a speculative transcript. Entri
   `experiments/session-22-multi-length/RESULTS.md`. Original reserve untouched.
 - Focused prediction tests, whole-tree Ruff, formatting and mypy passed. No
   physical safety or navigation claim follows. Broader TRA-56 remains open.
+
+## 2026-11-27 — TRA-56 closed-loop replanning
+
+- ADR 0026 frozen/pushed as 9b41088 before evaluation; reused the original
+  0.45 advance and turns after ADR 0024's longer advance failed its gate.
+- Fixed versus replan successes: ideal 27/60 vs 27/60, noisy 27/60 vs 27/60,
+  missing 8/60 vs 10/60. Ideal scene wins 0/20, so the frozen gate fails;
+  zero selected incidents in all conditions. Two runs matched byte for byte.
+  See `experiments/session-23-replanning/RESULTS.md` for fallback counts and
+  evidence. Seeds 28300–28319 spent; original reserve untouched.
+- Whole-tree Ruff, format, mypy and focused tests passed. Simulator results do
+  not demonstrate physical safety or navigation; TRA-56 remains open.
