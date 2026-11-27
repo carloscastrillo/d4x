@@ -1,0 +1,1099 @@
+{
+  "diversions": {
+    "11": 15,
+    "22": 4,
+    "33": 12,
+    "44": 4,
+    "55": 11
+  },
+  "gate_passed": false,
+  "paired_differences": [
+    -0.0062893081761006275,
+    0.0,
+    -0.018867924528301883,
+    0.0,
+    -0.01257861635220131
+  ],
+  "protocol": {
+    "attempts": 800,
+    "competence_epsilon": 1e-09,
+    "evaluation_scenes": [
+      28200,
+      28201,
+      28202,
+      28203,
+      28204,
+      28205,
+      28206,
+      28207,
+      28208,
+      28209,
+      28210,
+      28211,
+      28212,
+      28213,
+      28214,
+      28215,
+      28216,
+      28217,
+      28218,
+      28219
+    ],
+    "goal_count": 8,
+    "goal_seed": "11",
+    "goal_strategy": "farthest",
+    "goals_sha256": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+    "minimum_improved_seeds": 4,
+    "minimum_success_advantage": 0.1,
+    "motor_exploration": 0.2,
+    "motor_sigma": 0.2,
+    "noise_penalty": 2.0,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "selector_exploration": 0.2,
+    "steps": 20,
+    "success_tolerance": 0.1,
+    "train_scenes": [
+      28100,
+      28101,
+      28102,
+      28103,
+      28104,
+      28105,
+      28106,
+      28107,
+      28108,
+      28109
+    ],
+    "window": 20
+  },
+  "results": {
+    "11": {
+      "progress": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 27,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6767424336364968,
+            "mean_final_error": 0.23192597056277264,
+            "nontrivial_pairs": 20,
+            "steps": 366,
+            "success_fraction": 0.45
+          },
+          "1": {
+            "collision_steps": 1,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5519338386809021,
+            "mean_final_error": 0.38309278423310444,
+            "nontrivial_pairs": 20,
+            "steps": 388,
+            "success_fraction": 0.25
+          },
+          "2": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6309802466230087,
+            "mean_final_error": 0.27898797590945584,
+            "nontrivial_pairs": 20,
+            "steps": 350,
+            "success_fraction": 0.4
+          },
+          "3": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.7338462549375759,
+            "mean_final_error": 0.13308377098714247,
+            "nontrivial_pairs": 19,
+            "steps": 309,
+            "success_fraction": 0.6842105263157895
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.45542373948669446,
+            "mean_final_error": 0.23309962122705244,
+            "nontrivial_pairs": 20,
+            "steps": 338,
+            "success_fraction": 0.3
+          },
+          "5": {
+            "collision_steps": 10,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.46343512081095345,
+            "mean_final_error": 0.4330627563882932,
+            "nontrivial_pairs": 20,
+            "steps": 365,
+            "success_fraction": 0.25
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6639196297202178,
+            "mean_final_error": 0.16663011218773346,
+            "nontrivial_pairs": 20,
+            "steps": 259,
+            "success_fraction": 0.7
+          },
+          "7": {
+            "collision_steps": 7,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6458323798101778,
+            "mean_final_error": 0.20466607154843666,
+            "nontrivial_pairs": 20,
+            "steps": 310,
+            "success_fraction": 0.6
+          }
+        },
+        "collision_steps": 45,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.6019397900577546,
+        "mean_final_error": 0.2588547011942936,
+        "nontrivial_pairs": 159,
+        "steps": 2685,
+        "success_fraction": 0.4528301886792453
+      },
+      "uniform": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 27,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6767424336364968,
+            "mean_final_error": 0.23192597056277264,
+            "nontrivial_pairs": 20,
+            "steps": 366,
+            "success_fraction": 0.45
+          },
+          "1": {
+            "collision_steps": 1,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5519338386809021,
+            "mean_final_error": 0.38309278423310444,
+            "nontrivial_pairs": 20,
+            "steps": 388,
+            "success_fraction": 0.25
+          },
+          "2": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6309802466230087,
+            "mean_final_error": 0.27898797590945584,
+            "nontrivial_pairs": 20,
+            "steps": 350,
+            "success_fraction": 0.4
+          },
+          "3": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.7458217690382277,
+            "mean_final_error": 0.1263359715778854,
+            "nontrivial_pairs": 19,
+            "steps": 288,
+            "success_fraction": 0.7368421052631579
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.45542373948669446,
+            "mean_final_error": 0.23309962122705244,
+            "nontrivial_pairs": 20,
+            "steps": 338,
+            "success_fraction": 0.3
+          },
+          "5": {
+            "collision_steps": 10,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.4316483756354113,
+            "mean_final_error": 0.4679647088953083,
+            "nontrivial_pairs": 20,
+            "steps": 365,
+            "success_fraction": 0.25
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6639196297202178,
+            "mean_final_error": 0.16663011218773346,
+            "nontrivial_pairs": 20,
+            "steps": 259,
+            "success_fraction": 0.7
+          },
+          "7": {
+            "collision_steps": 7,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6417331208964413,
+            "mean_final_error": 0.2078822571309932,
+            "nontrivial_pairs": 20,
+            "steps": 310,
+            "success_fraction": 0.6
+          }
+        },
+        "collision_steps": 45,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5988568635554073,
+        "mean_final_error": 0.2628430947352719,
+        "nontrivial_pairs": 159,
+        "steps": 2664,
+        "success_fraction": 0.4591194968553459
+      }
+    },
+    "22": {
+      "progress": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 6,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6364906002354518,
+            "mean_final_error": 0.2454391407681847,
+            "nontrivial_pairs": 20,
+            "steps": 352,
+            "success_fraction": 0.55
+          },
+          "1": {
+            "collision_steps": 17,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.43623997020257826,
+            "mean_final_error": 0.48600843467010024,
+            "nontrivial_pairs": 20,
+            "steps": 392,
+            "success_fraction": 0.1
+          },
+          "2": {
+            "collision_steps": 16,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6191136713073544,
+            "mean_final_error": 0.25034463091506104,
+            "nontrivial_pairs": 20,
+            "steps": 376,
+            "success_fraction": 0.25
+          },
+          "3": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.6511075302727709,
+            "mean_final_error": 0.18711538475901418,
+            "nontrivial_pairs": 19,
+            "steps": 293,
+            "success_fraction": 0.631578947368421
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.45327886918663973,
+            "mean_final_error": 0.23963872165322797,
+            "nontrivial_pairs": 20,
+            "steps": 312,
+            "success_fraction": 0.3
+          },
+          "5": {
+            "collision_steps": 14,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5013837503095803,
+            "mean_final_error": 0.39318073492294064,
+            "nontrivial_pairs": 20,
+            "steps": 379,
+            "success_fraction": 0.2
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.48631034649241156,
+            "mean_final_error": 0.19396188481473378,
+            "nontrivial_pairs": 20,
+            "steps": 349,
+            "success_fraction": 0.35
+          },
+          "7": {
+            "collision_steps": 3,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.7087957688213244,
+            "mean_final_error": 0.1397422251907233,
+            "nontrivial_pairs": 20,
+            "steps": 319,
+            "success_fraction": 0.65
+          }
+        },
+        "collision_steps": 56,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5610270604169149,
+        "mean_final_error": 0.2674308664724573,
+        "nontrivial_pairs": 159,
+        "steps": 2772,
+        "success_fraction": 0.37735849056603776
+      },
+      "uniform": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 6,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6364906002354518,
+            "mean_final_error": 0.2454391407681847,
+            "nontrivial_pairs": 20,
+            "steps": 352,
+            "success_fraction": 0.55
+          },
+          "1": {
+            "collision_steps": 17,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.43623997020257826,
+            "mean_final_error": 0.48600843467010024,
+            "nontrivial_pairs": 20,
+            "steps": 392,
+            "success_fraction": 0.1
+          },
+          "2": {
+            "collision_steps": 16,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6191136713073544,
+            "mean_final_error": 0.25034463091506104,
+            "nontrivial_pairs": 20,
+            "steps": 376,
+            "success_fraction": 0.25
+          },
+          "3": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.6511075302727709,
+            "mean_final_error": 0.18711538475901418,
+            "nontrivial_pairs": 19,
+            "steps": 293,
+            "success_fraction": 0.631578947368421
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.45327886918663973,
+            "mean_final_error": 0.23963872165322797,
+            "nontrivial_pairs": 20,
+            "steps": 312,
+            "success_fraction": 0.3
+          },
+          "5": {
+            "collision_steps": 14,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5013837503095803,
+            "mean_final_error": 0.39318073492294064,
+            "nontrivial_pairs": 20,
+            "steps": 379,
+            "success_fraction": 0.2
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.48631034649241156,
+            "mean_final_error": 0.19396188481473378,
+            "nontrivial_pairs": 20,
+            "steps": 349,
+            "success_fraction": 0.35
+          },
+          "7": {
+            "collision_steps": 3,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.7087957688213244,
+            "mean_final_error": 0.1397422251907233,
+            "nontrivial_pairs": 20,
+            "steps": 319,
+            "success_fraction": 0.65
+          }
+        },
+        "collision_steps": 56,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5610270604169149,
+        "mean_final_error": 0.2674308664724573,
+        "nontrivial_pairs": 159,
+        "steps": 2772,
+        "success_fraction": 0.37735849056603776
+      }
+    },
+    "33": {
+      "progress": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.4899561830011569,
+            "mean_final_error": 0.36963010055106854,
+            "nontrivial_pairs": 20,
+            "steps": 374,
+            "success_fraction": 0.35
+          },
+          "1": {
+            "collision_steps": 6,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.4327743566230467,
+            "mean_final_error": 0.4585970924172482,
+            "nontrivial_pairs": 20,
+            "steps": 395,
+            "success_fraction": 0.05
+          },
+          "2": {
+            "collision_steps": 6,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6304431376333907,
+            "mean_final_error": 0.21841372461298295,
+            "nontrivial_pairs": 20,
+            "steps": 379,
+            "success_fraction": 0.15
+          },
+          "3": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.6474663560611901,
+            "mean_final_error": 0.1861196616208939,
+            "nontrivial_pairs": 19,
+            "steps": 296,
+            "success_fraction": 0.5789473684210527
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.4217961246506396,
+            "mean_final_error": 0.24880094688902143,
+            "nontrivial_pairs": 20,
+            "steps": 296,
+            "success_fraction": 0.35
+          },
+          "5": {
+            "collision_steps": 27,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5188342477094143,
+            "mean_final_error": 0.38135189939109915,
+            "nontrivial_pairs": 20,
+            "steps": 372,
+            "success_fraction": 0.2
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6303137097432938,
+            "mean_final_error": 0.17120899762469588,
+            "nontrivial_pairs": 20,
+            "steps": 306,
+            "success_fraction": 0.65
+          },
+          "7": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6899855731520782,
+            "mean_final_error": 0.16317839007457477,
+            "nontrivial_pairs": 20,
+            "steps": 338,
+            "success_fraction": 0.5
+          }
+        },
+        "collision_steps": 39,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5571316189649246,
+        "mean_final_error": 0.27521947548434467,
+        "nontrivial_pairs": 159,
+        "steps": 2756,
+        "success_fraction": 0.3522012578616352
+      },
+      "uniform": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.57290903668346,
+            "mean_final_error": 0.30766284597994215,
+            "nontrivial_pairs": 20,
+            "steps": 386,
+            "success_fraction": 0.25
+          },
+          "1": {
+            "collision_steps": 6,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.4327743566230467,
+            "mean_final_error": 0.4585970924172482,
+            "nontrivial_pairs": 20,
+            "steps": 395,
+            "success_fraction": 0.05
+          },
+          "2": {
+            "collision_steps": 6,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5996934284231031,
+            "mean_final_error": 0.24642156452945285,
+            "nontrivial_pairs": 20,
+            "steps": 377,
+            "success_fraction": 0.25
+          },
+          "3": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.8052785587812048,
+            "mean_final_error": 0.11041887856392799,
+            "nontrivial_pairs": 19,
+            "steps": 277,
+            "success_fraction": 0.7894736842105263
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.4217961246506396,
+            "mean_final_error": 0.24880094688902143,
+            "nontrivial_pairs": 20,
+            "steps": 296,
+            "success_fraction": 0.35
+          },
+          "5": {
+            "collision_steps": 27,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5049698619701674,
+            "mean_final_error": 0.394179300538158,
+            "nontrivial_pairs": 20,
+            "steps": 372,
+            "success_fraction": 0.2
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6012773867944117,
+            "mean_final_error": 0.19040411353118597,
+            "nontrivial_pairs": 20,
+            "steps": 310,
+            "success_fraction": 0.6
+          },
+          "7": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6899855731520782,
+            "mean_final_error": 0.16317839007457477,
+            "nontrivial_pairs": 20,
+            "steps": 338,
+            "success_fraction": 0.5
+          }
+        },
+        "collision_steps": 39,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5771597986338429,
+        "mean_final_error": 0.26592983504343587,
+        "nontrivial_pairs": 159,
+        "steps": 2751,
+        "success_fraction": 0.3710691823899371
+      }
+    },
+    "44": {
+      "progress": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 5,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5344603787728615,
+            "mean_final_error": 0.32010361850247626,
+            "nontrivial_pairs": 20,
+            "steps": 343,
+            "success_fraction": 0.5
+          },
+          "1": {
+            "collision_steps": 5,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.38072758435112386,
+            "mean_final_error": 0.5471603871200998,
+            "nontrivial_pairs": 20,
+            "steps": 384,
+            "success_fraction": 0.25
+          },
+          "2": {
+            "collision_steps": 1,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6765737147231252,
+            "mean_final_error": 0.2130092216140177,
+            "nontrivial_pairs": 20,
+            "steps": 345,
+            "success_fraction": 0.55
+          },
+          "3": {
+            "collision_steps": 2,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.8683302895887659,
+            "mean_final_error": 0.07264848086686891,
+            "nontrivial_pairs": 19,
+            "steps": 191,
+            "success_fraction": 0.8421052631578947
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.530257260475746,
+            "mean_final_error": 0.1871738530234725,
+            "nontrivial_pairs": 20,
+            "steps": 375,
+            "success_fraction": 0.25
+          },
+          "5": {
+            "collision_steps": 30,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.3923532885937219,
+            "mean_final_error": 0.4771032999149138,
+            "nontrivial_pairs": 20,
+            "steps": 390,
+            "success_fraction": 0.1
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5635055066994147,
+            "mean_final_error": 0.17450496999334061,
+            "nontrivial_pairs": 20,
+            "steps": 351,
+            "success_fraction": 0.5
+          },
+          "7": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.651409693123334,
+            "mean_final_error": 0.24081875708317965,
+            "nontrivial_pairs": 20,
+            "steps": 320,
+            "success_fraction": 0.55
+          }
+        },
+        "collision_steps": 43,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5728554970878811,
+        "mean_final_error": 0.28036354265094665,
+        "nontrivial_pairs": 159,
+        "steps": 2699,
+        "success_fraction": 0.44025157232704404
+      },
+      "uniform": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 5,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5344603787728615,
+            "mean_final_error": 0.32010361850247626,
+            "nontrivial_pairs": 20,
+            "steps": 343,
+            "success_fraction": 0.5
+          },
+          "1": {
+            "collision_steps": 5,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.38072758435112386,
+            "mean_final_error": 0.5471603871200998,
+            "nontrivial_pairs": 20,
+            "steps": 384,
+            "success_fraction": 0.25
+          },
+          "2": {
+            "collision_steps": 1,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6765737147231252,
+            "mean_final_error": 0.2130092216140177,
+            "nontrivial_pairs": 20,
+            "steps": 345,
+            "success_fraction": 0.55
+          },
+          "3": {
+            "collision_steps": 2,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.8683302895887659,
+            "mean_final_error": 0.07264848086686891,
+            "nontrivial_pairs": 19,
+            "steps": 191,
+            "success_fraction": 0.8421052631578947
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.530257260475746,
+            "mean_final_error": 0.1871738530234725,
+            "nontrivial_pairs": 20,
+            "steps": 375,
+            "success_fraction": 0.25
+          },
+          "5": {
+            "collision_steps": 30,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.3923532885937219,
+            "mean_final_error": 0.4771032999149138,
+            "nontrivial_pairs": 20,
+            "steps": 390,
+            "success_fraction": 0.1
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5635055066994147,
+            "mean_final_error": 0.17450496999334061,
+            "nontrivial_pairs": 20,
+            "steps": 351,
+            "success_fraction": 0.5
+          },
+          "7": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.651409693123334,
+            "mean_final_error": 0.24081875708317965,
+            "nontrivial_pairs": 20,
+            "steps": 320,
+            "success_fraction": 0.55
+          }
+        },
+        "collision_steps": 43,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5728554970878811,
+        "mean_final_error": 0.28036354265094665,
+        "nontrivial_pairs": 159,
+        "steps": 2699,
+        "success_fraction": 0.44025157232704404
+      }
+    },
+    "55": {
+      "progress": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.4507163452436312,
+            "mean_final_error": 0.3631406350945104,
+            "nontrivial_pairs": 20,
+            "steps": 391,
+            "success_fraction": 0.2
+          },
+          "1": {
+            "collision_steps": 9,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.3924996165282708,
+            "mean_final_error": 0.5344361947722692,
+            "nontrivial_pairs": 20,
+            "steps": 381,
+            "success_fraction": 0.25
+          },
+          "2": {
+            "collision_steps": 12,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5611075748438283,
+            "mean_final_error": 0.29052340749527694,
+            "nontrivial_pairs": 20,
+            "steps": 380,
+            "success_fraction": 0.25
+          },
+          "3": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.8885742274860273,
+            "mean_final_error": 0.06084783804967195,
+            "nontrivial_pairs": 19,
+            "steps": 237,
+            "success_fraction": 0.9473684210526315
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.43249334947335666,
+            "mean_final_error": 0.24503986391420904,
+            "nontrivial_pairs": 20,
+            "steps": 363,
+            "success_fraction": 0.15
+          },
+          "5": {
+            "collision_steps": 53,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.25945872053167696,
+            "mean_final_error": 0.5782544571612356,
+            "nontrivial_pairs": 20,
+            "steps": 400,
+            "success_fraction": 0
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5347416665680559,
+            "mean_final_error": 0.22106042251631633,
+            "nontrivial_pairs": 20,
+            "steps": 287,
+            "success_fraction": 0.5
+          },
+          "7": {
+            "collision_steps": 3,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6454164921541123,
+            "mean_final_error": 0.23359906185897858,
+            "nontrivial_pairs": 20,
+            "steps": 329,
+            "success_fraction": 0.65
+          }
+        },
+        "collision_steps": 77,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5183118593024727,
+        "mean_final_error": 0.3174666023849037,
+        "nontrivial_pairs": 159,
+        "steps": 2768,
+        "success_fraction": 0.36477987421383645
+      },
+      "uniform": {
+        "by_goal": {
+          "0": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.4507163452436312,
+            "mean_final_error": 0.3631406350945104,
+            "nontrivial_pairs": 20,
+            "steps": 391,
+            "success_fraction": 0.2
+          },
+          "1": {
+            "collision_steps": 9,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.38843153744329245,
+            "mean_final_error": 0.5391886302855585,
+            "nontrivial_pairs": 20,
+            "steps": 381,
+            "success_fraction": 0.25
+          },
+          "2": {
+            "collision_steps": 12,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.572497057991326,
+            "mean_final_error": 0.2801494940853991,
+            "nontrivial_pairs": 20,
+            "steps": 377,
+            "success_fraction": 0.35
+          },
+          "3": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 1,
+            "mean_competence": 0.8885742274860273,
+            "mean_final_error": 0.06084783804967195,
+            "nontrivial_pairs": 19,
+            "steps": 237,
+            "success_fraction": 0.9473684210526315
+          },
+          "4": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.43249334947335666,
+            "mean_final_error": 0.24503986391420904,
+            "nontrivial_pairs": 20,
+            "steps": 363,
+            "success_fraction": 0.15
+          },
+          "5": {
+            "collision_steps": 53,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.2530066158777671,
+            "mean_final_error": 0.5976261902044689,
+            "nontrivial_pairs": 20,
+            "steps": 400,
+            "success_fraction": 0
+          },
+          "6": {
+            "collision_steps": 0,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.5347416665680559,
+            "mean_final_error": 0.22106042251631633,
+            "nontrivial_pairs": 20,
+            "steps": 287,
+            "success_fraction": 0.5
+          },
+          "7": {
+            "collision_steps": 3,
+            "initially_achieved_pairs": 0,
+            "mean_competence": 0.6454164921541123,
+            "mean_final_error": 0.23359906185897858,
+            "nontrivial_pairs": 20,
+            "steps": 329,
+            "success_fraction": 0.65
+          }
+        },
+        "collision_steps": 77,
+        "initially_achieved_pairs": 1,
+        "mean_competence": 0.5184212051400336,
+        "mean_final_error": 0.31919619422724893,
+        "nontrivial_pairs": 159,
+        "steps": 2765,
+        "success_fraction": 0.37735849056603776
+      }
+    }
+  },
+  "training": {
+    "11": {
+      "progress": {
+        "attempts_by_goal": [
+          100,
+          119,
+          94,
+          85,
+          87,
+          113,
+          94,
+          108
+        ],
+        "collision_steps": 297,
+        "initially_achieved": 0,
+        "mean_competence": 0.34140547615750283,
+        "memory_examples": 800,
+        "steps": 14594
+      },
+      "uniform": {
+        "attempts_by_goal": [
+          98,
+          110,
+          95,
+          87,
+          87,
+          118,
+          95,
+          110
+        ],
+        "collision_steps": 311,
+        "initially_achieved": 0,
+        "mean_competence": 0.3477285706159418,
+        "memory_examples": 800,
+        "steps": 14534
+      }
+    },
+    "22": {
+      "progress": {
+        "attempts_by_goal": [
+          90,
+          115,
+          90,
+          101,
+          93,
+          90,
+          107,
+          114
+        ],
+        "collision_steps": 424,
+        "initially_achieved": 0,
+        "mean_competence": 0.31419387931255294,
+        "memory_examples": 800,
+        "steps": 14440
+      },
+      "uniform": {
+        "attempts_by_goal": [
+          90,
+          116,
+          90,
+          102,
+          93,
+          92,
+          107,
+          110
+        ],
+        "collision_steps": 424,
+        "initially_achieved": 0,
+        "mean_competence": 0.3147648172659574,
+        "memory_examples": 800,
+        "steps": 14430
+      }
+    },
+    "33": {
+      "progress": {
+        "attempts_by_goal": [
+          89,
+          104,
+          89,
+          94,
+          113,
+          100,
+          103,
+          108
+        ],
+        "collision_steps": 247,
+        "initially_achieved": 0,
+        "mean_competence": 0.3514585842624593,
+        "memory_examples": 800,
+        "steps": 14079
+      },
+      "uniform": {
+        "attempts_by_goal": [
+          87,
+          102,
+          94,
+          95,
+          114,
+          101,
+          97,
+          110
+        ],
+        "collision_steps": 247,
+        "initially_achieved": 0,
+        "mean_competence": 0.35199472087044326,
+        "memory_examples": 800,
+        "steps": 14080
+      }
+    },
+    "44": {
+      "progress": {
+        "attempts_by_goal": [
+          134,
+          96,
+          106,
+          97,
+          96,
+          88,
+          95,
+          88
+        ],
+        "collision_steps": 282,
+        "initially_achieved": 0,
+        "mean_competence": 0.34884468671856633,
+        "memory_examples": 800,
+        "steps": 14485
+      },
+      "uniform": {
+        "attempts_by_goal": [
+          132,
+          96,
+          105,
+          98,
+          96,
+          89,
+          97,
+          87
+        ],
+        "collision_steps": 282,
+        "initially_achieved": 0,
+        "mean_competence": 0.3510277253107655,
+        "memory_examples": 800,
+        "steps": 14468
+      }
+    },
+    "55": {
+      "progress": {
+        "attempts_by_goal": [
+          100,
+          109,
+          101,
+          92,
+          102,
+          116,
+          86,
+          94
+        ],
+        "collision_steps": 325,
+        "initially_achieved": 0,
+        "mean_competence": 0.32372778995402507,
+        "memory_examples": 800,
+        "steps": 14409
+      },
+      "uniform": {
+        "attempts_by_goal": [
+          99,
+          103,
+          103,
+          92,
+          104,
+          117,
+          87,
+          95
+        ],
+        "collision_steps": 323,
+        "initially_achieved": 0,
+        "mean_competence": 0.3232536017247974,
+        "memory_examples": 800,
+        "steps": 14404
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "artifacts": {
+    "attempts.jsonl": "bbf653e4524bf17477d1b363acdd51b3fe0130ad7f5dae2a93866a82bcc41035",
+    "evaluation.jsonl": "518ffe85dc13d60a1ba863b7d53f943e923e0440f27309cd2fc8397191ecb1cd",
+    "model-11-progress.json": "264b70a3c9e6e62e7e23f7f96bcc67a7617ce4f1857774cf99745104572ba70f",
+    "model-11-uniform.json": "1b366dcd1fa62e8ede0061a67f9dba2af4bc8354a1459b77f5f0fdb9d1c1e206",
+    "model-22-progress.json": "8196d2a539946a82209abdfb3d7380cf74a7cbefe4329f9dee7c8e9d6efb8aa6",
+    "model-22-uniform.json": "171312ac5b8f6a845f04af79dab026a7500f6a3b2d44888244a52c362f0452f2",
+    "model-33-progress.json": "332aa028db139798d0a427e7790a1d32825f7fef69b7d20849caa9b04efc59e6",
+    "model-33-uniform.json": "6fe38cd9e3fbb17c5aaf7eda9ae31a33e8d994a57c1dddb17bff4bd24d211c3b",
+    "model-44-progress.json": "73ba9922a254bb480247fba6e0c73b2e0bc647ff1d0e3b4576f1d71a69f168a9",
+    "model-44-uniform.json": "5be3afd030415378713eb40628f687098e1029ae127c1a21b7bfafcbd82a0fc6",
+    "model-55-progress.json": "55ff542712d77e08432c5c420817ee8570476d298e0e54a5053d348544d9e929",
+    "model-55-uniform.json": "f480794d1397fb8a445d4a83222bf5e35aae447802c187fce82ec732aeddf44c",
+    "report.json": "09e62dda39cd15d6e58ae543fc0368c1999e5401a646b64a3e21523b13bb1768"
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.10",
+  "sources": {
+    "d4x/competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "d4x/experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "d4x/policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "d4x/practice_coupled.py": "bdf7ddb8649517e6f4a62302e97dac2cf118f2fa2930b0cdb3cdf58b41a130eb",
+    "d4x/reaching.py": "1b89ec7f7e780261b1c7b997b29d9ff3ecc64a19a01e6c79c899c83387e4061b",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "docs/adr/0025-coupled-progress-practice.md": "fdbf56ca0d25324fe0c74f0bc6e7a97b1a2e6dcd37620ca3ecff1c7080d32609",
+    "experiments/reaching.toml": "481f53d46f75abc55a35db303f9a9539b3d75868e21156e97ef1f06d3f62eb1c",
+    "experiments/session-06-goals/goals.json": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  }
+}

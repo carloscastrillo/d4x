@@ -161,6 +161,7 @@ def train(
     strategy: str,
     log: TextIO,
     feedback: Callable[[float, int], float] | None = None,
+    selection: Callable[[CompetenceSelector, str, int], tuple[int, dict[str, Any]]] | None = None,
 ) -> tuple[InverseMemory, dict[str, Any]]:
     memory = InverseMemory(protocol["attempts"])
     selector = CompetenceSelector(
@@ -177,7 +178,11 @@ def train(
     for index in range(protocol["attempts"]):
         if feedback is not None:
             priority_slots += sum(selector.priority(goal) > 0 for goal in range(len(goals)))
-        goal = selector.choose(strategy)
+        goal, selection_log = (
+            (selector.choose(strategy), {})
+            if selection is None
+            else selection(selector, strategy, index)
+        )
         scene = protocol["train_scenes"][index % len(protocol["train_scenes"])]
         initial = [v / env.config.range_m for v in env.reset(seed=scene).ranges_m]
         explore, random_commands, noise = motor_draws(seed, index)
@@ -223,6 +228,7 @@ def train(
                 "attempt": index,
                 "scene": scene,
                 "goal": goal,
+                **selection_log,
                 "parameters": parameters,
                 **({"observed_competence": observed} if feedback is not None else {}),
                 **result,
