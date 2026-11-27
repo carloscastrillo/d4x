@@ -760,3 +760,23 @@ This document records **verified progress**, not a speculative transcript. Entri
   all226 tests145.84s, Ruff104/mypy45. Added this documentation-only closeout;
   final-head CI is linked in PR17. PR15/16 and all Linear results are synchronized.
   Explicit approval is still needed to integrate the major change into main.
+
+## 2026-11-27 — TRA-46 compact planar depth
+- Verified integration PR17 final 2239fd1 CI45870267327: 226 tests104.37s,
+  Ruff104 and mypy45. Synchronized GitHub/Linear. The draft awaits integration
+  approval. TRA-90 still depends on incomplete TRA-34. TRA-44 Done unblocks TRA-46.
+- Pushed ADR0020 at9dd83cd before implementation and outcomes. Reused the
+  existing simulator ray intersection and Frame v1. Encoded 17 angles as 9
+  normalized samples with explicit null masks and calibration tied to range.
+- The same nominal-turn interpolation gave MSE0.07182608 / 0.00064890 /
+  0.00027796m² at 3 / 9 / 17 rays. Compact improves 99.10%, wins20/20 scenes,
+  and separates5/5 prior designed aliasing pairs with the same accepted command.
+  Both frozen simulation gates pass. Scenes24000–24019 spent, reserve untouched.
+- Comparative source, replay and artifact evidence is in session-19-depth.
+  Host-only scan+encode median148.58µs/call, highest batch mean171.80µs/call
+  across7x1000 after100 warmups. No GPU or runtime dependency added. TRA-46
+  remains In Progress for RGB, actual latency/power and deployment evidence.
+- Final focused offline checks: 51 passed13.47s, strict mypy47 and Ruff lint.
+  Four deterministic artifacts 292,251B/run match both test runs and the
+  documented CLI. Canonical LF ADR hash matches Git. Review retained 17 total
+  scan rays, preserved recorded baseline inputs and stored per-world actions.

@@ -44,6 +44,12 @@ units, capture times, missing-data masks and calibration/confidence metadata.
 frame from the current simulator. Existing learner observations remain unchanged;
 this contract does not add physical sensors or temporal fusion.
 
+TRA-46's [compact depth study](experiments/session-19-depth/RESULTS.md) compares
+3, 9 and 17 ideal rays for one-step range prediction during in-place turns.
+The 9-value profile lowers error by 99.10% across 20 paired reset scenes and
+separates all five designed aliasing pairs. RGB and power measurements remain
+pending. Reproduce with `uv run --offline --frozen python -m d4x.vision --output experiments/runs/compact-depth`.
+
 TRA-45's [planar IMU experiment](experiments/session-12-imu/RESULTS.md) adds
 simulated noisy gyro/accelerometer channels and measurement-only relative yaw.
 Stationary bias calibration reduces endpoint yaw RMS from about0.40rad to
