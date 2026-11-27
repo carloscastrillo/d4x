@@ -1,0 +1,38 @@
+{
+  "artifacts_sha256": {
+    "report.json": "fd91d6ea3b35bbf3b30d966021e41edec7aa09e811c1aa9a82f1cf8dde9ad020",
+    "scenes.json": "a1811fcd1ba5548c9cc00ec12eef8f6aafe1ad6f8cb1c2f498d299bc4a4cde5a"
+  },
+  "lock_sha256": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38",
+  "protocol_sha256": "a9f72f3f32e7cec826cb65f418645ef1bfeb03aef68d8a4973b962c4a17c8eed",
+  "python": "3.12.10",
+  "source_sha256": {
+    "__init__.py": "e1985e3cd570c34774dcbe80a5c9509d225566603abf1f30ef0c130f512a5d2c",
+    "aliasing.py": "c43c5c187671459d11e1f5fae6fd7a7c7b6da4f7647bcec35029f162c8c67115",
+    "calibration.py": "315355e2e139b23237190511ee40fe43ee6b22b5ec24c151d5db3932ed4d6566",
+    "competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "dataset.py": "58571e0ca2e3fd89e1504f7b51a0af1afe29e37d1d6539df63b325cd19ac2ed5",
+    "discovery.py": "544d91ac63d7b382f4e8aa142e642ee5063c80ca7dd84d46c7fdb0f73d8519a2",
+    "dynamics.py": "1931507e84ce486acb6c20d68b0f1d2b9704188855fa655b0e04cfdc635a25c3",
+    "experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "exploration.py": "9a5f03586b4d52310b8410310e6fe84a214b1b2c2d96774ba444cb9b1fc7b2a4",
+    "fusion.py": "3cee33da7474c85fdc407e062226eba83f457911f3a346ebe2bdeff6c261c6ec",
+    "fusion_experiment.py": "a7c1beb4288c435ac733210380733d19e5bd4c1720f6ab46c5f677cc4a6225e0",
+    "goals.py": "71cf653873a9766827408c997cba9c37ae0f00783a8fe50c79511212c0d89732",
+    "gym_env.py": "a3c2b7e0766ecce850815b178fdafa4337dd6e62c63546adfaa80e6aadafb796",
+    "imu.py": "542b3aeec27222b7455e8c2e087d8e877342892af82d90f364eaa2c62a504e50",
+    "memory.py": "92084e879c487b73f437b0a7fc3fa34105e89e292b4d479919760d0e33dfd0fe",
+    "memory_experiment.py": "ef573022108b7f0cd69d1bf020f1bc3e571beb92088785286e16af6f5e306ca3",
+    "movement_planning.py": "aa951d90fd296833a760885025a51b6fbe802a17173cee50735514824ad702a8",
+    "observations.py": "133c5a1d86a77492e678a8ed1cf4685693dda69571e843b45f5a3857a5a3fbab",
+    "policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "progress.py": "b95ef0a535c4f5fa364f28145bb57fcfa58c85f8fa5f8b5cbd972814f3825252",
+    "reaching.py": "754f06ddad1807097e544576884237ff2e70119d9a8db542707c3bafeca7c2fd",
+    "rollout.py": "576b645ae88b67870ef2465f5c59d3ea0489b6f73505d30c62c3e593eb1ff4ab",
+    "sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "storage.py": "a567a7bbf77e1513d64232c9aef53d8e250f6998ed6475a77cc211320a95f51b",
+    "turn_planning.py": "17c19a323e1c54d06b4c3388ce9d95f8cc4efe66f8b11e00ce42e0e2ae38f41e",
+    "uncertainty.py": "0b37318120374b046319c8e43acfeb0ffefef0157e428688a80a8e79ad50f680",
+    "vision.py": "0ab0d9c0eae31b9a1caf245cabd43f34931d75f8c4860889807d69ef08b36fe3"
+  }
+}

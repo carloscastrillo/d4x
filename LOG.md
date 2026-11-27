@@ -761,6 +761,33 @@ This document records **verified progress**, not a speculative transcript. Entri
   final-head CI is linked in PR17. PR15/16 and all Linear results are synchronized.
   Explicit approval is still needed to integrate the major change into main.
 
+## 2026-11-27 — TRA-55 progress-selected practice under feedback noise
+- Published ADR0023 at 8eb56b3 before code and observations. Controlled scalar
+  competence noise only; fixed 400 attempts and five paired training seeds.
+- Two offline runs matched artifact hashes. Progress success 31.39% versus
+  uniform 32.15% both clean and noisy; frozen gate fails. Broader TRA-55 open.
+- Focused feedback, legacy behavior and uniform invariance tests passed; source
+  provenance and limits are in experiments/session-23-practice/RESULTS.md.
+- Follow-up: removed lint suppressions and corrected CI formatting; whole-tree
+  Ruff and format checks pass, strict mypy 47 files, focused tests 25 passed.
+  Two final-source offline replays match each other and all 23 original artifacts
+  (57,494,263 bytes). Uniform models match; progress allocation changes in 3/5
+  seeds. Portable manifest pins final source and canonical LF ADR.
+# 2026-11-27 — TRA-55 coupled progress isolation
+
+ADR0025 was frozen in 2e74678 before implementation and outcomes. Paired
+800-attempt clean practice used 320 warmup and 480 subsequent attempts per
+model, shared selection and motor draws, and disjoint scenes. Across five seeds,
+progress diverted 46 choices but did not meet the benefit gate: paired success
+differences were -0.0062893, 0, -0.0188679, 0, -0.0125786. Two offline runs
+matched byte-for-byte; see `experiments/session-21-coupled/RESULTS.md` and
+manifest. Focused tests: 26 passed; Ruff, formatting and mypy passed. Simulation
+alone does not validate physical safety or complete TRA-55. Next: review this
+negative result and its limited population before considering another protocol.
+After integrating PR21's base, two final-source offline replays matched each
+other and all original scientific artifacts; the manifest pins final sources.
+
+
 ## 2026-11-27 — TRA-46 compact planar depth
 - Verified integration PR17 final 2239fd1 CI45870267327: 226 tests104.37s,
   Ruff104 and mypy45. Synchronized GitHub/Linear. The draft awaits integration
@@ -798,9 +825,49 @@ This document records **verified progress**, not a speculative transcript. Entri
   source hashes and results in session-20-planning. No thresholds tuned.
 - Broader TRA-56 and its prior confidence gate stay open. TRA-57 is blocked.
 
+## 2026-11-27 — TRA-56 turn and advance
+- Froze ADR0022 at e1a5911 before implementation or evaluation. Same three-step
+  budget, initial compact9 profile and goals; simulator audit follows all choices.
+- 20 scenes 26000–26019: turn-only 19/60 successes, turn-plus-advance 29/60;
+  safe ceilings 19 and 29. Advance won 10/20 scenes, below the required 12:
+  frozen utility gate fails. No selected-plan incidents; 3,840 audited steps.
+- Ten focused tests passed, strict mypy and Ruff passed. Three artifacts matched
+  an independent replay byte for byte. Results and limitations are recorded in
+  session-21-movement. TRA-56 and all physical gates remain open.
+
+## 2026-11-27 — TRA-56 multi-length advance
+
+- Frozen and pushed ADR 0024 (813e729) before evaluation. Compared the existing
+  three-step action set with the same set plus (0.90, 0.90), offline only.
+- On paired scenes 28000–28019, selected successes and safe ceilings were 25/60
+  versus 29/60; 4/20 scene wins and zero selected incidents. The frozen gate
+  fails. Both complete candidate audits matched byte for byte; see
+  `experiments/session-22-multi-length/RESULTS.md`. Original reserve untouched.
+- Focused prediction tests, whole-tree Ruff, formatting and mypy passed. No
+  physical safety or navigation claim follows. Broader TRA-56 remains open.
+
+## 2026-11-27 — TRA-56 closed-loop replanning
+
+- ADR 0026 frozen/pushed as 9b41088 before evaluation; reused the original
+  0.45 advance and turns after ADR 0024's longer advance failed its gate.
+- Fixed versus replan successes: ideal 27/60 vs 27/60, noisy 27/60 vs 27/60,
+  missing 8/60 vs 10/60. Ideal scene wins 0/20, so the frozen gate fails;
+  zero selected incidents in all conditions. Two runs matched byte for byte.
+  See `experiments/session-23-replanning/RESULTS.md` for fallback counts and
+  evidence. Seeds 28300–28319 spent; original reserve untouched.
+- Whole-tree Ruff, format, mypy and focused tests passed. Simulator results do
+  not demonstrate physical safety or navigation; TRA-56 remains open.
+
 ## 2026-11-27 — Reserve shifted scenes for TRA-57
 - Reserved seeds 28400–28439 in ADR0027, with paired nominal, geometry,
   sensor-noise/missing, and combined conditions. Fixed query scope, success,
   incident and robustness thresholds before any observations.
 - No simulation, fitting, tuning or inspection used this block. Execution
   remains gated on TRA-56 acceptance and a frozen candidate/reference.
+
+## 2026-11-27 - Integrate simulation experiment results
+
+- Merged PR20, PR22 and PR25 in movement dependency order, then PR21 and
+  PR24 for practice and progress isolation. Combined main at fd848b1.
+- TRA-55 and TRA-56 remain open against their published criteria. Keep
+  the TRA-57 evaluation block sealed until TRA-56 is accepted.

@@ -1,0 +1,30 @@
+{
+  "audited_steps": 3840,
+  "candidates_per_scene": {
+    "advance": 64,
+    "turn": 27
+  },
+  "gate_passed": false,
+  "modes": {
+    "advance": {
+      "ceiling_count": 29,
+      "incident_count": 0,
+      "mean_error_m": 0.309929112066927,
+      "mean_safe_oracle_error_m": 0.2994069509874086,
+      "mean_safe_regret_m": 0.010522161079518453,
+      "success_count": 29
+    },
+    "turn": {
+      "ceiling_count": 19,
+      "incident_count": 0,
+      "mean_error_m": 0.32332247160655914,
+      "mean_safe_oracle_error_m": 0.3172044181836481,
+      "mean_safe_regret_m": 0.006118053422911057,
+      "success_count": 19
+    }
+  },
+  "physical_validation": false,
+  "query_count": 60,
+  "scene_count": 20,
+  "scene_wins_advance": 10
+}

@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "attempts.jsonl": "45f61bfdaec00a16a4bcb78ca65313a25b35ccea7dcbb7aa814d0bdf84dce3e1",
+    "evaluation.jsonl": "afbb19351544f5734963ead36378992a5063e16bf389c5a69133c7113f1f6733",
+    "model-11-clean-progress.json": "db38beacd2d1e5ff63954422c6d76c081243c411a2eaeaffa1590fbfe47fc486",
+    "model-11-clean-uniform.json": "3aab94176d743f9157eb1b2bd73db132ec3b2a57b20869f3317d68490b6d6b5a",
+    "model-11-noisy-progress.json": "80c45f9f5c51d3ec811392e8b4c57550ff20cbb58188de5adbf20c156708fe3e",
+    "model-11-noisy-uniform.json": "3aab94176d743f9157eb1b2bd73db132ec3b2a57b20869f3317d68490b6d6b5a",
+    "model-22-clean-progress.json": "41c1c136b08ddb6e91fb4e63640c5ceb4e95b615766e8eef5332fa98d512b4b3",
+    "model-22-clean-uniform.json": "8720610465150c01a04f2803c000216cd88d44af9b50aa6da6dda66c38877edc",
+    "model-22-noisy-progress.json": "dd047a8f30045ca7685cc2eade0090bb62bb6a04a4fcbe4ce8e97ff25816cbe7",
+    "model-22-noisy-uniform.json": "8720610465150c01a04f2803c000216cd88d44af9b50aa6da6dda66c38877edc",
+    "model-33-clean-progress.json": "6e705d9627e08f9e6269144030be46e6af72e755cb429aa28af62d5fcd93fcb7",
+    "model-33-clean-uniform.json": "05a935fe86fc5b8ba344a34240cb4f95b5ad96b436f140e93dd71b543a794bde",
+    "model-33-noisy-progress.json": "cb68427c697e1e2a01a302ed544025634282be5439ceaf2958dcb5d4d8a73c15",
+    "model-33-noisy-uniform.json": "05a935fe86fc5b8ba344a34240cb4f95b5ad96b436f140e93dd71b543a794bde",
+    "model-44-clean-progress.json": "3a01739a8a075148e7076b6025098ef92d69cd9d6c964526185a8234b82df4b4",
+    "model-44-clean-uniform.json": "b789396a34f64fffa148d00f4ac393b6c4e25dbaae7ffa1abd3c803181c561f8",
+    "model-44-noisy-progress.json": "3a01739a8a075148e7076b6025098ef92d69cd9d6c964526185a8234b82df4b4",
+    "model-44-noisy-uniform.json": "b789396a34f64fffa148d00f4ac393b6c4e25dbaae7ffa1abd3c803181c561f8",
+    "model-55-clean-progress.json": "06707cd1cc2e243b4b94670e8ec449cccd3c219351ad63bb1b67eabbaa22aa0d",
+    "model-55-clean-uniform.json": "936e337a924fdd7978bf152708a0188e751b4e2db67dd42b055a3afe5c4fbca5",
+    "model-55-noisy-progress.json": "06707cd1cc2e243b4b94670e8ec449cccd3c219351ad63bb1b67eabbaa22aa0d",
+    "model-55-noisy-uniform.json": "936e337a924fdd7978bf152708a0188e751b4e2db67dd42b055a3afe5c4fbca5",
+    "report.json": "a35d939cde907e74df4e6b715a564748930c8dc11a4f3069d3b9d4863dc033e9"
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.10",
+  "sources": {
+    "d4x/competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "d4x/experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "d4x/policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "d4x/practice_noise.py": "5a8db5f23f5e9571f0af1c80b057a3625c53ae5a6c8961572655e0c42fdd1aa1",
+    "d4x/reaching.py": "aec76c0a1c9102f65008378d3bedb48a1e32ae8fe49473321d10ae7dc350ba98",
+    "d4x/sim.py": "3bb57a2eb6090c08656de21b9477b851d660cb423e43e221c3fd3d37f53b879d",
+    "docs/adr/0023-noisy-goal-practice.md": "21df7f628ceab7b6dfddc8cb4f279fbad70be18c67a915d06afcac6f0625160f",
+    "experiments/reaching.toml": "481f53d46f75abc55a35db303f9a9539b3d75868e21156e97ef1f06d3f62eb1c",
+    "experiments/session-06-goals/goals.json": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  }
+}
