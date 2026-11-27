@@ -1,0 +1,18 @@
+{
+  "action_magnitude": 0.2045307717180855,
+  "added_angle_rad": 0.09817477042468103,
+  "all_structural_checks_passed": true,
+  "augmented_correct_worlds": 40,
+  "augmented_mean_regret_m": 0.0,
+  "baseline_correct_worlds": 20,
+  "baseline_mean_regret_m": 0.5607500000000001,
+  "controlled_pairs": 20,
+  "controlled_worlds": 40,
+  "gate_passed": true,
+  "layout_ids": [
+    28600,
+    28619
+  ],
+  "natural_scene_frequency_estimated": false,
+  "physical_calibration_or_safety_validated": false
+}

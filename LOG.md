@@ -871,3 +871,17 @@ other and all original scientific artifacts; the manifest pins final sources.
   PR24 for practice and progress isolation. Combined main at fd848b1.
 - TRA-55 and TRA-56 remain open against their published criteria. Keep
   the TRA-57 evaluation block sealed until TRA-56 is accepted.
+
+## 2026-11-27 — TRA-46 added range action disambiguation
+
+- Froze ADR0030 at `cafe44b` before implementation or outcomes; root published
+  the exact protocol commit. Used only synthetic paired layouts 28600–28619.
+- All 20 compact9 pairs matched exactly. The +5.625-degree sample separated
+  two worlds with distinct unique one-step oracle actions in every pair. Fixed
+  augmented rule scored 40/40 worlds and 0.000m mean regret; compact9-only
+  constant baseline scored 20/40 and 0.56075m. All pre-registered gates passed.
+- One offline replay test passed; replay artifacts were byte-identical.
+  Ruff check/format and strict mypy on changed files passed. Full evidence and
+  hashes: `experiments/session-24-added-range/RESULTS.md`. These constructed
+  cases do not estimate natural-scene frequency or validate physical sensing.
+- TRA-46 remains open for physical camera, power and domain evidence.
