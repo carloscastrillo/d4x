@@ -905,6 +905,19 @@ other and all original scientific artifacts; the manifest pins final sources.
 - Next: independent design work on sensitivity and deployable empirical
   controls; no retuning against these spent scenes.
 
+## 2026-11-28 — Session 25: bounded-noise sensitivity (TRA-55)
+- ADR 0031 frozen and pushed at `b13e8b6` before implementation/data; fresh
+  ordinary scenes 28800--28819, paired 128 train / 512 test draws.
+- Primary gate passed 20/20 artificial mismatch and 0/20 oracle controls;
+  full-cube control 0/20 and 0/20; 0/40 exact-gain bound violations, no
+  collisions. Two network-disabled runs matched artifact bytes. Session 24's
+  failed result is retained. Evidence: `experiments/session-25-noise-sensitivity/`.
+- Focused tests 26 passed; Ruff and mypy passed. This result depends on
+  privileged initialization and known bounded synthetic support; no operational
+  goal selector, hardware, home deployment or physical safety claim follows.
+  Next: independently validate observable initialization and support before
+  realistic equal-budget goal-selection tests.
+
 ## 2026-11-28 — TRA-56 four-step safe reachability
 
 - Frozen ADR0032 pushed as `86c1f1d` before code or evaluation. Fresh scenes 28900–28919: three-step safe ceiling 30/60, four-step 38/60, +8 but only 7/20 scene wins against the required 12/20. Gate failed; no causal test.
