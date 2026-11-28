@@ -22,11 +22,11 @@ K = 3
 CONDITIONS = ("blind", "contextual", "shuffled_context")
 
 
-def snapshot(seed: int, option: int) -> dict[str, Any]:
+def snapshot(seed: int, option: int, arena_m: float = 6.0) -> dict[str, Any]:
     """Execute one fixed option from a deterministic fresh scene reset."""
     if not 0 <= option < len(RICH):
         raise ValueError("Unknown option index")
-    env = GroundEnv(Config(max_steps=HORIZON))
+    env = GroundEnv(Config(max_steps=HORIZON, arena_m=arena_m))
     initial = np.asarray(env.reset(seed=seed).ranges_m, dtype=float) / env.config.range_m
     final = initial.copy()
     steps = []
@@ -61,10 +61,11 @@ def choose(
     initial: np.ndarray,
     train: list[dict[str, Any]],
     context_order: list[int],
+    train_seeds: tuple[int, ...] = TRAIN_SEEDS,
 ) -> list[dict[str, Any]]:
     """Commit every selector choice using TRAIN arrays and a TEST reset only."""
     by_option = [[row for row in train if row["option"] == option] for option in range(len(RICH))]
-    context_by_seed = {seed: index for index, seed in enumerate(TRAIN_SEEDS)}
+    context_by_seed = {seed: index for index, seed in enumerate(train_seeds)}
     predictions: dict[str, np.ndarray] = {}
     for condition in CONDITIONS:
         estimates = []
@@ -76,7 +77,7 @@ def choose(
             for row in option_rows:
                 context = row
                 if condition == "shuffled_context":
-                    shuffled_seed = TRAIN_SEEDS[context_order[context_by_seed[row["seed"]]]]
+                    shuffled_seed = train_seeds[context_order[context_by_seed[row["seed"]]]]
                     context = next(item for item in option_rows if item["seed"] == shuffled_seed)
                 distance = float(np.linalg.norm(np.asarray(context["initial"]) - initial))
                 paired.append((distance, context["seed"], row["seed"], row))
@@ -106,6 +107,8 @@ def choose(
 def summarize(
     selected: list[dict[str, Any]],
     audited: list[dict[str, Any]],
+    test_seeds: tuple[int, ...] = TEST_SEEDS,
+    geometry_transfer: bool = False,
 ) -> dict[str, Any]:
     """Calculate paired target errors, incidents, execution counts and frozen gate."""
     by_condition: dict[str, list[dict[str, Any]]] = {name: [] for name in CONDITIONS}
@@ -134,7 +137,7 @@ def summarize(
     for condition, rows in by_condition.items():
         scene_means[condition] = {
             seed: statistics.mean(r["target_error"] for r in rows if r["seed"] == seed)
-            for seed in TEST_SEEDS
+            for seed in test_seeds
         }
         metrics[condition] = {
             "mean_target_error": statistics.mean(r["target_error"] for r in rows),
@@ -151,15 +154,15 @@ def summarize(
         scene_means["contextual"],
         scene_means["shuffled_context"],
     )
-    wins = sum(contextual[s] < blind[s] for s in TEST_SEEDS)
-    losses = sum(contextual[s] > blind[s] for s in TEST_SEEDS)
-    ties = len(TEST_SEEDS) - wins - losses
+    wins = sum(contextual[s] < blind[s] for s in test_seeds)
+    losses = sum(contextual[s] > blind[s] for s in test_seeds)
+    ties = len(test_seeds) - wins - losses
     blind_mean = metrics["blind"]["mean_target_error"]
     contextual_mean = metrics["contextual"]["mean_target_error"]
     shuffled_clears_error = (
         (
             metrics["shuffled_context"]["mean_target_error"] <= 0.9 * blind_mean
-            and sum(shuffled[s] < blind[s] for s in TEST_SEEDS) >= 16
+            and sum(shuffled[s] < blind[s] for s in test_seeds) >= len(test_seeds) * 0.8
         )
         if blind_mean > 0
         else False
@@ -169,12 +172,12 @@ def summarize(
         blind_mean > 0
         and relative_improvement is not None
         and relative_improvement >= 0.10
-        and wins >= 16
+        and wins >= len(test_seeds) * 0.8
         and metrics["contextual"]["selected_incidents"] <= metrics["blind"]["selected_incidents"]
         and not shuffled_clears_error
     )
-    return {
-        "scene_count": len(TEST_SEEDS),
+    report = {
+        "scene_count": len(test_seeds),
         "target_count": TARGET_COUNT,
         "conditions": metrics,
         "contextual_vs_blind_scene_wins_losses_ties": [wins, losses, ties],
@@ -187,33 +190,46 @@ def summarize(
         "gate_passed": gate,
         "physical_validation": False,
     }
+    if geometry_transfer:
+        report["per_scene_mean_errors"] = scene_means
+        report["shuffled_vs_blind_scene_wins_losses_ties"] = [
+            sum(shuffled[s] < blind[s] for s in test_seeds),
+            sum(shuffled[s] > blind[s] for s in test_seeds),
+            sum(shuffled[s] == blind[s] for s in test_seeds),
+        ]
+    return report
 
 
-def run(output: Path) -> dict[str, Any]:
+def run(output: Path, geometry_transfer: bool = False) -> dict[str, Any]:
     """Train, freeze all TEST choices, then evaluate with a matched auditor."""
     output.mkdir(parents=True, exist_ok=False)
-    train = [snapshot(seed, option) for seed in TRAIN_SEEDS for option in range(len(RICH))]
+    train_seeds = tuple(range(60000, 60020)) if geometry_transfer else TRAIN_SEEDS
+    test_seeds = tuple(range(60100, 60140)) if geometry_transfer else TEST_SEEDS
+    test_arena = 8.0 if geometry_transfer else 6.0
+    train = [snapshot(seed, option) for seed in train_seeds for option in range(len(RICH))]
     effects = np.asarray([row["effect"] for row in train])
     target_indices = select_goals(effects, TARGET_COUNT, 61, "farthest").tolist()
     targets = effects[target_indices]
-    permutation = np.random.default_rng(6101).permutation(len(TRAIN_SEEDS)).tolist()
+    permutation = np.random.default_rng(6101).permutation(len(train_seeds)).tolist()
 
     commitments = []
-    for seed in TEST_SEEDS:
-        env = GroundEnv(Config(max_steps=HORIZON))
+    for seed in test_seeds:
+        env = GroundEnv(Config(max_steps=HORIZON, arena_m=test_arena))
         initial = np.asarray(env.reset(seed=seed).ranges_m, dtype=float) / env.config.range_m
-        for choice in choose(targets, initial, train, permutation):
+        for choice in choose(targets, initial, train, permutation, train_seeds):
             commitments.append({"seed": seed, "initial": initial.tolist(), **choice})
     write_json(output / "choices.json", commitments)
     choices_sha256 = hashlib.sha256((output / "choices.json").read_bytes()).hexdigest()
     write_json(output / "commitment.json", {"choices_sha256": choices_sha256})
 
     # Outcomes are read only after choices.json has been durably written.
-    auditor = [snapshot(seed, option) for seed in TEST_SEEDS for option in range(len(RICH))]
+    auditor = [
+        snapshot(seed, option, test_arena) for seed in test_seeds for option in range(len(RICH))
+    ]
     targets_by_index = {i: target.tolist() for i, target in enumerate(targets)}
     selected = []
     for commitment in commitments:
-        outcome = snapshot(commitment["seed"], commitment["option"])
+        outcome = snapshot(commitment["seed"], commitment["option"], test_arena)
         selected.append(
             {
                 "seed": commitment["seed"],
@@ -222,7 +238,7 @@ def run(output: Path) -> dict[str, Any]:
                 "outcome": outcome,
             }
         )
-    report = summarize(selected, auditor)
+    report = summarize(selected, auditor, test_seeds, geometry_transfer)
     write_json(output / "train.json", train)
     write_json(output / "targets.json", {"indices": target_indices, "targets": targets.tolist()})
     write_json(output / "auditor.json", auditor)
@@ -236,7 +252,13 @@ def run(output: Path) -> dict[str, Any]:
         output / "manifest.json",
         {
             "python": platform.python_version(),
-            "protocol_sha256": digest(Path("docs/adr/0036-context-conditioned-effect-transfer.md")),
+            "protocol_sha256": digest(
+                Path(
+                    "docs/adr/0039-geometry-effect-transfer.md"
+                    if geometry_transfer
+                    else "docs/adr/0036-context-conditioned-effect-transfer.md"
+                )
+            ),
             "lock_sha256": digest(Path("uv.lock")),
             "source_sha256": {
                 p.name: digest(p)
@@ -256,7 +278,9 @@ def run(output: Path) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    print(run(parser.parse_args().output))
+    parser.add_argument("--geometry-transfer", action="store_true")
+    args = parser.parse_args()
+    print(run(args.output, args.geometry_transfer))
 
 
 if __name__ == "__main__":
