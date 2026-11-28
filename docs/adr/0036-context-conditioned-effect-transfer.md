@@ -41,10 +41,12 @@ its pooled TRAIN mean. The contextual selector predicts each option effect by
 the mean of that option's three TRAIN outcomes with nearest initial range
 triples (Euclidean distance in normalized range space; ties by TRAIN seed then
 option index). The negative control uses the same contextual estimator and
-budget, but TRAIN context/effect associations are shuffled with a permutation
-from `numpy.random.default_rng(6101)` over the fixed TRAIN row order. Reuse this
-single precomputed permutation for every option and target. Select the option
-whose predicted effect has minimum Euclidean distance to target.
+budget, but TRAIN context/effect associations are shuffled by permuting the 20
+TRAIN scene contexts as groups with `numpy.random.default_rng(6101)`. Reuse this
+single scene permutation for all seven options and targets, and keep each
+outcome attached to its original option identity; never permute motor command
+identity or individual rows. Select the option whose predicted effect has
+minimum Euclidean distance to target.
 
 Before any TEST option outcome is replayed, write and hash every selector's
 choice for every (seed, target). An independent evaluator then replays all
@@ -61,7 +63,9 @@ mean, per-seed mean, paired scene wins/losses/ties versus blind using strict
 mean error comparison, chosen-option incidents, and secondary per-target
 success at maximum absolute effect error <=0.15, raw simulator steps and
 energy. Report all seven effects for every TEST scene separately as auditor
-evidence; they never feed choices. An incident is any selected replay with a
+evidence; they never feed choices. Run all committed selected replays separately
+from the seven-option auditor replay and report their actual simulator execution
+counts and steps separately. An incident is any selected replay with a
 collision, rejected/clipped safety decision, or fewer than six executed steps.
 
 Primary gate: contextual mean target error is at least 10% below blind mean,
