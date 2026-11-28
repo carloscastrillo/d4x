@@ -45,11 +45,13 @@ budget, but TRAIN context/effect associations are shuffled by permuting the 20
 TRAIN scene contexts as groups with `numpy.random.default_rng(6101)`. Reuse this
 single scene permutation for all seven options and targets, and keep each
 outcome attached to its original option identity; never permute motor command
-identity or individual rows. Select the option whose predicted effect has
-minimum Euclidean distance to target.
+identity or individual rows. For equal distances, order by permuted context
+seed, then original effect seed, then option index. Select the option whose
+predicted effect has minimum Euclidean distance to target.
 
-Before any TEST option outcome is replayed, write and hash every selector's
-choice for every (seed, target). An independent evaluator then replays all
+Before any TEST option outcome is replayed, write `choices.json` and a separate
+`commitment.json` containing its SHA-256 hash, covering every selector's choice
+for every (seed, target). An independent evaluator then replays all
 seven options from the same TEST reset state for audit; only the already
 committed choice contributes to that selector's outcome. Each selected command
 is executed for six ticks from a fresh reset of that TEST seed under the
