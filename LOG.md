@@ -953,3 +953,7 @@ ADR 0034 was published in advance at `6853a0c`. On fresh GroundEnv seeds 29500--
 ## 2026-11-28 — TRA-55 session 27: paired empirical Bernstein
 
 Preregistered ADR 0035 at 416a6d2 before new code/data; two offline replays matched. Fresh synthetic fixed-state measurements passed the specified sensitivity gate: forward 19/20, positive 20/20, identity and reverse 0, versus Hoeffding forward 0/20; audited false positives and bound violations 0. ADR 0034's 10/20 failure is preserved. See `experiments/session-27-empirical-bernstein/RESULTS.md` for assumptions, hashes and reproduction. This is not operational goal selection or physical validation. Focused tests (3 passed), Ruff and mypy passed; full pytest running; next independently review the frozen evidence before publication.
+
+## 2026-11-28 — TRA-55 moving episode prediction
+
+ADR0037 preregistered and pushed as `003ddd7`. On 256 train and 8,192 test episodes, trained prediction improved paired MSE by 2.153%, below the frozen 5% gate; LCB was positive under the stated episode-IID assumption. Zero collisions or early terminations, all actions accepted. Two offline replays matched; 14 focused tests, Ruff and mypy passed. See `experiments/session-28-episode-progress/RESULTS.md` for scope, evidence and assumptions. TRA-55 remains open; no operational or physical claim.

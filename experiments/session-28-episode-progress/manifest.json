@@ -1,0 +1,9 @@
+{
+  "base_main": "60c83d8a4df9c7ec9ce9218521e49f2300a93d75",
+  "preregistered_commit": "003ddd7",
+  "hash_algorithm": "sha256, execution checkout bytes",
+  "d4x/episode_progress.py": "97f66e090a5270e973534f3bc2f5b73b84ed4593ebd6f8b4325a32bb7a3d5c96",
+  "docs/adr/0037-dynamic-episode-progress.md": "f39bbbfd3ad9f3f8945dedbf9738aad49dbb25b5a2cb43fa389cc9cf8618c056",
+  "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38",
+  "report.json": "7c4544b363b07ef20e7d0c522d23c7fb4b881df89139e6e457f4b165aa82c402"
+}
