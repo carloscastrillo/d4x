@@ -957,3 +957,7 @@ Preregistered ADR 0035 at 416a6d2 before new code/data; two offline replays matc
 ## 2026-11-28 — TRA-55 moving episode prediction
 
 ADR0037 preregistered and pushed as `003ddd7`. On 256 train and 8,192 test episodes, trained prediction improved paired MSE by 2.153%, below the frozen 5% gate; LCB was positive under the stated episode-IID assumption. Zero collisions or early terminations, all actions accepted. Two offline replays matched; 14 focused tests, Ruff and mypy passed. See `experiments/session-28-episode-progress/RESULTS.md` for scope, evidence and assumptions. TRA-55 remains open; no operational or physical claim.
+
+## 2026-11-28 — TRA-55 state-conditioned episodes
+
+ADR 0038 was published before data at 516f60a. The fixed synthetic test passed its narrow gate: 5.3167% gain versus persistence and positive multiplicity-adjusted episode-level bounds against persistence and pooled correction. Two offline runs matched; focused pytest 2 passed, Ruff passed, whole-repository mypy 80 files passed. See `experiments/session-29-state-conditioned/RESULTS.md` for incidents, assumptions and hashes. IID conditional modeling and fixed simulated conditions limit the claim; TRA-55 remains open for broader acceptance and no hardware conclusion follows. Next: independent review.
