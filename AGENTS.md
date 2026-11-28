@@ -24,5 +24,10 @@
 - Add architecture decisions to `docs/adr/` with context, alternatives, consequences, and decision status.
 - Do not purchase components, make repo public, auto-merge major changes, claim consciousness, or treat learning policies as safety controllers.
 
+## Sprint closure
+- Before declaring a sprint complete, finish routine, in-scope reviewed PRs in dependency order under the maintainer's standing authorization. Confirm each final head, required checks, review, and absence of blockers before merging; never bypass checks or auto-merge major changes.
+- Preserve research records and negative results. Verify CI on each successive `main` merge and the linked Linear evidence and accurate issue states; do not close a scientific issue when its acceptance gate failed.
+- Report actual blocked acceptance criteria or missing authorization, with evidence, instead of claiming completion. Do not create background automations for closure.
+
 ## First engineering priority
 Demonstrate a minimal autotelic learning experiment in a simple embodied simulator against random and heuristic baselines, before implementing complex robot hardware.
