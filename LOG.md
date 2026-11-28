@@ -932,6 +932,24 @@ Frozen ADR 0033 at 0a2fc1f before data. Evaluated 240 paired natural resets and 
 
 ADR 0034 was published in advance at `6853a0c`. On fresh GroundEnv seeds 29500--29519, the observable one-reading old predictor and 128-reading refined predictor were evaluated with 65,536 paired independent noisy observations per scene using the existing full-cube certificate. The preregistered gate failed: empirical 10/20, positive 20/20, identity 0/20. Exact retrospective audit found 20/20 empirical gains, zero false positives and zero bound violations. Two offline replays matched byte-for-byte; 25 focused tests passed, Ruff and mypy passed. Session-26 evidence records moments, hashes, exact audit and reconstruction. This fixed-state synthetic study does not demonstrate operational goal selection or hardware safety. Next: investigate sensitivity and practical observation budgets under a separately preregistered design, without retuning this result.
 
+## 2026-11-28 — TRA-61 context-conditioned effect transfer
+- Froze and published ADR0036 on the exact `93ceea9` base before implementation
+  or outcomes (`c6b6852`). Compared contextual, context-blind, and grouped
+  TRAIN-context-shuffled selection of six frozen effects across 20 independent
+  TEST scenes.
+- The preregistered gate passed: contextual error 0.565623 versus blind
+  0.768513 (26.40% lower), 18/20 scene wins, and zero selected incidents;
+  shuffled control error 0.802674 and did not clear its gate. Secondary success
+  at component error <=0.15: 26/120 contextual, 19/120 blind, 20/120 shuffled.
+- Two Python socket/DNS-denied replays matched byte-for-byte across all eight
+  artifacts. Independent replay counts are separated: 140 auditor plus 360
+  committed selector TEST executions (840 + 2,160 steps), with 140 TRAIN
+  executions (840 steps). Raw replays remain ignored pending review.
+- Focused contracts: 3 tests pass; Ruff and strict mypy pass on changed source.
+  Evidence: `experiments/session-27-contextual-effects/RESULTS.md`. This is a
+  bounded simulator effect-matching result, not a learned useful skill, physical
+  transfer, or safety validation.
+
 ## 2026-11-28 — TRA-55 session 27: paired empirical Bernstein
 
 Preregistered ADR 0035 at 416a6d2 before new code/data; two offline replays matched. Fresh synthetic fixed-state measurements passed the specified sensitivity gate: forward 19/20, positive 20/20, identity and reverse 0, versus Hoeffding forward 0/20; audited false positives and bound violations 0. ADR 0034's 10/20 failure is preserved. See `experiments/session-27-empirical-bernstein/RESULTS.md` for assumptions, hashes and reproduction. This is not operational goal selection or physical validation. Focused tests (3 passed), Ruff and mypy passed; full pytest running; next independently review the frozen evidence before publication.
