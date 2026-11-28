@@ -1,0 +1,54 @@
+{
+  "alias": {
+    "added_separated": 0,
+    "distinct_oracle": 0,
+    "eligible": 1,
+    "pairs": 120
+  },
+  "gate_passed": false,
+  "profiles": {
+    "compact10": {
+      "correct_decisive": 106,
+      "decisive_oracle_scenes": 107,
+      "losses": 0,
+      "mean_gain_vs_compact9_m": 0.0007240510237741092,
+      "mean_oracle_regret_m": 0.0029275044010848615,
+      "mean_range_m": 1.3796556997697427,
+      "ray_count": 10,
+      "selected_contacts": 0,
+      "selected_incidents": 0,
+      "selected_nonaccepted": 0,
+      "ties": 239,
+      "wins": 1
+    },
+    "compact9": {
+      "correct_decisive": 105,
+      "decisive_oracle_scenes": 107,
+      "losses": 0,
+      "mean_gain_vs_compact9_m": 0.0,
+      "mean_oracle_regret_m": 0.0036515554248589704,
+      "mean_range_m": 1.3789316487459686,
+      "ray_count": 9,
+      "selected_contacts": 0,
+      "selected_incidents": 0,
+      "selected_nonaccepted": 0,
+      "ties": 240,
+      "wins": 0
+    },
+    "full17": {
+      "correct_decisive": 107,
+      "decisive_oracle_scenes": 107,
+      "losses": 0,
+      "mean_gain_vs_compact9_m": 0.0008291475985658793,
+      "mean_oracle_regret_m": 0.002822407826293091,
+      "mean_range_m": 1.3797607963445344,
+      "ray_count": 17,
+      "selected_contacts": 0,
+      "selected_incidents": 0,
+      "selected_nonaccepted": 0,
+      "ties": 238,
+      "wins": 2
+    }
+  },
+  "scenes": 240
+}
