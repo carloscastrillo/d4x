@@ -904,3 +904,7 @@ other and all original scientific artifacts; the manifest pins final sources.
   `experiments/session-24-noise-discrimination/RESULTS.md`.
 - Next: independent design work on sensitivity and deployable empirical
   controls; no retuning against these spent scenes.
+
+## 2026-11-28 — TRA-46 natural added-range utility
+
+Frozen ADR 0033 at 0a2fc1f before data. Evaluated 240 paired natural resets and fixed adjacent-pair alias diagnostic; compact10 gain 0.000724 m, wins/losses/ties 1/0/239, so the prespecified utility gate fails. Eligible aliases 1/120, distinct-oracle 0/1; no inference of general prevalence. Two offline replays matched byte for byte; focused test 1 passed, Ruff and mypy passed. Evidence: experiments/session-25-natural-range. Physical sensing and safety remain unvalidated; next work should address the negative result before broader claims.
