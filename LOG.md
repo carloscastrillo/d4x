@@ -905,11 +905,6 @@ other and all original scientific artifacts; the manifest pins final sources.
 - Next: independent design work on sensitivity and deployable empirical
   controls; no retuning against these spent scenes.
 
-<<<<<<< HEAD
-## 2026-11-28 — TRA-46 natural added-range utility
-
-Frozen ADR 0033 at 0a2fc1f before data. Evaluated 240 paired natural resets and fixed adjacent-pair alias diagnostic; compact10 gain 0.000724 m, wins/losses/ties 1/0/239, so the prespecified utility gate fails. Eligible aliases 1/120, distinct-oracle 0/1; no inference of general prevalence. Two offline replays matched byte for byte; focused test 1 passed, Ruff and mypy passed. Evidence: experiments/session-25-natural-range. Physical sensing and safety remain unvalidated; next work should address the negative result before broader claims.
-=======
 ## 2026-11-28 — Session 25: bounded-noise sensitivity (TRA-55)
 - ADR 0031 frozen and pushed at `b13e8b6` before implementation/data; fresh
   ordinary scenes 28800--28819, paired 128 train / 512 test draws.
@@ -928,4 +923,7 @@ Frozen ADR 0033 at 0a2fc1f before data. Evaluated 240 paired natural resets and 
 - Frozen ADR0032 pushed as `86c1f1d` before code or evaluation. Fresh scenes 28900–28919: three-step safe ceiling 30/60, four-step 38/60, +8 but only 7/20 scene wins against the required 12/20. Gate failed; no causal test.
 - Zero incidents in 6,860 unique prefixes and 48,020 full candidates; 192,080 actual simulator steps per full run. All endpoints capped at 2 m in 2/20 scenes at three steps and 0/20 at four steps; this diagnostic does not attribute all misses.
 - Two final offline runs matched all hashes. Focused tests 9 passed; Ruff and mypy passed. Complete compressed candidate evidence, reproduction and limitations: `experiments/session-25-four-step/RESULTS.md`. No physical or policy claim; TRA-56 remains open.
->>>>>>> origin/tra-56-four-step-reachability
+
+## 2026-11-28 — TRA-46 natural added-range utility
+
+Frozen ADR 0033 at 0a2fc1f before data. Evaluated 240 paired natural resets and fixed adjacent-pair alias diagnostic; compact10 gain 0.000724 m, wins/losses/ties 1/0/239, so the prespecified utility gate fails. Eligible aliases 1/120, distinct-oracle 0/1; no inference of general prevalence. Two offline replays matched byte for byte; focused test 1 passed, Ruff and mypy passed. Evidence: experiments/session-25-natural-range. Physical sensing and safety remain unvalidated; next work should address the negative result before broader claims.
