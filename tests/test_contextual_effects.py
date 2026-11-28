@@ -1,5 +1,7 @@
 """Contracts for the frozen context-conditioned effect study."""
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -82,10 +84,8 @@ def test_shuffle_control_clearing_gate_rejects_contextual_claim() -> None:
 
 
 def test_geometry_transfer_uses_fixed_arenas_and_seeds(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: object
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    from pathlib import Path
-
     seen: list[tuple[int, float]] = []
     original = study.snapshot
 
@@ -94,6 +94,6 @@ def test_geometry_transfer_uses_fixed_arenas_and_seeds(
         return original(seed, option, arena_m)
 
     monkeypatch.setattr(study, "snapshot", capture)
-    study.run(Path(str(tmp_path)) / "geometry", True)
+    study.run(tmp_path / "geometry", True)
     assert {seed for seed, arena in seen if arena == 6.0} == set(range(60000, 60020))
     assert {seed for seed, arena in seen if arena == 8.0} == set(range(60100, 60140))

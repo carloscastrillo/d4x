@@ -12,7 +12,7 @@
   "protocol_sha256": "f94906f39ef64cd478a7f0386c007e11cd721dedd81a9da603c3ae1bb94cbcec",
   "python": "3.12.10",
   "source_sha256": {
-    "contextual_effects.py": "e2e56c137d6da6e6bca1f229336e587ca6a7968eedb58d41d028404a85b21701",
+    "contextual_effects.py": "03498753344705490f09eb3f3551b67fddfe2db63c27ddf0a493500163a3e0ba",
     "goals.py": "71cf653873a9766827408c997cba9c37ae0f00783a8fe50c79511212c0d89732",
     "reachability_audit.py": "f4f7a27e0d303e77958b2cf91050b3f1778949796f0eca4d840c5f64ca1367b9",
     "sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb"

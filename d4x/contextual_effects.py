@@ -108,6 +108,7 @@ def summarize(
     selected: list[dict[str, Any]],
     audited: list[dict[str, Any]],
     test_seeds: tuple[int, ...] = TEST_SEEDS,
+    geometry_transfer: bool = False,
 ) -> dict[str, Any]:
     """Calculate paired target errors, incidents, execution counts and frozen gate."""
     by_condition: dict[str, list[dict[str, Any]]] = {name: [] for name in CONDITIONS}
@@ -175,16 +176,10 @@ def summarize(
         and metrics["contextual"]["selected_incidents"] <= metrics["blind"]["selected_incidents"]
         and not shuffled_clears_error
     )
-    return {
+    report = {
         "scene_count": len(test_seeds),
         "target_count": TARGET_COUNT,
         "conditions": metrics,
-        "per_scene_mean_errors": scene_means,
-        "shuffled_vs_blind_scene_wins_losses_ties": [
-            sum(shuffled[s] < blind[s] for s in test_seeds),
-            sum(shuffled[s] > blind[s] for s in test_seeds),
-            sum(shuffled[s] == blind[s] for s in test_seeds),
-        ],
         "contextual_vs_blind_scene_wins_losses_ties": [wins, losses, ties],
         "contextual_relative_improvement": relative_improvement,
         "shuffled_context_clears_same_error_criteria": shuffled_clears_error,
@@ -195,6 +190,14 @@ def summarize(
         "gate_passed": gate,
         "physical_validation": False,
     }
+    if geometry_transfer:
+        report["per_scene_mean_errors"] = scene_means
+        report["shuffled_vs_blind_scene_wins_losses_ties"] = [
+            sum(shuffled[s] < blind[s] for s in test_seeds),
+            sum(shuffled[s] > blind[s] for s in test_seeds),
+            sum(shuffled[s] == blind[s] for s in test_seeds),
+        ]
+    return report
 
 
 def run(output: Path, geometry_transfer: bool = False) -> dict[str, Any]:
@@ -235,7 +238,7 @@ def run(output: Path, geometry_transfer: bool = False) -> dict[str, Any]:
                 "outcome": outcome,
             }
         )
-    report = summarize(selected, auditor, test_seeds)
+    report = summarize(selected, auditor, test_seeds, geometry_transfer)
     write_json(output / "train.json", train)
     write_json(output / "targets.json", {"indices": target_indices, "targets": targets.tolist()})
     write_json(output / "auditor.json", auditor)
