@@ -38,9 +38,7 @@ made.
 
 ## Reproducibility and limits
 
-Two Python socket/DNS-denied runs were byte-identical across all eight
-artifacts. The exact choices are preserved before execution, and the manifest
-records source, lock, protocol and artifact hashes. Raw outputs remain in
+Two Python socket/DNS-denied runs were byte-identical across all eight artifacts. Tracked source, protocol, lock, runtime and artifact hashes are in the [manifest](manifest.json). The exact choices are preserved before execution. Raw outputs remain in
 ignored `experiments/runs/tra61-contextual-a` and `experiments/runs/tra61-contextual-b`
 until review.
 

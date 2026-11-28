@@ -1,0 +1,25 @@
+{
+  "bound_violations": 0,
+  "cases_per_control": 20,
+  "certified": {
+    "forward": 19,
+    "identity": 0,
+    "positive": 20,
+    "reverse": 0
+  },
+  "collisions": 0,
+  "false_positives": {
+    "forward": 0,
+    "identity": 0,
+    "positive": 0,
+    "reverse": 0
+  },
+  "hoeffding_forward": 0,
+  "primary_pass": true,
+  "true_improvements": {
+    "forward": 20,
+    "identity": 0,
+    "positive": 20,
+    "reverse": 0
+  }
+}
