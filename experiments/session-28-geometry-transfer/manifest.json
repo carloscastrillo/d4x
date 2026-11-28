@@ -1,0 +1,20 @@
+{
+  "artifacts_sha256": {
+    "auditor.json": "46e8d0503c3ab50c2ce168f5034e905dbb741ca2feb56fdcbcc223846eaa4d7f",
+    "choices.json": "aa6dadb64cd80bbef4f570980ded98b0b972f9ab0c8c7c9f000c86df9627167c",
+    "commitment.json": "1594fceeb8ba750e6ef79689d9ae298f23c3a39cc3a906ead8bab5bf4f6d0c5a",
+    "report.json": "b6c3189220f2817b02e9d0de7893fb20e9a67192fa7c524ace8e1d76b9f90694",
+    "selected.json": "abdc2bcca721ca4cefc6b580f327eab4b4019937e4d22b4e1d5357d8e954fd92",
+    "targets.json": "085fd05fd66678b0a9cd743b285c2639e37babc2e7443cccb1405db0e36bf440",
+    "train.json": "5045e552c2ef132c4aaaa7e8778cd8061a7b80d41640421e22a8a0a2fb40d372"
+  },
+  "lock_sha256": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38",
+  "protocol_sha256": "ddea8c416a6e2b59bb2f95fafd8f23ff703022c3589869232a15de4a6c9dd851",
+  "python": "3.12.10",
+  "source_sha256": {
+    "contextual_effects.py": "211606980b48a63991cd44a3f8ebe2b03ba1339b35ac3c0f76e630d02589995c",
+    "goals.py": "71cf653873a9766827408c997cba9c37ae0f00783a8fe50c79511212c0d89732",
+    "reachability_audit.py": "f4f7a27e0d303e77958b2cf91050b3f1778949796f0eca4d840c5f64ca1367b9",
+    "sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb"
+  }
+}

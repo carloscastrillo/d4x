@@ -957,3 +957,7 @@ Preregistered ADR 0035 at 416a6d2 before new code/data; two offline replays matc
 ## 2026-11-28 — TRA-55 moving episode prediction
 
 ADR0037 preregistered and pushed as `003ddd7`. On 256 train and 8,192 test episodes, trained prediction improved paired MSE by 2.153%, below the frozen 5% gate; LCB was positive under the stated episode-IID assumption. Zero collisions or early terminations, all actions accepted. Two offline replays matched; 14 focused tests, Ruff and mypy passed. See `experiments/session-28-episode-progress/RESULTS.md` for scope, evidence and assumptions. TRA-55 remains open; no operational or physical claim.
+
+## 2026-11-28 — TRA-61 geometry transfer
+
+ADR 0039 preregistered and pushed at `83214ca` before implementation/data. The fixed 6 m TRAIN to 8 m TEST experiment passed its gate: 27.07% lower contextual error, 39/40 paired scene wins, no selected incidents; shuffled control did not clear both error criteria. Two socket/DNS-denied replays matched all eight artifacts and remain ignored pending review. Original protocol choices reproduced exactly. Four focused tests, Ruff and whole-repository strict mypy passed. See `experiments/session-28-geometry-transfer/RESULTS.md`. Scope is fixed simulated effect matching, not a learned policy or physical validation.
