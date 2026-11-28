@@ -1,0 +1,17 @@
+# ADR 0037: predictive progress across moving episodes (TRA-55)
+
+Status: preregistered before implementation, training and outcomes, 2026-11-28. Base main: `60c83d8a4df9c7ec9ce9218521e49f2300a93d75`. This new dynamic simulation is distinct from the valid fixed-state result in ADR 0035.
+
+## Decision
+
+Use 256 training GroundEnv resets 29900--30155 and 8,192 held-out resets 31000--39191, inclusive, with default physics and energy, `max_steps=6`; exclude reserved 28400--28439 and 100--104. Each reset uses these six fixed commands, in order: (0.7,0.7), (0.7,0.7), (-0.5,0.5), (0.4,0.8), (0.8,0.4), (0.7,0.7). The unchanged simulator supervisor executes every command. Record safety decisions, collisions, termination and truncation, including counts and reasons. No episode is dropped. If termination or truncation occurs before step six, hold the final observed normalized vector for all missing readings, and score all six transitions; retain and report the incident. Final-step time limit is expected.
+
+At reset and after each executed tick, observe once: add independent uniform [-0.06,0.06] m synthetic measurement noise per channel, clip to [0,2] m and divide by 2. Use random.Random initialized per episode with a SHA256-derived integer from the fixed namespace `d4x-tra55-episode-v1` and the decimal episode seed; separate noise from the simulator's reset generator. Both methods use exactly the same observed vectors and commands. The predictor and certificate receive only observed normalized values, not ideal ranges or injected noise.
+
+For each time t and channel c, fit delta[t,c] as the arithmetic mean of observed next-minus-current range over the 256 training episodes, with no cap. Freeze these 18 values before any test episode. Persistence p=s_t; trained q=clip(s_t+delta[t],0,1). The target is the next observed vector. Report both mean MSEs over all six ticks and channels, relative improvement (old-new)/old, and episode-level paired gains. Identity (p versus p) and reverse (q versus p) are diagnostics only, with no calibrated false-positive claim.
+
+For the one-sided 95% empirical Bernstein lower confidence bound, each seeded episode is one observation: its gain is the mean of the 18 paired normalized squared-loss differences. Conditional on frozen deltas, test episodes are independent identically distributed under the deterministic seeded generation model. Use unbiased sample variance across episodes and n=8192, L=ln(2/0.05), bound mean - sqrt(2*s²*L/n) - 7*W*L/(3*(n-1)), with W=(4/(3*6))*sum(abs(delta[t,c])). This global width follows |p-q| <= |delta| and each paired loss difference has absolute value at most 2|delta|; no test-adaptive support. W=0 yields exact zero. Require at least two episodes. The primary gate requires relative improvement >=5% and lower bound strictly >0. Diagnostics use the same frozen width and formula; no multiple comparison claim is made.
+
+## Alternatives and consequences
+
+Training on observed movement avoids privileged truth but measures predictive improvement only under this particular fixed command schedule and synthetic observation noise. Identity and reversal are arithmetic diagnostics, not independent null calibration. Retain compact source, protocol, lock and artifact hashes, results and instructions, and two offline byte-identical replay outputs. Do not tune on test outcomes. This does not demonstrate operational goal selection, skill learning, hardware performance or physical safety; TRA-55 remains open against its broader criteria.
