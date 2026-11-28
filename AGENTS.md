@@ -26,8 +26,8 @@
 
 ## Sprint closure
 - Before declaring a sprint complete, finish routine, in-scope reviewed PRs in dependency order under the maintainer's standing authorization. Confirm each final head, required checks, review, and absence of blockers before merging; never bypass checks or auto-merge major changes.
-- Preserve research records and negative results. Verify CI on each successive `main` merge and the linked Linear evidence and accurate issue states; do not close a scientific issue when its acceptance gate failed.
-- Report actual blocked acceptance criteria or missing authorization, with evidence, instead of claiming completion. Do not create background automations for closure.
+- Preserve research records and negative results. Verify CI on the resulting `main` and the linked Linear evidence and accurate issue states. Keep an issue open when its acceptance gate failed; a planned negative experiment can still count as integrated sprint work.
+- Report actual integration blockers, blocked acceptance criteria, or missing authorization with evidence instead of claiming closure.
 
 ## First engineering priority
 Demonstrate a minimal autotelic learning experiment in a simple embodied simulator against random and heuristic baselines, before implementing complex robot hardware.
