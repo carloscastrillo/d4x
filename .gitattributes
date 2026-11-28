@@ -26,3 +26,6 @@ experiments/session-22-multi-length/*.json text eol=lf
 experiments/session-23-replanning/*.json text eol=lf
 docs/adr/0031-bounded-noise-sensitivity.md text eol=lf
 experiments/session-25-noise-sensitivity/*.json text eol=lf
+
+docs/adr/0039-geometry-effect-transfer.md text eol=lf
+experiments/session-28-geometry-transfer/*.json text eol=lf

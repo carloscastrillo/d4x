@@ -9,10 +9,10 @@
     "train.json": "5045e552c2ef132c4aaaa7e8778cd8061a7b80d41640421e22a8a0a2fb40d372"
   },
   "lock_sha256": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38",
-  "protocol_sha256": "ddea8c416a6e2b59bb2f95fafd8f23ff703022c3589869232a15de4a6c9dd851",
+  "protocol_sha256": "f94906f39ef64cd478a7f0386c007e11cd721dedd81a9da603c3ae1bb94cbcec",
   "python": "3.12.10",
   "source_sha256": {
-    "contextual_effects.py": "211606980b48a63991cd44a3f8ebe2b03ba1339b35ac3c0f76e630d02589995c",
+    "contextual_effects.py": "e2e56c137d6da6e6bca1f229336e587ca6a7968eedb58d41d028404a85b21701",
     "goals.py": "71cf653873a9766827408c997cba9c37ae0f00783a8fe50c79511212c0d89732",
     "reachability_audit.py": "f4f7a27e0d303e77958b2cf91050b3f1778949796f0eca4d840c5f64ca1367b9",
     "sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb"
