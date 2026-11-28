@@ -5,24 +5,15 @@ import hashlib
 import math
 import platform
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import numpy as np
 
 from d4x.aliasing import Vector
 from d4x.experiment import write_json
+from d4x.noise_discrimination import draws, risk
 from d4x.progress import certify
 from d4x.sim import Config, GroundEnv
-
-
-def draws(seed: int, domain: str, clean: np.ndarray, count: int) -> np.ndarray:
-    key = hashlib.sha256(f"d4x-noise-v1:{seed}:{domain}".encode()).digest()
-    rng = np.random.default_rng(int.from_bytes(key[:8], "big"))
-    return cast(np.ndarray, np.clip(clean + 0.06 * (2 * rng.integers(0, 2, (count, 3)) - 1), 0, 2))
-
-
-def risk(prediction: np.ndarray, low: np.ndarray, high: np.ndarray) -> float:
-    return float(np.mean(((prediction - low) ** 2 + (prediction - high) ** 2) / 2) / 4)
 
 
 def bounded_certificate(

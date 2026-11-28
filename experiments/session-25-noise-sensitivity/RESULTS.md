@@ -31,7 +31,7 @@ must not exist. The manifest uses Windows path separators; compare on the same
 platform and runtime. SHA256: `records.json`
 `a8f6ff621cbf9888c2d7bea2760a51d77042873103e8f5c36b9d8adef81b65e5`,
 `report.json` `054393cb9a936bf73903302a00cec771690b25849ebb66721441d6e550eac926`,
-`manifest.json` `98609000368913cdc60de80700b92c23b9d035499176879edd2ecc7c1f9f1f04`.
+`manifest.json` `e254c977f27bc18088b1d16ac14c8ae90da0f2a92379c95f039bebed81b6638c`.
 Focused tests: 26 passed; Ruff and mypy passed. Known-answer test checks gain
 0.0036, width 0.0072, radius approximately 0.000582 and LCB approximately
 0.003018. The fitter sees only noisy training readings; the certificate uses
