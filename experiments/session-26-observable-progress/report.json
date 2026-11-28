@@ -1,0 +1,21 @@
+{
+  "bound_violations": 0,
+  "cases_per_control": 20,
+  "certified": {
+    "empirical": 10,
+    "identity": 0,
+    "positive": 20
+  },
+  "collisions": 0,
+  "false_positives": {
+    "empirical": 0,
+    "identity": 0,
+    "positive": 0
+  },
+  "primary_pass": false,
+  "true_improvements": {
+    "empirical": 20,
+    "identity": 0,
+    "positive": 20
+  }
+}
