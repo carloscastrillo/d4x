@@ -1,0 +1,28 @@
+{
+  "audited_steps": 192080,
+  "candidates_per_scene": {
+    "four": 2401,
+    "three": 343
+  },
+  "ceiling_gain": 8,
+  "gate_passed": false,
+  "modes": {
+    "four": {
+      "all_endpoints_capped_scenes": 0,
+      "candidate_incidents": 0,
+      "ceiling_count": 38,
+      "mean_best_safe_error_m": 0.15150451197722895
+    },
+    "three": {
+      "all_endpoints_capped_scenes": 2,
+      "candidate_incidents": 0,
+      "ceiling_count": 30,
+      "mean_best_safe_error_m": 0.24457337512238447
+    }
+  },
+  "nondecreasing_each_scene": true,
+  "physical_validation": false,
+  "query_count": 60,
+  "scene_count": 20,
+  "scene_wins_four": 7
+}

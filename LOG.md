@@ -917,3 +917,9 @@ other and all original scientific artifacts; the manifest pins final sources.
   goal selector, hardware, home deployment or physical safety claim follows.
   Next: independently validate observable initialization and support before
   realistic equal-budget goal-selection tests.
+
+## 2026-11-28 — TRA-56 four-step safe reachability
+
+- Frozen ADR0032 pushed as `86c1f1d` before code or evaluation. Fresh scenes 28900–28919: three-step safe ceiling 30/60, four-step 38/60, +8 but only 7/20 scene wins against the required 12/20. Gate failed; no causal test.
+- Zero incidents in 6,860 unique prefixes and 48,020 full candidates; 192,080 actual simulator steps per full run. All endpoints capped at 2 m in 2/20 scenes at three steps and 0/20 at four steps; this diagnostic does not attribute all misses.
+- Two final offline runs matched all hashes. Focused tests 9 passed; Ruff and mypy passed. Complete compressed candidate evidence, reproduction and limitations: `experiments/session-25-four-step/RESULTS.md`. No physical or policy claim; TRA-56 remains open.
