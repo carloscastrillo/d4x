@@ -1,0 +1,15 @@
+# Session 27: paired empirical Bernstein sensitivity (TRA-55)
+
+ADR 0035 was published at `416a6d2` before implementation or new data, based on main `93ceea9442e36164247e2afc1641db948d2382e4`. The ADR 0034 gate remains failed (10/20). This independent follow-up uses seeds 29600--29619, action (0.7, 0.7), a single observed old prediction, 128 independent training readings, and 8,192 independent paired holdout readings. SHA256 namespace `d4x-bernstein-progress-v1` separates `old`, `train`, and `test` streams per seed. Only observations and full physical sensor bounds [0, 2] m enter the fitter and certificates.
+
+The preregistered gate **passed**: Bernstein forward 19/20 (required >=12), shifted positive 20/20 (>=16), identity 0/20, reverse 0/20. Same-budget paired Hoeffding forward was 0/20, so Bernstein certified 19 additional scenes (required >=3). Retrospective exact conditional gains were positive for all 20 forward and positive comparisons and nonpositive for identity and reverse; there were zero audited false certificates or lower-bound violations among 80 comparisons, and no collisions. A probability bound permits violations. Identity is only an arithmetic sanity check. The comparison concerns this IID synthetic measurement distribution at a fixed state and action, not operational goal selection, real state dynamics, hardware or physical safety.
+
+`records.json` retains frozen predictions, per-comparison sample variance, bounds and audit values, moments and SHA256 hashes of little-endian float64 samples; `manifest.json` identifies Python/NumPy, source hashes, exact Git blobs and output hashes. Reconstruct samples using `observe(seed, domain, clean_next_audit, count)` from `d4x.bernstein_progress` with domains old/train/test and counts 1/128/8192. Clean values and the analytic clipped-uniform expectation are simulator audit inputs only, never inputs to the fitter or certificate. IID holdout is conditional on frozen predictions; pseudorandom streams are domain-separated. The 80-comparison family is union-bounded at 0.05; Hoeffding is diagnostic without a joint claim.
+
+Two create-only offline executions, with socket creation, connections and DNS denied, produced byte-identical artifacts. The second replay remains at `experiments/runs/session-27-final-replay` (ignored) for review. With locked dependencies and distinct absent output directories, repeat twice from the repository root:
+
+```powershell
+python -c "import socket; from pathlib import Path; from d4x.bernstein_progress import run; socket.socket = socket.create_connection = socket.getaddrinfo = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('network disabled')); print(run(Path('NEW_OUTPUT_DIRECTORY')))"
+```
+
+SHA256: records `a82afdc21f0f77f73811e45ba81b22c2b1b1b25890764754be333ffc140bd6f5`; report `cf092808c6c5a34818f4c92682d96b4bc9fc4fe04a31ba466b7b6449ef8bc9b6`; manifest `774e572062d32f23098640f3393d54fc4fb6142a9856fdc4c47c1be74b0b1de4`. Independent mathematical review checked Theorem 4, unbiased variance, width and assumptions. Runtime: Python 3.12.10, NumPy 2.5.5.
