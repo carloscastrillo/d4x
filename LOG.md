@@ -965,3 +965,7 @@ ADR 0039 preregistered and pushed at `83214ca` before implementation/data. The f
 ## 2026-11-28 — TRA-55 state-conditioned episodes
 
 ADR 0038 was published before data at 516f60a. The fixed synthetic test passed its narrow gate: 5.3167% gain versus persistence and positive multiplicity-adjusted episode-level bounds against persistence and pooled correction. Two offline runs matched; focused pytest 2 passed, Ruff passed, whole-repository mypy 80 files passed. See `experiments/session-29-state-conditioned/RESULTS.md` for incidents, assumptions and hashes. IID conditional modeling and fixed simulated conditions limit the claim; TRA-55 remains open for broader acceptance and no hardware conclusion follows. Next: independent review.
+
+## 2026-11-30 — TRA-55 predictive goal-selection pilot
+
+ADR0041 preregistered and pushed at b86fca6 before data. The disjoint real-trajectory calibration passed (99.9625% supported, 4.3174% lower paired MSE than persistence). The equal-budget five-seed selection pilot failed its policy gate: mean held-out success difference +0.02152 versus the required +0.05, four positive seeds and 1,693 diversions. Every arm committed 16,000 ticks and 800 updates; simulated collision steps are reported. The frozen comparison remains negative; TRA-55 stays open. See `experiments/session-30-predictive-selection/RESULTS.md` for protocol, limits and reproduction.

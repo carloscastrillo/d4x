@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "attempts.jsonl": "91feedc628e86a60d0b888227b274686049c684d9e6a34f90e8974c947df5f83",
+    "calibration.jsonl": "b162e26fc6bfcd5c3a0806c737b007f9e53f4dc9c9a8651319e4a7e54bc80117",
+    "evaluation.jsonl": "27ae35b6525215eeeff8473cd84dbb21152a3c82a6c2c085f13c8eb5519bc7ae",
+    "model-61000-predictive.json": "631ad8068e6641d1416cae139a8d040265646d1c9791d71e3f6eaad576efd5d5",
+    "model-61000-uniform.json": "e4c2395df507f0de316037296bf1a77e16a8e4cb57d10a9601d967aa4bdf36c3",
+    "model-61001-predictive.json": "fca6554570aed86b6ce71471107ca09a1d77ae6ce0bcf1a94e7fc27afbb60a40",
+    "model-61001-uniform.json": "75670b96bad2cd64069eace2a2d2138d68e9f552041ac537c5bfb0f859f8a5fc",
+    "model-61002-predictive.json": "aca0a4a3351a702f2874b3da0024105321fc1ff0677a90eb218ec65c1474df48",
+    "model-61002-uniform.json": "ff933633d5c7aaece4b84c2eb9e257f82d0ba48b59d5c45a713319504e1ed803",
+    "model-61003-predictive.json": "2f24f6ef9ca4d5e7c4773494c954aa92d60464c355b27ffd39d0cc6081e96d86",
+    "model-61003-uniform.json": "95945fc6315e94619c4b1be134aa01cef9fc0e6007997fe2772ea27c7c16d985",
+    "model-61004-predictive.json": "4e659f9706637499fdbc74e965c25d3a95f6759a77d030e32aa46e03c955074d",
+    "model-61004-uniform.json": "6e2d9e92189e6c3590811a0df081f90de6a319b05f0a8b884de7712ab5b20f87",
+    "report.json": "67f8a4b4fb30ad2b74404ce014d915e008982f0edeba55a05a67e6eaf881dfc8"
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.10",
+  "sources": {
+    "d4x/competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "d4x/experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "d4x/policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "d4x/predictive_selection.py": "0d3cefc7354b55dac1e266a69e8dccedf8d78814162203cc0e39a86732d87278",
+    "d4x/reaching.py": "bdc95ab529a7e79f63ebabfc21267fbfab02f7bcf925214f0aabeaf2fda9b468",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "docs/adr/0041-predictive-goal-selection.md": "60ff6b55ebb185eb867bc4f93cb9d60ea8ad84d3b01a6d4bef1a23d5f9e4063c",
+    "experiments/reaching.toml": "481f53d46f75abc55a35db303f9a9539b3d75868e21156e97ef1f06d3f62eb1c",
+    "experiments/session-06-goals/goals.json": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  }
+}

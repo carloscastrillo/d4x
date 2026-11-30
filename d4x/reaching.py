@@ -101,8 +101,9 @@ def attempt(
     policy: Callable[[Observation], Action],
     tolerance: float,
     epsilon: float,
+    fixed_horizon: bool = False,
 ) -> dict[str, Any]:
-    """Run a reset attempt, stopping every policy at the same sensor success rule."""
+    """Run a reset attempt until success, or to the time limit when opted in."""
     if not math.isfinite(tolerance) or not 0 < tolerance < 1:
         raise ValueError("Success tolerance must lie strictly between zero and one")
     observation = env.reset(seed=scene)
@@ -110,7 +111,7 @@ def attempt(
     initial_error = error(initial, desired)
     final, final_error = initial, initial_error
     trace: list[dict[str, Any]] = []
-    while final_error > tolerance and not env.done:
+    while (fixed_horizon or final_error > tolerance) and not env.done:
         step = env.step(policy(observation))
         observation = step.observation
         final = [v / env.config.range_m for v in observation.ranges_m]
@@ -162,6 +163,8 @@ def train(
     log: TextIO,
     feedback: Callable[[float, int], float] | None = None,
     selection: Callable[[CompetenceSelector, str, int], tuple[int, dict[str, Any]]] | None = None,
+    fixed_horizon: bool = False,
+    observer: Callable[[int, dict[str, Any]], None] | None = None,
 ) -> tuple[InverseMemory, dict[str, Any]]:
     memory = InverseMemory(protocol["attempts"])
     selector = CompetenceSelector(
@@ -205,12 +208,17 @@ def train(
             policy,
             protocol["success_tolerance"],
             protocol["competence_epsilon"],
+            fixed_horizon=fixed_horizon,
         )
+        if fixed_horizon and result["steps"] != protocol["steps"]:
+            raise RuntimeError("Fixed-horizon attempt exhausted early")
         if result["steps"]:
             executed = result["trace"][0]["executed"]
             if any(row["executed"] != executed for row in result["trace"]):
                 raise RuntimeError("Constant primitive execution changed within attempt")
             memory.record(result["initial_ranges"], result["final_ranges"], executed)
+        if observer is not None:
+            observer(goal, result)
         observed = (
             result["competence"] if feedback is None else feedback(result["competence"], index)
         )
