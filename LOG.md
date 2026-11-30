@@ -969,3 +969,14 @@ ADR 0038 was published before data at 516f60a. The fixed synthetic test passed i
 ## 2026-11-28 — TRA-56 causal fourth-action comparison
 
 ADR0040 was frozen and pushed as `e8c4b4f` before outcomes. On 20 fresh scenes, all three matched arms achieved 32/60 successes and zero incidents; conditional versus no-op gained 0 with 0/20 scene wins, so the gate fails. Conditional repeated once versus 20 unconditional repetitions; no selective success advantage established. Two socket/DNS-denied runs matched bytes. Focused tests 6 passed, Ruff passed. See `experiments/session-30-fourth-action/RESULTS.md` for limits, hashes and reproduction. TRA-56 remains open; TRA-57 remains sealed; no hardware claim.
+
+## 2026-11-30 — TRA-61 experience command bank pilot
+
+ADR0042 was published at `6d33a01` before implementation or outcomes; code was frozen
+at `3911b2d`. The contextual experience bank had mean error 0.566831 versus RICH
+0.536620, winning 6/20 scenes with zero selected incidents in either arm. The frozen
+10% and 16/20 gate fails. Two socket/DNS-denied replays matched all 10 artifacts.
+Focused tests 6 passed, Ruff check and full mypy passed; whole-tree Ruff format finds
+an existing missing final newline in the session-28 offline replay. Details, controls,
+hashes, provenance and limitations: `experiments/session-29-experience-bank/RESULTS.md`.
+TRA-61 remains open; no physical or reusable-skill claim follows.
