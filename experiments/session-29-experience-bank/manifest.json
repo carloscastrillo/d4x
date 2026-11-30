@@ -1,0 +1,30 @@
+{
+  "artifacts_sha256": {
+    "attempts.jsonl": "a70fe4321a5e8848ce4b788a5ee45adc30c9002bc4c6ce1c3df4a64e6bf66b93",
+    "auditor.json": "13172579357d1f6ed524a83428575fe8b6bf57b94b2bec00685851c5480be0cc",
+    "bank.json": "49939aef01b494a1f2c4ce505a1b56b5ba52e2022f88cc417d8c47423eb5f4ce",
+    "choices.json": "4f52ccef897fbd55a7af780db86b4bf0075ae4bdc5d1a8bfe08ce4009f7edfa6",
+    "commitment.json": "b3ee598b3e726470e4bc8f32d2c59afd71268bdb20833d5d3364d258e542a2fd",
+    "report.json": "4ded674622665256c857edf9c91383bc4645788ad99400cf72ade7e92fc595c9",
+    "selected.json": "68803d86c52c110ace55ea4297b08653448732fb7ede7765bbde8898bcf51184",
+    "targets.json": "427c7df89b25bc8bcb99787d0b03e3d0906ce7c41c7e172c6983d1e5dc94dda4",
+    "train.json": "8aa09152073414df054e6e028f1c31daf0cf7d9c81e67f5ed09367cf6f25e467"
+  },
+  "goals_sha256": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+  "lock_sha256": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "protocol_sha256": "45ebf4bcd8e92a266b42c36ca4e5f8d2646242e76c28220d07e9bee2d3facc96",
+  "python": "3.12.10",
+  "source_sha256": {
+    "d4x\\competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "d4x\\contextual_effects.py": "03498753344705490f09eb3f3551b67fddfe2db63c27ddf0a493500163a3e0ba",
+    "d4x\\experience_bank.py": "21fcae9e3237c25ab77b0caba9feed8883b33c0d05b14511458fc3e534b522a3",
+    "d4x\\experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "d4x\\goals.py": "71cf653873a9766827408c997cba9c37ae0f00783a8fe50c79511212c0d89732",
+    "d4x\\policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "d4x\\reachability_audit.py": "f4f7a27e0d303e77958b2cf91050b3f1778949796f0eca4d840c5f64ca1367b9",
+    "d4x\\reaching.py": "1b89ec7f7e780261b1c7b997b29d9ff3ecc64a19a01e6c79c899c83387e4061b",
+    "d4x\\sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb"
+  }
+}

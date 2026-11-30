@@ -965,3 +965,14 @@ ADR 0039 preregistered and pushed at `83214ca` before implementation/data. The f
 ## 2026-11-28 — TRA-55 state-conditioned episodes
 
 ADR 0038 was published before data at 516f60a. The fixed synthetic test passed its narrow gate: 5.3167% gain versus persistence and positive multiplicity-adjusted episode-level bounds against persistence and pooled correction. Two offline runs matched; focused pytest 2 passed, Ruff passed, whole-repository mypy 80 files passed. See `experiments/session-29-state-conditioned/RESULTS.md` for incidents, assumptions and hashes. IID conditional modeling and fixed simulated conditions limit the claim; TRA-55 remains open for broader acceptance and no hardware conclusion follows. Next: independent review.
+
+## 2026-11-30 — TRA-61 experience command bank pilot
+
+ADR0042 was published at `6d33a01` before implementation or outcomes; code was frozen
+at `3911b2d`. The contextual experience bank had mean error 0.566831 versus RICH
+0.536620, winning 6/20 scenes with zero selected incidents in either arm. The frozen
+10% and 16/20 gate fails. Two socket/DNS-denied replays matched all 10 artifacts.
+Focused tests 6 passed, Ruff check and full mypy passed; whole-tree Ruff format finds
+an existing missing final newline in the session-28 offline replay. Details, controls,
+hashes, provenance and limitations: `experiments/session-29-experience-bank/RESULTS.md`.
+TRA-61 remains open; no physical or reusable-skill claim follows.
