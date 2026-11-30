@@ -28,3 +28,5 @@ python -c "import socket,sys; from pathlib import Path; from d4x.predictive_sele
 
 The complete raw JSONL traces and models are ignored under `experiments/runs/`. The tracked report and manifest preserve compact outcomes and checksums. Hashes are byte hashes, with source text line endings normalized to LF as in the runner.
 
+
+Two socket/DNS-denied replays (`tra55-predictive-d` and `tra55-predictive-e`) matched all 15 artifacts byte for byte. Every source hash in the manifest was verified against the corresponding committed Git blob. Focused tests: 16 passed. Ruff lint and format checks passed on changed Python files; whole-repository mypy passed (45 source files).
