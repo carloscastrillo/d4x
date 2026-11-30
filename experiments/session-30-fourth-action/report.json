@@ -1,0 +1,48 @@
+{
+  "comparisons": {
+    "noop": {
+      "gain": 0,
+      "losses": 0,
+      "ties": 20,
+      "wins": 0
+    },
+    "repeat": {
+      "gain": 0,
+      "losses": 0,
+      "ties": 20,
+      "wins": 0
+    }
+  },
+  "gate_passed": false,
+  "heterogeneous_groups": 0,
+  "initial_capped": 18,
+  "inversion_groups": 0,
+  "modes": {
+    "conditional": {
+      "fallbacks": 59,
+      "incidents": 0,
+      "mae": 0.23234921854758184,
+      "repeats": 1,
+      "success": 32
+    },
+    "noop": {
+      "fallbacks": 60,
+      "incidents": 0,
+      "mae": 0.23279921854758184,
+      "repeats": 0,
+      "success": 32
+    },
+    "repeat": {
+      "fallbacks": 40,
+      "incidents": 0,
+      "mae": 0.22916546524749193,
+      "repeats": 20,
+      "success": 32
+    }
+  },
+  "observable_groups": 60,
+  "physical_validation": false,
+  "prefix_capped": 6,
+  "queries": 60,
+  "repeated_groups": 0
+}
