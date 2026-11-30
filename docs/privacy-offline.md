@@ -136,6 +136,79 @@ above remains the explicitly dated original baseline, not the current count.
 These checks retain every OS/native/radio/storage limitation above; TRA-35 and
 TRA-82 deployment acceptance are not promoted by the refresh.
 
+## Locked WSL runtime validation — 2026-11-30
+
+TRA-35 exercised the Linux runtime from a Git archive of
+`f2b1e24afa6e116d045d6f0103eaffd0d5e25081`. The original `uv.lock` SHA-256 was
+`3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38`.
+The official uv 0.13.5 GNU x86-64 archive matched its published SHA-256,
+`f68d291c75783122dad58ab77def0e13f3233f358731db5d6d7e8715603b928f`.
+The files, cache, interpreter, virtual environment and test outputs lived
+under one private directory on WSL `/tmp` (tmpfs).
+
+To repeat, set `repo` to the local checkout and `uv` to the extracted binary
+after verifying the [official uv archive checksum][uv-checksum]. Prepare the
+environment with network access, then execute the tests inside a separate
+network namespace:
+
+```bash
+set -euo pipefail
+umask 077
+run=$(mktemp -d /tmp/tra35-locked-test.XXXXXXXX)
+mkdir "$run/source" "$run/tmp"
+git -c safe.directory="$repo" -C "$repo" archive f2b1e24afa6e116d045d6f0103eaffd0d5e25081 |
+  tar -x -C "$run/source"
+sha256sum "$run/source/uv.lock"
+export UV_CACHE_DIR="$run/cache" UV_PYTHON_INSTALL_DIR="$run/python"
+export UV_PROJECT_ENVIRONMENT="$run/venv" TMPDIR="$run/tmp"
+cd "$run/source"
+"$uv" sync --frozen --python 3.12.10 --no-install-project
+
+outer_net=$(readlink /proc/self/ns/net)
+unshare --user --map-root-user --net bash -s -- "$outer_net" "$uv" "$run" <<'SH'
+set -euo pipefail
+outer_net=$1
+uv=$2
+run=$3
+inner_net=$(readlink /proc/self/ns/net)
+printf 'outer_net=%s\ninner_net=%s\n' "$outer_net" "$inner_net"
+test "$inner_net" != "$outer_net"
+ip -brief link
+test "$(ip -o link show | wc -l)" -eq 1
+test "$(ip -brief link show lo | awk '{print $2}')" = DOWN
+test -z "$(ip -4 route show table all)"
+test -z "$(ip -6 route show table all)"
+"$uv" run --offline --frozen --no-sync python -m pytest -q \
+  tests/test_gym_env.py tests/test_storage.py --basetemp "$run/pytest"
+sha256sum "$run/pytest"/test_literal_wire_compatibilit0/bundle/*.json*
+SH
+```
+
+The host and isolated processes reported `net:[4026531833]` and
+`net:[4026532550]`, respectively. The isolated namespace had only loopback,
+which was down, and both IPv4 and IPv6 route checks passed with empty tables.
+The installed environment reported CPython 3.12.10, Gymnasium 1.4.0,
+NumPy 2.5.5, cloudpickle 3.1.3, farama-notifications 0.0.6,
+typing-extensions 4.16.0 and pytest 9.2.0.
+
+All 28 targeted tests passed in 1.37 s. They covered the official Gymnasium
+checker, four-step adapter/core parity with seed 42, and local bundle
+write/read, checksum validation, corruption rejection and quotas. The literal
+wire compatibility test produced these SHA-256 digests:
+
+| File | SHA-256 |
+|---|---|
+| `manifest.json` | `d12bac28031b3523028234df3355d423d89fc0585492e881dfa41e3bb0a1e5f1` |
+| `memory.json` | `9be4709eef311e8ebb913edfe9a39d29ed681e6c8a0110e86c2666aa2b8cf0e0` |
+| `frames.jsonl` | `8403fbe81cbf9619ff5df7f0a3d5ee52d49a7dcc0087b5d2e527ccacf0bda0c0` |
+
+This result covers the tested simulation and persistence paths in the isolated
+Linux namespace. Deployment acceptance still needs traffic observation and
+verification of OS services, storage controls and physical radio state on the
+target platform. TRA-35 remains In Progress.
+
+[uv-checksum]: https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz.sha256
+
 ## Acceptance still required
 
 TRA-82 can use this policy as input, but it does not inherit a completed TRA-35
