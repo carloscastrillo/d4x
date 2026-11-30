@@ -966,6 +966,32 @@ ADR 0039 preregistered and pushed at `83214ca` before implementation/data. The f
 
 ADR 0038 was published before data at 516f60a. The fixed synthetic test passed its narrow gate: 5.3167% gain versus persistence and positive multiplicity-adjusted episode-level bounds against persistence and pooled correction. Two offline runs matched; focused pytest 2 passed, Ruff passed, whole-repository mypy 80 files passed. See `experiments/session-29-state-conditioned/RESULTS.md` for incidents, assumptions and hashes. IID conditional modeling and fixed simulated conditions limit the claim; TRA-55 remains open for broader acceptance and no hardware conclusion follows. Next: independent review.
 
+## 2026-11-28 — TRA-56 causal fourth-action comparison
+
+ADR0040 was frozen and pushed as `e8c4b4f` before outcomes. On 20 fresh scenes, all three matched arms achieved 32/60 successes and zero incidents; conditional versus no-op gained 0 with 0/20 scene wins, so the gate fails. Conditional repeated once versus 20 unconditional repetitions; no selective success advantage established. Two socket/DNS-denied runs matched bytes. Focused tests 6 passed, Ruff passed. See `experiments/session-30-fourth-action/RESULTS.md` for limits, hashes and reproduction. TRA-56 remains open; TRA-57 remains sealed; no hardware claim.
+
+## 2026-11-30 — TRA-61 experience command bank pilot
+
+ADR0042 was published at `6d33a01` before implementation or outcomes; code was frozen
+at `3911b2d`. The contextual experience bank had mean error 0.566831 versus RICH
+0.536620, winning 6/20 scenes with zero selected incidents in either arm. The frozen
+10% and 16/20 gate fails. Two socket/DNS-denied replays matched all 10 artifacts.
+Focused tests 6 passed, Ruff check and full mypy passed; whole-tree Ruff format finds
+an existing missing final newline in the session-28 offline replay. Details, controls,
+hashes, provenance and limitations: `experiments/session-29-experience-bank/RESULTS.md`.
+TRA-61 remains open; no physical or reusable-skill claim follows.
+
+## 2026-11-30 — TRA-35 locked runtime without network routes
+
+- Archived the exact tested commit in a private WSL tmpfs directory and prepared
+  its Python 3.12.10 environment from the original lockfile. The isolated
+  namespace had only a down loopback interface and empty IPv4/IPv6 route tables.
+- Checked Gymnasium/core parity and local persistence with the frozen environment.
+  The two targeted pytest files passed all 28 tests in 1.37 s. Commands, versions
+  and SHA-256 evidence are recorded in [the offline policy](docs/privacy-offline.md#locked-wsl-runtime-validation--2026-11-30).
+- Pending: TRA-35 remains In Progress. Inspect traffic, OS services, storage
+  controls and radios on the target platform before deployment acceptance.
+
 ## 2026-11-30 — TRA-55 predictive goal-selection pilot
 
 ADR0041 preregistered and pushed at b86fca6 before data. The disjoint real-trajectory calibration passed (99.9625% supported, 4.3174% lower paired MSE than persistence). The equal-budget five-seed selection pilot failed its policy gate: mean held-out success difference +0.02152 versus the required +0.05, four positive seeds and 1,693 diversions. Every arm committed 16,000 ticks and 800 updates; simulated collision steps are reported. The frozen comparison remains negative; TRA-55 stays open. See `experiments/session-30-predictive-selection/RESULTS.md` for protocol, limits and reproduction.
