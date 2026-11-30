@@ -966,6 +966,10 @@ ADR 0039 preregistered and pushed at `83214ca` before implementation/data. The f
 
 ADR 0038 was published before data at 516f60a. The fixed synthetic test passed its narrow gate: 5.3167% gain versus persistence and positive multiplicity-adjusted episode-level bounds against persistence and pooled correction. Two offline runs matched; focused pytest 2 passed, Ruff passed, whole-repository mypy 80 files passed. See `experiments/session-29-state-conditioned/RESULTS.md` for incidents, assumptions and hashes. IID conditional modeling and fixed simulated conditions limit the claim; TRA-55 remains open for broader acceptance and no hardware conclusion follows. Next: independent review.
 
+## 2026-11-28 — TRA-56 causal fourth-action comparison
+
+ADR0040 was frozen and pushed as `e8c4b4f` before outcomes. On 20 fresh scenes, all three matched arms achieved 32/60 successes and zero incidents; conditional versus no-op gained 0 with 0/20 scene wins, so the gate fails. Conditional repeated once versus 20 unconditional repetitions; no selective success advantage established. Two socket/DNS-denied runs matched bytes. Focused tests 6 passed, Ruff passed. See `experiments/session-30-fourth-action/RESULTS.md` for limits, hashes and reproduction. TRA-56 remains open; TRA-57 remains sealed; no hardware claim.
+
 ## 2026-11-30 — TRA-61 experience command bank pilot
 
 ADR0042 was published at `6d33a01` before implementation or outcomes; code was frozen

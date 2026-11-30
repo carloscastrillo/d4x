@@ -29,3 +29,6 @@ experiments/session-25-noise-sensitivity/*.json text eol=lf
 
 docs/adr/0039-geometry-effect-transfer.md text eol=lf
 experiments/session-28-geometry-transfer/*.json text eol=lf
+
+docs/adr/0040-causal-fourth-action.md text eol=lf
+experiments/session-30-fourth-action/*.json text eol=lf
