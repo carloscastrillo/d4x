@@ -980,3 +980,14 @@ Focused tests 6 passed, Ruff check and full mypy passed; whole-tree Ruff format 
 an existing missing final newline in the session-28 offline replay. Details, controls,
 hashes, provenance and limitations: `experiments/session-29-experience-bank/RESULTS.md`.
 TRA-61 remains open; no physical or reusable-skill claim follows.
+
+## 2026-11-30 — TRA-35 locked runtime without network routes
+
+- Archived the exact tested commit in a private WSL tmpfs directory and prepared
+  its Python 3.12.10 environment from the original lockfile. The isolated
+  namespace had only a down loopback interface and empty IPv4/IPv6 route tables.
+- Checked Gymnasium/core parity and local persistence with the frozen environment.
+  The two targeted pytest files passed all 28 tests in 1.37 s. Commands, versions
+  and SHA-256 evidence are recorded in [the offline policy](docs/privacy-offline.md#locked-wsl-runtime-validation--2026-11-30).
+- Pending: TRA-35 remains In Progress. Inspect traffic, OS services, storage
+  controls and radios on the target platform before deployment acceptance.
