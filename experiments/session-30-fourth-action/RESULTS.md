@@ -19,8 +19,11 @@ import socket
 from pathlib import Path
 from d4x.fourth_action import run
 
+
 def denied(*args, **kwargs):
-    raise RuntimeError('network disabled for offline replay')
+    raise RuntimeError("network disabled for offline replay")
+
+
 socket.socket = socket.create_connection = socket.getaddrinfo = denied
-print(run(Path('experiments/runs/fourth-action-replay')))
+print(run(Path("experiments/runs/fourth-action-replay")))
 ```
