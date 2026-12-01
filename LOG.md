@@ -1017,3 +1017,7 @@ observed failing with ENETUNREACH. See docs/privacy-offline.md for versions,
 namespace checks, exact recipe and scope. This is bounded simulation evidence;
 target OS services, physical radios and actual traffic remain unverified.
 TRA-35 remains open. Next: test those deployment conditions independently.
+
+## 2026-12-01 — TRA-56 movement-gap diagnostic
+
+Post-hoc ADR 0048 classifies the 27 ADR 0044 failures from retained, spent development data; all lack a safe successful candidate. No new scenes or policy were run. The same-bank ranking cannot recover these recorded misses; a distinct observable mechanism and independent preregistration are needed before another causal test. Raw evidence remains ignored locally; see ADR for its SHA, reproduction and limits.
