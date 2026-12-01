@@ -72,5 +72,5 @@ def deny(*args: object, **kwargs: object) -> None:
 if __name__ == "__main__":
     socket.socket = deny  # type: ignore[assignment]
     socket.getaddrinfo = deny  # type: ignore[assignment]
-    with Path(sys.argv[1]).open("x", encoding="utf-8", newline="\r\n") as output:
+    with Path(sys.argv[1]).open("x", encoding="utf-8", newline="\n") as output:
         output.write(json.dumps(replay(), sort_keys=True, separators=(",", ":")) + "\n")
