@@ -31,8 +31,8 @@ def run(output: Path) -> dict[str, Any]:
             }
         )
     for scene in scenes:
-        outcomes = {}
-        candidates = []
+        outcomes: dict[Any, Any] = {}
+        candidates: list[dict[str, Any]] = []
         for plan in SETS["advance"]:
             env = GroundEnv(Config(max_steps=3))
             env.reset(seed=scene["seed"])
