@@ -1040,3 +1040,7 @@ ADR 0049 was preregistered at `f9c3af3` before execution. Separate spawned safet
 ## 2026-12-01 — TRA-55 correlated readings
 
 ADR0053 was published before implementation. In 25 fresh paired evaluation scenes, one reading and the perfectly correlated 16-reading control yielded 15 positives and five null alarms; independent 16 yielded 14 and zero. Clean positive gains were 18/25; every original screen failed. Two offline-denied replays matched byte-for-byte; focused tests (4), Ruff on d4x/tests and configured mypy passed. Full-tree Ruff flags preexisting untracked runs/tra55-offline.py, preserved untouched. See experiments/session-34-correlated-readings/RESULTS.md for hashes, commands and limitations. This extreme control does not validate partial correlation or physical sensors; TRA-55 remains open.
+
+## 2026-12-01 — TRA-34 simulated operator rearm
+
+ADR0051 was published as `5c71467` before implementation. A deterministic supervisor separates trusted operator rearm from policy commands and requires a separately supplied fresh same-session heartbeat; queued, stale, duplicate, wrong-provenance and old-session commands cannot become new output. Two Python-network-denied logical replays matched SHA-256 `b6877cd1820b901a306e4b055c5fb77b18d017a31f5b4e21e06d780628a4b903`; 7 focused tests, changed-file Ruff and configured mypy passed. See `experiments/session-34-operator-rearm/RESULTS.md`. This is not IPC authentication, a host-process demonstration or physical safety validation; TRA-34 remains open.
