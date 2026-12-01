@@ -1036,3 +1036,7 @@ ADR0050 preregistered a matched 1 vs 16 observation study; the replication gate 
 ## 2026-12-01 — TRA-34 host-process watchdog
 
 ADR 0049 was preregistered at `f9c3af3` before execution. Separate spawned safety and policy processes tested blocked and exited policy children while the safety process held a nonzero mock command. Both final runs latched zero and required explicit healthy rearm; canonical traces matched SHA-256 `d7ce80dcd4e453dcd0f153d95d70053003341142b7124b2f5c05559978f0ca86`. Observed expiry ages 109–110 ms are host measurements, not guaranteed deadlines. Two initial harness attempts failed on post-rearm timing and are recorded in the results. Focused pytest 5 passed; whole-tree Ruff lint/format and configured mypy passed. See `experiments/session-33-watchdog-process/RESULTS.md`. No physical cutoff or hardware safety gate is established; TRA-34 remains open.
+
+## 2026-12-01 — TRA-61 two-command sequences
+
+Preregistered ADR 0054 at 2746ce8a8536b6e462b1cab9920490e0e96d608a before implementation and outcomes. Two offline-denied canonical replays matched byte-for-byte. The composed arm had mean held-out effect-target error 0.603164 versus 0.569126 repeated, winning 5/20 scenes; selected incidents were 0/120 in each arm. The >=10% and 16/20 gates failed; do not claim sequence learning or physical validation. Evidence, exact commands and limitations: `experiments/session-34-command-sequences/RESULTS.md`. Focused pytest: 6 passed; Ruff and mypy passed. Next: retain negative evidence and keep TRA-61 acceptance open.
