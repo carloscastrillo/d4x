@@ -1,0 +1,13 @@
+# TRA-55 repeated readings on moving trajectories
+
+ADR0050 was published as `38c4876f8f5ac1a3cfc2bbb3bc685e1a3285bdbe` before implementation and observations. Its frozen replication gate **failed**: at threshold 0.0005, one reading detected 18/25 scenes and had 8/25 null alarms; 16 readings detected 19/25 and had 0/25 null alarms. The batch fell short of the required 20 positives. The clean audit was positive in 20/25, identity alarms were 0/25 and all 25 controls had nonzero energy. Eight alarms were resolved, none introduced, one positive gained, none lost. Mean observed gain was 0.00215095 versus 0.00223655; mean clean gain was 0.00226129. These are descriptive synthetic results, not evidence of selector performance or physical sensing.
+
+At descriptive thresholds 0 and 0.001, single versus batch positives were 18/20 and 16/18, and null alarms 10/8 and 3/0, respectively. Fixed threshold and gate were not tuned. Of 1050 clean current/train/test channels, 344 had zero amplitude; 17 test predictions were clipped and 17 null channel-transitions had zero amplitude. Measurements were not clipped. All 300 actions were executed, with no collisions or early termination and 50 expected final truncations. Per-scene matched deltas and all draws, observations, clean audit, commands and steps are in `records.json`. Each arm needs 18 versus 288 scored readings per scene per positive or separately manufactured null control; current readings and training are shared costs.
+
+Reproduce twice in distinct nonexistent directories with locked Python (network denied at Python socket/DNS layer, not an OS-level isolation test):
+
+```powershell
+../d4x/.venv/Scripts/python.exe -c "import socket; from pathlib import Path; from d4x.moving_replication import run; socket.socket=socket.create_connection=socket.getaddrinfo=lambda *a,**k: (_ for _ in ()).throw(RuntimeError('network disabled')); run(Path('runs/tra55-replication-NEW'))"
+```
+
+The two final replays matched byte-for-byte: records SHA256 `f7f07941633939492544c0f39770710e769a18e34ce5e252ae8500bd35e5730b`, report `70636a7d0a39c226896a0f1266fd87d03191768434c53314caacb5f06155cb53`, manifest `f0d8b1a02b8139de979de637180d89e9d1a770fe1b6ede84ba2affdcee2d72ad`. Manifest hashes LF-normalized source. Earlier two runs produced identical report bytes; final reruns added explicit per-scene arithmetic deltas without changing the scoring or gate. Finite, bounded, state-dependent synthetic noise, six fixed commands, small seeded sample, artificial positive offset and manufactured null constrain inference. Five scenes had nonpositive clean gains: repeated measurements cannot remove forecast/physics error. TRA-55 remains open.

@@ -1,0 +1,18 @@
+{
+  "artifacts": {
+    "records.json": "f7f07941633939492544c0f39770710e769a18e34ce5e252ae8500bd35e5730b",
+    "report.json": "70636a7d0a39c226896a0f1266fd87d03191768434c53314caacb5f06155cb53"
+  },
+  "preregistration": "38c4876f8f5ac1a3cfc2bbb3bc685e1a3285bdbe",
+  "python": "3.12.10",
+  "source_sha256_lf": {
+    "d4x/episode_progress.py": "97f66e090a5270e973534f3bc2f5b73b84ed4593ebd6f8b4325a32bb7a3d5c96",
+    "d4x/moving_noise.py": "6b97ce8c92488cc9569ff629c1589ccc977fd9ddc09f6fa75771d531a56bbd0c",
+    "d4x/moving_replication.py": "ea6d75e895c8e37f3bc0453f6194ec565da7c7b3b67dab0b2d2217e064e6c521",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "d4x/state_conditioned_progress.py": "d7db52efcb2affc543b761bd99404c68908d42262317ebab2132aef4c9706145",
+    "docs/adr/0050-moving-observation-replication.md": "cf374e5bb272e7daed2e6887c1bacc46cea4c777ac2eef32a93fc3c1f2673b9a",
+    "pyproject.toml": "a7054da960023833eeee063d1107eb54062fae0709e940ce3522de1d2c55bbc7",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  }
+}
