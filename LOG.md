@@ -1037,6 +1037,14 @@ ADR0050 preregistered a matched 1 vs 16 observation study; the replication gate 
 
 ADR 0049 was preregistered at `f9c3af3` before execution. Separate spawned safety and policy processes tested blocked and exited policy children while the safety process held a nonzero mock command. Both final runs latched zero and required explicit healthy rearm; canonical traces matched SHA-256 `d7ce80dcd4e453dcd0f153d95d70053003341142b7124b2f5c05559978f0ca86`. Observed expiry ages 109–110 ms are host measurements, not guaranteed deadlines. Two initial harness attempts failed on post-rearm timing and are recorded in the results. Focused pytest 5 passed; whole-tree Ruff lint/format and configured mypy passed. See `experiments/session-33-watchdog-process/RESULTS.md`. No physical cutoff or hardware safety gate is established; TRA-34 remains open.
 
+## 2026-12-01 — TRA-55 correlated readings
+
+ADR0053 was published before implementation. In 25 fresh paired evaluation scenes, one reading and the perfectly correlated 16-reading control yielded 15 positives and five null alarms; independent 16 yielded 14 and zero. Clean positive gains were 18/25; every original screen failed. Two offline-denied replays matched byte-for-byte; focused tests (4), Ruff on d4x/tests and configured mypy passed. Full-tree Ruff flags preexisting untracked runs/tra55-offline.py, preserved untouched. See experiments/session-34-correlated-readings/RESULTS.md for hashes, commands and limitations. This extreme control does not validate partial correlation or physical sensors; TRA-55 remains open.
+
+## 2026-12-01 — TRA-34 simulated operator rearm
+
+ADR0051 was published as `5c71467` before implementation. A deterministic supervisor separates trusted operator rearm from policy commands and requires a separately supplied fresh same-session heartbeat; queued, stale, duplicate, wrong-provenance and old-session commands cannot become new output. Two Python-network-denied logical replays matched SHA-256 `b6877cd1820b901a306e4b055c5fb77b18d017a31f5b4e21e06d780628a4b903`; 7 focused tests, changed-file Ruff and configured mypy passed. See `experiments/session-34-operator-rearm/RESULTS.md`. This is not IPC authentication, a host-process demonstration or physical safety validation; TRA-34 remains open.
+
 ## 2026-12-01 — TRA-63 two-tick exploration burst
 
 ADR0052 was published at c8aa4a7 before implementation or data. The gate failed in both curricula: 4/5 active seeds and 100%/98% coverage, but 41/76 calibrated contact steps (zero controls also 41/76). Matched-sigma full coverage was 78%/73%. Two full independent socket/DNS-denied runs matched 16 hashes; focused tests 11 passed, Ruff and mypy passed. See `experiments/session-34-exploration-burst/RESULTS.md` for controls, provenance and limits. TRA-63 remains open; no retuning or physical safety inference.

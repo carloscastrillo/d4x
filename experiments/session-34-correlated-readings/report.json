@@ -1,0 +1,90 @@
+{
+  "clean_positive": 18,
+  "correlated_1_and_16": {
+    "false_alarm": 5,
+    "identity": 0,
+    "mean_gain": 0.001727176453842755,
+    "mean_null_gain": -0.00018111596038961585,
+    "positive": 15
+  },
+  "correlated_batch_gate": false,
+  "correlated_replication_gate": false,
+  "correlated_single_gate": false,
+  "distinct_draws_per_scene_per_control": {
+    "correlated_batch": 18,
+    "independent_batch": 288,
+    "single": 18
+  },
+  "false_alarms_introduced": 0,
+  "false_alarms_resolved": 5,
+  "incidents": {
+    "collision": 0,
+    "terminated": 0,
+    "truncated": 50
+  },
+  "independent_batch_gate": false,
+  "independent_replication_gate": false,
+  "independent_single_gate": false,
+  "mean_clean_gain": 0.0016359630303146044,
+  "nondegenerate_scenes": 25,
+  "null_zero_amplitude": 35,
+  "pairing": "same trajectories, fit, forecasts and first reading; correlated batch repeats first reading per transition/channel/control",
+  "positives_gained": 0,
+  "positives_lost": 1,
+  "prediction_clips": 35,
+  "scored_samples_per_scene_per_control": {
+    "batch": 288,
+    "single": 18
+  },
+  "sensitivity": {
+    "0": {
+      "1": {
+        "false_alarm": 11,
+        "identity": 0,
+        "mean_gain": 0.001727176453842755,
+        "mean_null_gain": -0.00018111596038961585,
+        "positive": 18
+      },
+      "16": {
+        "false_alarm": 11,
+        "identity": 0,
+        "mean_gain": 0.0016628030605965725,
+        "mean_null_gain": -3.0377096088744096e-05,
+        "positive": 18
+      }
+    },
+    "0.0005": {
+      "1": {
+        "false_alarm": 5,
+        "identity": 0,
+        "mean_gain": 0.001727176453842755,
+        "mean_null_gain": -0.00018111596038961585,
+        "positive": 15
+      },
+      "16": {
+        "false_alarm": 0,
+        "identity": 0,
+        "mean_gain": 0.0016628030605965725,
+        "mean_null_gain": -3.0377096088744096e-05,
+        "positive": 14
+      }
+    },
+    "0.001": {
+      "1": {
+        "false_alarm": 1,
+        "identity": 0,
+        "mean_gain": 0.001727176453842755,
+        "mean_null_gain": -0.00018111596038961585,
+        "positive": 14
+      },
+      "16": {
+        "false_alarm": 0,
+        "identity": 0,
+        "mean_gain": 0.0016628030605965725,
+        "mean_null_gain": -3.0377096088744096e-05,
+        "positive": 14
+      }
+    }
+  },
+  "zero_amplitude_readings": 363
+}
