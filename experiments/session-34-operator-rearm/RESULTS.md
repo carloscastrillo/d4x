@@ -8,13 +8,19 @@ From repository root using the prepared locked environment:
 
 ```powershell
 $env:PYTHONPATH='.'
-../d4x/.venv/Scripts/python.exe experiments/session-34-operator-rearm/replay.py experiments/session-34-operator-rearm/replay-1.json
-../d4x/.venv/Scripts/python.exe experiments/session-34-operator-rearm/replay.py experiments/session-34-operator-rearm/replay-2.json
-Get-FileHash experiments/session-34-operator-rearm/replay-*.json
+New-Item -ItemType Directory -Force experiments/runs | Out-Null
+../d4x/.venv/Scripts/python.exe experiments/session-34-operator-rearm/replay.py experiments/runs/session34-replay-1.json
+../d4x/.venv/Scripts/python.exe experiments/session-34-operator-rearm/replay.py experiments/runs/session34-replay-2.json
+Get-FileHash experiments/runs/session34-replay-*.json
 ../d4x/.venv/Scripts/python.exe -m pytest tests/test_operator_rearm.py tests/test_watchdog.py -q
 ../d4x/.venv/Scripts/python.exe -m ruff check d4x/operator_rearm.py tests/test_operator_rearm.py experiments/session-34-operator-rearm/replay.py
 ../d4x/.venv/Scripts/python.exe -m ruff format --check d4x/operator_rearm.py tests/test_operator_rearm.py experiments/session-34-operator-rearm/replay.py
 ../d4x/.venv/Scripts/python.exe -m mypy
 ```
+
+Output paths must not exist; choose fresh names for subsequent runs. The tracked
+canonical traces use explicit CRLF bytes and must match both new hashes. The
+original commit's Git blobs were normalized to LF despite the reported Windows
+worktree hashes; the follow-up preserves the reported bytes in Git as well.
 
 Final results: 7 tests passed; changed-file Ruff lint and format passed; configured mypy passed 99 source files. This is a trusted-input logical model. It does not authenticate provenance, implement IPC or establish process isolation, real-time guarantees, physical stopping, or crash-persistent session identity. The hypothetical timeout is not a hardware safety limit. TRA-34 and physical safety gates remain open.
