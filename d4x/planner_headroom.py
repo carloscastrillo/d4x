@@ -39,10 +39,10 @@ def run(output: Path) -> dict[str, Any]:
             if profile(env) != scene["initial"]:
                 raise ValueError("Reset mismatch")
             steps = []
+            ended = False
             for tick, action in enumerate(plan, 1):
                 step = env.step(action)
-                if step.terminated or step.truncated != (tick == 3):
-                    raise ValueError("Unexpected episode end")
+                ended = step.terminated or step.truncated != (tick == 3)
                 steps.append(
                     {
                         "proposed": step.proposed,
@@ -50,12 +50,17 @@ def run(output: Path) -> dict[str, Any]:
                         "safety": step.safety,
                         "collision": step.collision,
                         "endpoint": step.observation.ranges_m[1],
+                        "terminated": step.terminated,
+                        "truncated": step.truncated,
                     }
                 )
+                if ended:
+                    break
             outcome = {
                 "plan": plan,
                 "steps": steps,
-                "safe": all(s["safety"] == "accepted" and not s["collision"] for s in steps),
+                "safe": not ended
+                and all(s["safety"] == "accepted" and not s["collision"] for s in steps),
             }
             outcomes[plan] = outcome
             candidates.append(outcome)
@@ -81,6 +86,7 @@ def run(output: Path) -> dict[str, Any]:
         any(not c["outcome"]["success"] and c["outcome"]["reachable"] for c in scene["choices"])
         for scene in scenes
     )
+    oracle_errors = [r["oracle"] for r in rows if r["oracle"] is not None]
     report = {
         "scenes": len(scenes),
         "queries": len(rows),
@@ -93,12 +99,13 @@ def run(output: Path) -> dict[str, Any]:
         "selected_incidents": sum(not r["safe"] for r in rows),
         "candidate_incidents": sum(not c["safe"] for s in scenes for c in s["candidates"]),
         "mean_selected_error": statistics.mean(r["error"] for r in rows),
-        "mean_oracle_error": statistics.mean(r["oracle"] for r in rows if r["oracle"] is not None),
+        "mean_oracle_error": statistics.mean(oracle_errors) if oracle_errors else None,
         "mean_safe_gap": statistics.mean(gaps) if gaps else None,
         "gap_positive": sum(g > 1e-12 for g in gaps),
         "gap_ties": sum(abs(g) <= 1e-12 for g in gaps),
         "gap_negative": sum(g < -1e-12 for g in gaps),
         "scenes_with_recoverable_miss": scene_recoverable,
+        "scene_ties": len(scenes) - scene_recoverable,
         "material_margin": recoverable >= 6
         and scene_recoverable >= 6
         and bool(gaps)
