@@ -1,0 +1,11 @@
+# ADR 0044: three-tick planner headroom diagnostic (TRA-56)
+
+Frozen before implementation and outcomes on main 7ff936703786884ac0af3889cbc409191456628e. This is an offline diagnostic of the existing supported bank, not a new bank-expansion comparison. Use ordinary GroundEnv resets 63100--63119, excluding reserves 100--104 and 28400--28439, and original goals 0.65, 1.00, 1.45 m. Default physics and independent supervisor apply. No hardware or TRA-57.
+
+First freeze every deployed three-tick `movement_planning.choose` choice using complete initial compact9 and exactly `SETS['advance']` (64 plans), with its existing deterministic tie break. Only after all 60 selections are fixed, execute all 64 plans per scene from identical reset for three ticks. Assert reset profile identity; record proposed/executed actions, supervisor status, collision and endpoint. Treat any non-accepted action, collision or unexpected termination as an incident; truncation occurs at tick 3 only. Audit outcomes are offline labels and never causal choice inputs.
+
+For each paired seed/goal, define success as incident-free endpoint central absolute goal error <=0.10 m; safe oracle is minimum endpoint error among incident-free plans. Report chosen successes, available safe successes, missed despite reachable and no available safe successful plan, chosen and candidate incidents, mean selected and oracle errors and paired error gaps, plus scene-level wins/ties and query-level distribution. Oracle is a simulator-only upper bound, not deployable inference. If no safe candidate exists, report it explicitly and exclude the undefined oracle gap.
+
+A later independent ranking test may be justified only if at least 6/60 misses are recoverable, at least 6/20 scenes contain a recoverable miss, and mean paired selected-minus-safe-oracle error is at least 0.05 m among safe selected queries. This is a material-margin screen, not proof a causal ranking method can recover it. No follow-up or tuning on these scenes in this branch.
+
+Execute twice in fresh non-overwriting directories with Python socket creation, connections and DNS denied; compare every output byte. Preserve compact report, manifest and exact protocol/source/lock hashes, reproduction command, focused tests, Ruff lint/format and whole configured mypy. Preserve failures and limits; no physical safety or learning claim.
