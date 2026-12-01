@@ -1036,3 +1036,7 @@ ADR0050 preregistered a matched 1 vs 16 observation study; the replication gate 
 ## 2026-12-01 — TRA-34 host-process watchdog
 
 ADR 0049 was preregistered at `f9c3af3` before execution. Separate spawned safety and policy processes tested blocked and exited policy children while the safety process held a nonzero mock command. Both final runs latched zero and required explicit healthy rearm; canonical traces matched SHA-256 `d7ce80dcd4e453dcd0f153d95d70053003341142b7124b2f5c05559978f0ca86`. Observed expiry ages 109–110 ms are host measurements, not guaranteed deadlines. Two initial harness attempts failed on post-rearm timing and are recorded in the results. Focused pytest 5 passed; whole-tree Ruff lint/format and configured mypy passed. See `experiments/session-33-watchdog-process/RESULTS.md`. No physical cutoff or hardware safety gate is established; TRA-34 remains open.
+
+## 2026-12-01 — TRA-63 two-tick exploration burst
+
+ADR0052 was published at c8aa4a7 before implementation or data. The gate failed in both curricula: 4/5 active seeds and 100%/98% coverage, but 41/76 calibrated contact steps (zero controls also 41/76). Matched-sigma full coverage was 78%/73%. Two full independent socket/DNS-denied runs matched 16 hashes; focused tests 10 passed, Ruff and mypy passed. See `experiments/session-34-exploration-burst/RESULTS.md` for controls, provenance and limits. TRA-63 remains open; no retuning or physical safety inference.

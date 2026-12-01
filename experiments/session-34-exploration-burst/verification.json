@@ -1,0 +1,28 @@
+{
+  "offline_denied": [
+    "socket.socket",
+    "socket.create_connection",
+    "socket.getaddrinfo"
+  ],
+  "complete_independent_runs": 2,
+  "byte_identical": true,
+  "sha256": {
+    "calibration-executions.jsonl": "1b08d088cbfdad42c6b87c68868c152ba6dfa5f6aef12bd5d9350f399e2a0df1",
+    "calibration.json": "f0e9f963c3f99fbaf8c292fd18963074c143c2207d98f65df457a4bd147538b7",
+    "evaluation.jsonl": "f34eee65b54bf3423e582d7d6246ce388f33c6d74b5510d3db7b445a09cfe020",
+    "manifest.json": "085ce905da4ef73f206ef333a6fe9c0b0f2622412c02c41dcda08e766adb27b5",
+    "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
+    "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
+    "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
+    "model-progress-44.json": "69e0ac0507ee2f186307589f99fa4e6991b85734042c95ee6a4af55c27814fe2",
+    "model-progress-55.json": "48ba7d5c09d3be2f1077edbfaa6216376370656d275455c3efb9557f06a5c6a9",
+    "model-uniform-11.json": "cc5c9d8f96762b51aac8c0a86645dfe3b5500d8333aec5ea02a4b243a134a0f0",
+    "model-uniform-22.json": "fb0c0a9864a02b5fa496cd778cb4ca7f99c25b579e34f0b187d741d40f9eb3ab",
+    "model-uniform-33.json": "f0af6dfc0162abef68283160556ad8d0b5f4cb13b9a107c34a33104fc0461004",
+    "model-uniform-44.json": "209d11a0ffdb4a719cb3406554ef43d73d8f1a9b346c06cb992a5aefc9f676f9",
+    "model-uniform-55.json": "bbae6c7a152ec38a950494af19ae6a1897cdbfa74ecb6236b6a049cc58db1f72",
+    "report.json": "acce648faa42643ef0ef705c31c3c78a31af20af169f6023b087a69ef5f9aeb8",
+    "training.jsonl": "449bbee4272a251218cccdbf32319394a6f8a8f384f5cb7c9a7200fe36a0a24f"
+  },
+  "protocol_commit": "c8aa4a74f1667fd9033a895653c5fc4b8440f078"
+}
