@@ -1,0 +1,22 @@
+{
+  "candidate_incidents": 0,
+  "chosen_success": 33,
+  "gap_negative": 0,
+  "gap_positive": 6,
+  "gap_ties": 54,
+  "material_margin": false,
+  "mean_oracle_error": 0.162200752321012,
+  "mean_safe_gap": 0.001311327029788582,
+  "mean_selected_error": 0.16351207935080056,
+  "no_safe_plan": 0,
+  "no_safe_success": 27,
+  "physical_validation": false,
+  "plans_per_scene": 64,
+  "queries": 60,
+  "reachable": 33,
+  "recoverable_misses": 0,
+  "scene_ties": 20,
+  "scenes": 20,
+  "scenes_with_recoverable_miss": 0,
+  "selected_incidents": 0
+}

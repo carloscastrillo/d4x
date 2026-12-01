@@ -995,3 +995,7 @@ TRA-61 remains open; no physical or reusable-skill claim follows.
 ## 2026-11-30 — TRA-55 predictive goal-selection pilot
 
 ADR0041 preregistered and pushed at b86fca6 before data. The disjoint real-trajectory calibration passed (99.9625% supported, 4.3174% lower paired MSE than persistence). The equal-budget five-seed selection pilot failed its policy gate: mean held-out success difference +0.02152 versus the required +0.05, four positive seeds and 1,693 diversions. Every arm committed 16,000 ticks and 800 updates; simulated collision steps are reported. The frozen comparison remains negative; TRA-55 stays open. See `experiments/session-30-predictive-selection/RESULTS.md` for protocol, limits and reproduction.
+
+## 2026-12-01 — TRA-56 planner headroom diagnostic
+
+ADR0044 published as `8bc0939` before implementation/data. Chosen and safe-oracle successes were both 33/60, with zero recoverable misses and zero incidents; 27 queries had no safe successful plan. Mean paired error gap was 0.001311 m, below the material screen, which failed. Two socket/DNS-denied canonical runs matched byte-for-byte; focused pytest 1 passed, Ruff check/format and whole configured mypy passed. See `experiments/session-31-planner-headroom/RESULTS.md`. TRA-56 remains open; no TRA-57 or physical safety conclusion.
