@@ -999,3 +999,7 @@ ADR0041 preregistered and pushed at b86fca6 before data. The disjoint real-traje
 ## 2026-12-01 — TRA-56 planner headroom diagnostic
 
 ADR0044 published as `8bc0939` before implementation/data. Chosen and safe-oracle successes were both 33/60, with zero recoverable misses and zero incidents; 27 queries had no safe successful plan. Mean paired error gap was 0.001311 m, below the material screen, which failed. Two socket/DNS-denied canonical runs matched byte-for-byte; focused pytest 1 passed, Ruff check/format and whole configured mypy passed. See `experiments/session-31-planner-headroom/RESULTS.md`. TRA-56 remains open; no TRA-57 or physical safety conclusion.
+
+## 2026-12-01 — TRA-55 moving trajectory noise diagnostic
+
+ADR0043 final preregistration published as `8d83020` before implementation/data. Gate failed: observed positive 17/25, clean positive 19/25, noise-only false alarms 6/25, identity 0/25. Two socket/DNS-denied replays matched all artifacts; no simulated collisions. A manufactured equal-risk null and bounded heteroscedastic noise limit inference; TRA-55 remains open. See `experiments/session-31-moving-noise/RESULTS.md` for records, limitations, and reproduction. Any follow-up requires independent design and approval.
