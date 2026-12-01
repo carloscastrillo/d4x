@@ -1028,3 +1028,7 @@ ADR 0046 was published before implementation as `6ff9a62`. A deterministic refer
 
 
 
+
+## 2026-12-01 — TRA-55 moving-observation replication
+
+ADR0050 preregistered a matched 1 vs 16 observation study; the replication gate failed (19/25 batch positives versus 20 required), despite null alarms falling from 8/25 to 0/25. Clean positives 20/25; identity 0/25. Two offline Python-network-denied replays matched canonical hashes. Focused pytest: 3 passed; Ruff on tracked source/tests and configured mypy passed. Results and limitations: `experiments/session-32-moving-replication/RESULTS.md`. No goal selection or physical inference; TRA-55 remains open.
