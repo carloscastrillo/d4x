@@ -995,3 +995,7 @@ TRA-61 remains open; no physical or reusable-skill claim follows.
 ## 2026-11-30 — TRA-55 predictive goal-selection pilot
 
 ADR0041 preregistered and pushed at b86fca6 before data. The disjoint real-trajectory calibration passed (99.9625% supported, 4.3174% lower paired MSE than persistence). The equal-budget five-seed selection pilot failed its policy gate: mean held-out success difference +0.02152 versus the required +0.05, four positive seeds and 1,693 diversions. Every arm committed 16,000 ticks and 800 updates; simulated collision steps are reported. The frozen comparison remains negative; TRA-55 stays open. See `experiments/session-30-predictive-selection/RESULTS.md` for protocol, limits and reproduction.
+
+## 2026-12-01 — TRA-55 moving trajectory noise diagnostic
+
+ADR0043 final preregistration published as `8d83020` before implementation/data. Gate failed: observed positive 17/25, clean positive 19/25, noise-only false alarms 6/25, identity 0/25. Two socket/DNS-denied replays matched all artifacts; no simulated collisions. A manufactured equal-risk null and bounded heteroscedastic noise limit inference; TRA-55 remains open. See `experiments/session-31-moving-noise/RESULTS.md` for records, limitations, and reproduction. Any follow-up requires independent design and approval.
