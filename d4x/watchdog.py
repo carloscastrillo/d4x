@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
 
@@ -38,10 +37,7 @@ class Watchdog:
         valid = (
             isinstance(command, tuple)
             and len(command) == 2
-            and all(
-                type(value) in (int, float) and math.isfinite(value) and -1 <= value <= 1
-                for value in command
-            )
+            and all(type(value) in (int, float) and -1 <= value <= 1 for value in command)
         )
         if emergency or (command is not None and not valid) or expired:
             self.latched = True

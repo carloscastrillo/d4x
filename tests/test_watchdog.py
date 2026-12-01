@@ -19,7 +19,7 @@ def test_frozen_scenarios() -> None:
 
 
 def test_nonfinite_and_stale_rearm() -> None:
-    for value in (math.nan, math.inf, -math.inf):
+    for value in (math.nan, math.inf, -math.inf, 10**1000):
         watchdog = Watchdog()
         watchdog.tick(0, 0, (0.5, 0.5), rearm=True)
         assert watchdog.tick(1, 1, (value, 0), rearm=True) == (0, 0)
