@@ -209,6 +209,93 @@ target platform. TRA-35 remains In Progress.
 
 [uv-checksum]: https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz.sha256
 
+## Kernel network syscall trace — 2026-12-01
+
+A defensive diagnostic on WSL Ubuntu 26.04.1 x86-64 traced an archive of
+`7ff936703786884ac0af3889cbc409191456628e`, not the later source added to
+this branch. `uv.lock` SHA-256 was
+`3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38`.
+The verified official GNU uv 0.13.5 archive, CPython 3.12.10 and locked
+Gymnasium 1.4.0, NumPy 2.5.5 and pytest 9.2.0 were provisioned before
+isolation. Ubuntu's configured archive supplied strace 6.19+ds-0ubuntu5 and
+libunwind8 1.8.3-0ubuntu1, extracted locally without installation. Downloads
+were enabled only for preparation. The private temporary directory contains
+raw traces and synthetic checkpoints; do not commit them.
+
+The outer and inner network namespace IDs were `net:[4026531833]` and
+`net:[4026532627]`. The inner namespace had only `lo`, DOWN, and no IPv4 or
+IPv6 routes. A separate local-only control created an AF_INET socket and
+attempted to connect to 127.0.0.1:9: strace recorded `connect` returning
+`ENETUNREACH` (101). Socket creation alone is not a connection. This validates
+the tracer and the blocked local path, not external packet capture.
+
+Two runs in separate temporary test directories each passed 14 parameterized
+cases: Python/pytest startup and simulation imports, four-step adapter/core
+simulation parity, local
+checkpoint write/read and corrupt/unsupported/incomplete checkpoint rejection.
+Each trace contained 16 successful process-exit records and **zero network
+syscall records** (including socket/connect/send/receive and AF_UNIX or
+NETLINK), after removing process IDs for counting. The test fixture also denies
+three Python socket hooks; it does not prevent native direct syscalls, which
+strace could observe in the traced process tree. `strace -f -e trace=network`
+observes Linux network syscalls for those processes and descendants, not other
+OS processes, traffic outside the namespace, unexercised paths, or physical
+radios. A zero count is bounded evidence, not proof of no network behavior in
+every configuration or deployed startup. TRA-35 remains open for target OS, radio and traffic
+inspection.
+
+Reproduce in one WSL shell, with `repo` set to the absolute Linux path of the
+checkout and the exact source commit available. This creates a fresh private
+`/tmp` directory and does not remove it; inspect and dispose of local artifacts
+according to your retention policy. The temporary package download requires
+configured Ubuntu repositories and network access. The uv archive digest is
+also published at [the official release checksum][uv-checksum]. Run only on a
+system where user/network namespaces and ptrace are permitted.
+
+```bash
+set -euo pipefail
+umask 077
+run=$(mktemp -d /tmp/tra35-trace.XXXXXXXX)
+echo RUN=$run
+mkdir "$run/source" "$run/tmp" "$run/pkg"
+cd "$run"
+curl -fsSLo uv.tar.gz https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz
+echo 'f68d291c75783122dad58ab77def0e13f3233f358731db5d6d7e8715603b928f  uv.tar.gz' | sha256sum -c -
+tar xf uv.tar.gz
+uv="$run/uv-x86_64-unknown-linux-gnu/uv"
+cd "$run/pkg"
+apt download strace=6.19+ds-0ubuntu5 libunwind8=1.8.3-0ubuntu1
+for deb in ./*.deb; do dpkg-deb -x "$deb" "$run/strace"; done
+export LD_LIBRARY_PATH="$run/strace/usr/lib/x86_64-linux-gnu"
+strace="$run/strace/usr/bin/strace"
+"$strace" --version | head -1
+git -c safe.directory="${repo:?set repo to the checkout path}" -C "$repo" archive 7ff936703786884ac0af3889cbc409191456628e | tar -x -C "$run/source"
+export UV_CACHE_DIR="$run/cache" UV_PYTHON_INSTALL_DIR="$run/python" UV_PROJECT_ENVIRONMENT="$run/venv" TMPDIR="$run/tmp"
+cd "$run/source"
+sha256sum uv.lock
+"$uv" sync --frozen --python 3.12.10 --no-install-project
+outer=$(readlink /proc/self/ns/net)
+unshare --user --map-root-user --net bash -s -- "$outer" "$run" "$strace" <<'SH'
+set -euo pipefail
+outer=$1; run=$2; tracer=$3
+inner=$(readlink /proc/self/ns/net)
+printf 'outer=%s inner=%s\n' "$outer" "$inner"
+test "$outer" != "$inner"
+ip -brief link
+test "$(ip -o link show | wc -l)" -eq 1
+test "$(ip -brief link show lo | awk '{print $2}')" = DOWN
+test -z "$(ip -4 route show table all)"
+test -z "$(ip -6 route show table all)"
+"$tracer" -f -e trace=network -o "$run/control" "$run/venv/bin/python" -c 'import socket; s=socket.socket(socket.AF_INET,socket.SOCK_STREAM); s.settimeout(1); result=s.connect_ex(("127.0.0.1",9)); print("control_connect_ex",result); assert result != 0'
+cat "$run/control"
+grep -E "connect\(.*127\.0\.0\.1.*ENETUNREACH" "$run/control"
+for n in 1 2; do
+  "$tracer" -f -e trace=network -o "$run/trace$n" "$run/venv/bin/python" -m pytest -q -p no:cacheprovider --basetemp "$run/test$n" tests/test_gym_env.py::test_adapter_matches_core_and_keeps_hidden_truth_out_of_observation tests/test_storage.py::test_literal_wire_compatibility_and_create_only_destination tests/test_storage.py::test_reader_rejects_corrupt_unsupported_and_incomplete_chunks
+  sed -E 's/^[0-9]+ +//' "$run/trace$n" | sort | uniq -c
+done
+SH
+```
+
 ## Acceptance still required
 
 TRA-82 can use this policy as input, but it does not inherit a completed TRA-35
