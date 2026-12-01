@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "records.json": "d94f5fec3e4ce0aa447676142dc364483a2cbace61ce12c29e98de3b4882fa6d",
+    "report.json": "99c40f513d125690fa6b6afc404950bd336217977cdab1ba3ea08c11e571966b"
+  },
+  "preregistration": "52353a02def46dce7d235d875bda67ce595a8de4",
+  "python": "3.12.10",
+  "source_sha256_lf": {
+    "d4x/correlated_readings.py": "eb7c481184b258f6061772d814f754f3d081a5299c76819a761f47278037d8be",
+    "d4x/episode_progress.py": "97f66e090a5270e973534f3bc2f5b73b84ed4593ebd6f8b4325a32bb7a3d5c96",
+    "d4x/moving_noise.py": "6b97ce8c92488cc9569ff629c1589ccc977fd9ddc09f6fa75771d531a56bbd0c",
+    "d4x/moving_replication.py": "ea6d75e895c8e37f3bc0453f6194ec565da7c7b3b67dab0b2d2217e064e6c521",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "d4x/state_conditioned_progress.py": "d7db52efcb2affc543b761bd99404c68908d42262317ebab2132aef4c9706145",
+    "docs/adr/0053-tra55-correlated-readings.md": "033a891bf3f42a2b6d03bf7022478cd960ca07315df5dabe672f020482e3cf81",
+    "pyproject.toml": "a7054da960023833eeee063d1107eb54062fae0709e940ce3522de1d2c55bbc7",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  }
+}

@@ -7,8 +7,8 @@ Protocol: [ADR 0054](../../docs/adr/0054-tra61-two-command-sequences.md), frozen
 | Mean held-out effect-target error | 0.569126 | 0.603164 |
 | Selected incidents | 0 / 120 | 0 / 120 |
 | Audit incidents | 0 / 140 | 0 / 140 |
-| Selected physical ticks | 720 | 720 |
-| Audit physical ticks | 840 | 840 |
+| Selected simulator ticks | 720 | 720 |
+| Audit simulator ticks | 840 | 840 |
 | Selected energy (simulated J) | 95.779569 | 82.604519 |
 | Audit energy (simulated J) | 91.769719 | 91.769719 |
 
