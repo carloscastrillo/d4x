@@ -995,3 +995,7 @@ TRA-61 remains open; no physical or reusable-skill claim follows.
 ## 2026-11-30 — TRA-55 predictive goal-selection pilot
 
 ADR0041 preregistered and pushed at b86fca6 before data. The disjoint real-trajectory calibration passed (99.9625% supported, 4.3174% lower paired MSE than persistence). The equal-budget five-seed selection pilot failed its policy gate: mean held-out success difference +0.02152 versus the required +0.05, four positive seeds and 1,693 diversions. Every arm committed 16,000 ticks and 800 updates; simulated collision steps are reported. The frozen comparison remains negative; TRA-55 stays open. See `experiments/session-30-predictive-selection/RESULTS.md` for protocol, limits and reproduction.
+
+## 2026-12-01 — TRA-61 experience diversity (ADR 0045)
+
+Preregistered `eb32cd1` before implementation. From 21 learner-executed eligible commands, diversity versus three same-pool random banks had mean error 0.622140 versus 0.634358, improvement 1.926%, 14/20 paired scene wins; the 10% and 16/20 gate failed. Zero incidents; RICH secondary 0.631957. Two offline runs matched all 11 artifacts. Focused tests 8 passed, Ruff lint and changed-file formatting passed, configured mypy 88 files passed; full-tree Ruff format flags a pre-existing prior replay missing final newline. See session 31 for hashes, provenance and limits. TRA-61 remains open; no physical claim.
