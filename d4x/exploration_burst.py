@@ -2,69 +2,19 @@
 
 import argparse
 import hashlib
-import math
 import platform
 import random
 import statistics
-import tomllib
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any, TextIO
 
 import numpy as np
 
-from d4x.calibration import conformal_radius
-from d4x.experiment import validate_seeds, write_json
-from d4x.reaching import InverseMemory, error, load_protocol, log_row, train, vector
+from d4x.experiment import write_json
+from d4x.exploration import choose_intensity, perturb, read_protocol
+from d4x.reaching import InverseMemory, error, log_row, train
 from d4x.sim import Action, Config, GroundEnv
-
-
-def perturb(parameters: Action, noise: Action, sigma: float) -> Action:
-    """Add finite Gaussian draws, clipping proposed commands to the motor domain."""
-    base = vector(parameters, 2, -1.0)
-    values = np.asarray(noise, dtype=np.float64)
-    if (
-        values.shape != (2,)
-        or not np.isfinite(values).all()
-        or isinstance(sigma, bool)
-        or not math.isfinite(sigma)
-        or sigma < 0
-    ):
-        raise ValueError("Need two finite noise draws and a finite nonnegative sigma")
-    result = np.clip(base + sigma * values, -1, 1)
-    return float(result[0]), float(result[1])
-
-
-def choose_intensity(
-    scores: dict[float, dict[str, float]], miscoverage: float, tolerance: float
-) -> dict[str, Any]:
-    """Correct for candidate selection and retain an explicit inactive fallback."""
-    if not scores or any(
-        type(sigma) not in (int, float) or not math.isfinite(sigma) or sigma <= 0
-        for sigma in scores
-    ):
-        raise ValueError("Need positive finite candidate sigmas")
-    if type(miscoverage) not in (int, float) or not 0 < miscoverage < 1:
-        raise ValueError("Miscoverage must lie in (0,1)")
-    if not math.isfinite(tolerance) or not 0 < tolerance < 1:
-        raise ValueError("Response tolerance must lie in (0,1)")
-    scene_sets = [set(candidate) for candidate in scores.values()]
-    if any(scene_set != scene_sets[0] for scene_set in scene_sets):
-        raise ValueError("All candidate scores need the same calibration scenes")
-    if any(value > 1 for candidate in scores.values() for value in candidate.values()):
-        raise ValueError("Normalized response scores cannot exceed one")
-    radii = {
-        sigma: conformal_radius(values, miscoverage / len(scores))
-        for sigma, values in scores.items()
-    }
-    sigma = max((sigma for sigma, radius in radii.items() if radius <= tolerance), default=0.0)
-    return {
-        "sigma": sigma,
-        "radius": radii.get(sigma, 0.0),
-        "active": sigma > 0,
-        "candidate_radii": {str(sigma): radius for sigma, radius in radii.items()},
-        "candidate_miscoverage": miscoverage / len(scores),
-    }
 
 
 def execute_schedule(base: Action, changed: Action, duration: int, scene: int) -> dict[str, Any]:
@@ -152,58 +102,12 @@ def trial(
     return results
 
 
-def read_protocol(
-    path: Path, practice_path: Path, goals_path: Path
-) -> tuple[dict[str, Any], dict[str, Any], list[list[float]]]:
-    protocol = tomllib.loads(path.read_text(encoding="utf-8"))
-    if set(protocol) != {
-        "practice_protocol_sha256",
-        "calibration_scenes",
-        "evaluation_scenes",
-        "sigmas",
-        "miscoverage",
-        "response_tolerance",
-        "minimum_active_seeds",
-    }:
-        raise ValueError("Unexpected exploration protocol fields")
-    if (
-        hashlib.sha256(practice_path.read_bytes()).hexdigest()
-        != protocol["practice_protocol_sha256"]
-    ):
-        raise ValueError("Practice protocol checksum mismatch")
-    practice, goals = load_protocol(practice_path, goals_path)
-    calibration = validate_seeds(protocol["calibration_scenes"])
-    evaluation = validate_seeds(protocol["evaluation_scenes"])
-    forbidden = set(
-        practice["train_scenes"] + practice["evaluation_scenes"] + list(range(100, 105))
-    )
-    if set(calibration) & set(evaluation) or (set(calibration) | set(evaluation)) & forbidden:
-        raise ValueError(
-            "Calibration/evaluation must be disjoint and exclude TRAIN, spent TEST and reserve"
-        )
-    sigmas = protocol["sigmas"]
-    if (
-        not isinstance(sigmas, list)
-        or not sigmas
-        or any(type(s) not in (int, float) or not math.isfinite(s) or s <= 0 for s in sigmas)
-        or sigmas != sorted(set(sigmas))
-    ):
-        raise ValueError("Need unique increasing positive finite candidate sigmas")
-    for key in ("miscoverage", "response_tolerance"):
-        if type(protocol[key]) not in (int, float) or not 0 < protocol[key] < 1:
-            raise ValueError(f"Invalid {key}")
-    if type(protocol["minimum_active_seeds"]) is not int or not 1 <= protocol[
-        "minimum_active_seeds"
-    ] <= len(practice["seeds"]):
-        raise ValueError("Invalid active training seed threshold")
-    conformal_radius(
-        {str(scene): 0.0 for scene in calibration}, protocol["miscoverage"] / len(sigmas)
-    )
-    return protocol, practice, goals
-
-
 def run(protocol_path: Path, practice_path: Path, goals_path: Path, output: Path) -> dict[str, Any]:
     protocol, practice, goals = read_protocol(protocol_path, practice_path, goals_path)
+    if (set(protocol["calibration_scenes"]) | set(protocol["evaluation_scenes"])) & set(
+        range(28400, 28440)
+    ):
+        raise ValueError("Scenes overlap reserved TRA-57 block")
     output.mkdir(parents=True, exist_ok=False)
     memories: dict[str, dict[int, InverseMemory]] = {
         source: {} for source in ("progress", "uniform")

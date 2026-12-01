@@ -1,9 +1,10 @@
 import io
+from pathlib import Path
 from typing import Any
 
 import pytest
 
-from d4x.exploration_burst import execute_schedule, trial
+from d4x.exploration_burst import execute_schedule, run, trial
 from d4x.reaching import InverseMemory
 from d4x.sim import Action
 
@@ -54,3 +55,17 @@ def test_duplicate_arms_are_independent(monkeypatch: pytest.MonkeyPatch) -> None
         io.StringIO(),
     )
     assert calls == [0, 2, 20, 20]
+
+
+def test_reserved_scenes_rejected_before_output(tmp_path: Path) -> None:
+    protocol = Path("experiments/exploration-burst.toml").read_text()
+    modified = tmp_path / "protocol.toml"
+    modified.write_text(protocol.replace("64500,", "28400,"))
+    with pytest.raises(ValueError, match="reserved"):
+        run(
+            modified,
+            Path("experiments/reaching.toml"),
+            Path("experiments/session-06-goals/goals.json"),
+            tmp_path / "output",
+        )
+    assert not (tmp_path / "output").exists()

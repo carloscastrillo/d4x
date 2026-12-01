@@ -6,11 +6,16 @@
   ],
   "complete_independent_runs": 2,
   "byte_identical": true,
+  "previous_run_changed_artifacts": [
+    "manifest.json"
+  ],
+  "previous_windows_crlf_source_sha256": "abaf84514ce63ef4a28406f434bc284dc0b1a1692a9491ed7e29483efd53f927",
+  "canonical_lf_source_sha256": "493c1908f95caf1cc07c22da2e4f3681e33b81b3e40ab526250e4a0441e22aed",
   "sha256": {
     "calibration-executions.jsonl": "1b08d088cbfdad42c6b87c68868c152ba6dfa5f6aef12bd5d9350f399e2a0df1",
     "calibration.json": "f0e9f963c3f99fbaf8c292fd18963074c143c2207d98f65df457a4bd147538b7",
     "evaluation.jsonl": "f34eee65b54bf3423e582d7d6246ce388f33c6d74b5510d3db7b445a09cfe020",
-    "manifest.json": "085ce905da4ef73f206ef333a6fe9c0b0f2622412c02c41dcda08e766adb27b5",
+    "manifest.json": "4413dfd85937a07f79f04b2747cb6e34d508f0386e1e2dc6b68597847262cc55",
     "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
     "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
     "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
