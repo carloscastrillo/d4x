@@ -1,0 +1,18 @@
+{
+  "clean_positive": 19,
+  "gate": false,
+  "identity_positive": 0,
+  "incidents": {
+    "collision": 0,
+    "terminated": 0,
+    "truncated": 50
+  },
+  "mean_clean_gain": 0.0017493476049836442,
+  "mean_gain": 0.001733102082918611,
+  "mean_null_gain": -1.4910672010357054e-05,
+  "noise_false_alarms": 6,
+  "nondegenerate_scenes": 25,
+  "positive": 17,
+  "prediction_clips": 15,
+  "zero_amplitude_readings": 349
+}

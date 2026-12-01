@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "records.json": "f03c263ac8562f3206aedf87242e546048edf6217ec44d4905def33c8c4f969d",
+    "report.json": "5c12fa551a13617a367cca55bef5c05cd9dd34c9023c48d5dfd92ef70e9c2c64"
+  },
+  "preregistration": "8d83020f436ebd7ac731b5feaed7c1f2e9c2bcbc",
+  "python": "3.12.10",
+  "source_sha256_lf": {
+    "d4x/episode_progress.py": "97f66e090a5270e973534f3bc2f5b73b84ed4593ebd6f8b4325a32bb7a3d5c96",
+    "d4x/moving_noise.py": "6b97ce8c92488cc9569ff629c1589ccc977fd9ddc09f6fa75771d531a56bbd0c",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "d4x/state_conditioned_progress.py": "d7db52efcb2affc543b761bd99404c68908d42262317ebab2132aef4c9706145",
+    "docs/adr/0043-moving-noise-discrimination.md": "3a4b428f84733b84e7fcd1e188ad72f74945a005f87ab9fd5b26e756e731261c",
+    "pyproject.toml": "a7054da960023833eeee063d1107eb54062fae0709e940ce3522de1d2c55bbc7",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  }
+}
