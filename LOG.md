@@ -1003,3 +1003,7 @@ ADR0044 published as `8bc0939` before implementation/data. Chosen and safe-oracl
 ## 2026-12-01 — TRA-55 moving trajectory noise diagnostic
 
 ADR0043 final preregistration published as `8d83020` before implementation/data. Gate failed: observed positive 17/25, clean positive 19/25, noise-only false alarms 6/25, identity 0/25. Two socket/DNS-denied replays matched all artifacts; no simulated collisions. A manufactured equal-risk null and bounded heteroscedastic noise limit inference; TRA-55 remains open. See `experiments/session-31-moving-noise/RESULTS.md` for records, limitations, and reproduction. Any follow-up requires independent design and approval.
+
+## 2026-12-01 — TRA-61 experience diversity (ADR 0045)
+
+Preregistered `eb32cd1` before implementation. From 21 learner-executed eligible commands, diversity versus three same-pool random banks had mean error 0.622140 versus 0.634358, improvement 1.926%, 14/20 paired scene wins; the 10% and 16/20 gate failed. Zero incidents; RICH secondary 0.631957. Two offline runs matched all 11 artifacts. Focused tests 8 passed, Ruff lint and changed-file formatting passed, configured mypy 88 files passed; full-tree Ruff format flags a pre-existing prior replay missing final newline. See session 31 for hashes, provenance and limits. TRA-61 remains open; no physical claim.

@@ -1,0 +1,32 @@
+{
+  "artifacts_sha256": {
+    "attempts.jsonl": "01c1bec649f9dcaa119e7dbbeb9339b9d74aee307b616bd05497066d29eb60a4",
+    "auditor.json": "5853b9424b2263087718b30423f556c10f15ca520f9965d10a822932fc31a252",
+    "banks.json": "0976876d14fde0f05218c342027e2f3742a7b2954eabca5b9be19fa3536d0736",
+    "choices.json": "25ac4f51b1da42dbb57cf1a4ceb8fc1eb27ddaa66785bda33031d4127b5dfc09",
+    "commitment.json": "346adb888fb5bbe2f8c948507683630d8097aaf8fe28e61b42df6ad1b2bf028d",
+    "pool.json": "e67e0eb8bffca2706c5ad58868b6d5eb03657fb8eea9517acac4c8054659bc5b",
+    "report.json": "c0c09725ce5222c086183986a81f5bf70c0aeedce7dae2a289c20c7bc9475c23",
+    "selected.json": "3100e923db9de3e4c04b743cafd5bdfa815e82290350564013715bb4597db908",
+    "targets.json": "ba708b9a94425e566dec1f1206881630e998e2cf9b6750c2c782fcf568f390fd",
+    "train.json": "9f089cba581dfe31adf3830f428069eb0b17e9f947f13accbd1b219a43a3e541"
+  },
+  "goals_sha256": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+  "lock_sha256": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "protocol_sha256": "0dd33d2afb8fd42db2063d8afe24f6e6760db058349ef023171ccea37a56891c",
+  "python": "3.12.10",
+  "source_sha256": {
+    "d4x/competence.py": "4ce1950398822772d93f17092618a3cbb0d5cbea2746c3f52bacb8d6f0cade55",
+    "d4x/contextual_effects.py": "03498753344705490f09eb3f3551b67fddfe2db63c27ddf0a493500163a3e0ba",
+    "d4x/experience_bank.py": "21fcae9e3237c25ab77b0caba9feed8883b33c0d05b14511458fc3e534b522a3",
+    "d4x/experience_diversity.py": "5dc7c6ac2888643e1e9c4c52e79c6e4a15924cffdf3f3c9e57aa520ff98e0954",
+    "d4x/experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "d4x/goals.py": "71cf653873a9766827408c997cba9c37ae0f00783a8fe50c79511212c0d89732",
+    "d4x/policies.py": "c112778b6db28e667886b56e9955a63afe0a7d397cfde3bc023f69ea076df3f4",
+    "d4x/reachability_audit.py": "f4f7a27e0d303e77958b2cf91050b3f1778949796f0eca4d840c5f64ca1367b9",
+    "d4x/reaching.py": "bdc95ab529a7e79f63ebabfc21267fbfab02f7bcf925214f0aabeaf2fda9b468",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb"
+  }
+}
