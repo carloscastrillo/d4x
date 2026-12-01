@@ -1017,3 +1017,8 @@ observed failing with ENETUNREACH. See docs/privacy-offline.md for versions,
 namespace checks, exact recipe and scope. This is bounded simulation evidence;
 target OS services, physical radios and actual traffic remain unverified.
 TRA-35 remains open. Next: test those deployment conditions independently.
+
+## 2026-12-01 — TRA-34 watchdog reference
+
+ADR 0046 was published before implementation as `6ff9a62`. A deterministic reference models default stop, emergency/invalid input and missing/frozen heartbeat latch, fault precedence, and explicit healthy rearm without stale command reuse. Two Python socket/DNS-denied scenario traces match SHA-256 `f3d27c0186e9e8345c945ac00dea0099b1a37aba9cd411676d2dff538155922f`. Focused tests: 4 passed. Details and reproduction: `experiments/session-32-watchdog/RESULTS.md`. The 100 ms deadline is hypothetical; physical independence and hardware acceptance remain unverified. Next: independent review and hardware-specific safety design.
+
