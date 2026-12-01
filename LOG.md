@@ -1048,3 +1048,7 @@ ADR0051 was published as `5c71467` before implementation. A deterministic superv
 ## 2026-12-01 — TRA-63 two-tick exploration burst
 
 ADR0052 was published at c8aa4a7 before implementation or data. The gate failed in both curricula: 4/5 active seeds and 100%/98% coverage, but 41/76 calibrated contact steps (zero controls also 41/76). Matched-sigma full coverage was 78%/73%. Two full independent socket/DNS-denied runs matched 16 hashes; focused tests 11 passed, Ruff and mypy passed. See `experiments/session-34-exploration-burst/RESULTS.md` for controls, provenance and limits. TRA-63 remains open; no retuning or physical safety inference.
+
+## 2026-12-01 — TRA-61 two-command sequences
+
+Preregistered ADR 0054 at 2746ce8a8536b6e462b1cab9920490e0e96d608a before implementation and outcomes. Two offline-denied canonical replays matched byte-for-byte. The composed arm had mean held-out effect-target error 0.603164 versus 0.569126 repeated, winning 5/20 scenes; selected incidents were 0/120 in each arm. The >=10% and 16/20 gates failed; do not claim sequence learning or physical validation. Evidence, exact commands and limitations: `experiments/session-34-command-sequences/RESULTS.md`. Focused pytest: 6 passed; Ruff and mypy passed. Next: retain negative evidence and keep TRA-61 acceptance open.
