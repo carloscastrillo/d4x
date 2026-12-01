@@ -1,0 +1,74 @@
+{
+  "batch_gate": false,
+  "clean_positive": 20,
+  "false_alarms_introduced": 0,
+  "false_alarms_resolved": 8,
+  "incidents": {
+    "collision": 0,
+    "terminated": 0,
+    "truncated": 50
+  },
+  "mean_clean_gain": 0.0022612862561703015,
+  "nondegenerate_scenes": 25,
+  "null_zero_amplitude": 17,
+  "positives_gained": 1,
+  "positives_lost": 0,
+  "prediction_clips": 17,
+  "replication_gate": false,
+  "scored_samples_per_scene_per_control": {
+    "1": 18,
+    "16": 288
+  },
+  "sensitivity": {
+    "0.0": {
+      "1": {
+        "false_alarm": 10,
+        "identity": 0,
+        "mean_gain": 0.0021509538072782197,
+        "mean_null_gain": -2.77332558139616e-05,
+        "positive": 18
+      },
+      "16": {
+        "false_alarm": 8,
+        "identity": 0,
+        "mean_gain": 0.0022365492427489707,
+        "mean_null_gain": -2.6037659625620596e-05,
+        "positive": 20
+      }
+    },
+    "0.0005": {
+      "1": {
+        "false_alarm": 8,
+        "identity": 0,
+        "mean_gain": 0.0021509538072782197,
+        "mean_null_gain": -2.77332558139616e-05,
+        "positive": 18
+      },
+      "16": {
+        "false_alarm": 0,
+        "identity": 0,
+        "mean_gain": 0.0022365492427489707,
+        "mean_null_gain": -2.6037659625620596e-05,
+        "positive": 19
+      }
+    },
+    "0.001": {
+      "1": {
+        "false_alarm": 3,
+        "identity": 0,
+        "mean_gain": 0.0021509538072782197,
+        "mean_null_gain": -2.77332558139616e-05,
+        "positive": 16
+      },
+      "16": {
+        "false_alarm": 0,
+        "identity": 0,
+        "mean_gain": 0.0022365492427489707,
+        "mean_null_gain": -2.6037659625620596e-05,
+        "positive": 18
+      }
+    }
+  },
+  "single_gate": false,
+  "zero_amplitude_readings": 344
+}

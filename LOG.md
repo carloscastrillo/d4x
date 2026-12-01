@@ -1029,6 +1029,10 @@ ADR 0046 was published before implementation as `6ff9a62`. A deterministic refer
 
 
 
+## 2026-12-01 — TRA-55 moving-observation replication
+
+ADR0050 preregistered a matched 1 vs 16 observation study; the replication gate failed (19/25 batch positives versus 20 required), despite null alarms falling from 8/25 to 0/25. Clean positives 20/25; identity 0/25. Two offline Python-network-denied replays matched canonical hashes. Focused pytest: 3 passed; Ruff on tracked source/tests and configured mypy passed. Results and limitations: `experiments/session-32-moving-replication/RESULTS.md`. No goal selection or physical inference; TRA-55 remains open.
+
 ## 2026-12-01 — TRA-34 host-process watchdog
 
 ADR 0049 was preregistered at `f9c3af3` before execution. Separate spawned safety and policy processes tested blocked and exited policy children while the safety process held a nonzero mock command. Both final runs latched zero and required explicit healthy rearm; canonical traces matched SHA-256 `d7ce80dcd4e453dcd0f153d95d70053003341142b7124b2f5c05559978f0ca86`. Observed expiry ages 109–110 ms are host measurements, not guaranteed deadlines. Two initial harness attempts failed on post-rearm timing and are recorded in the results. Focused pytest 5 passed; whole-tree Ruff lint/format and configured mypy passed. See `experiments/session-33-watchdog-process/RESULTS.md`. No physical cutoff or hardware safety gate is established; TRA-34 remains open.
