@@ -33,3 +33,7 @@ validated bench procedure or authorization to energize hardware.
 Current evidence: original baseline and session results preserve simulator
 checks; this parallel session reruns the simulator suite and records its actual
 count in LOG/PR. No physical test was executed.
+
+## TRA-34 watchdog reference
+
+Run `python -m pytest tests/test_watchdog.py -q` and reproduce the two socket-denied traces as described in `experiments/session-32-watchdog/RESULTS.md`. This supplements the above checks with a simulated watchdog contract; it does not satisfy powered-bench entry conditions.

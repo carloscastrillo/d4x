@@ -27,3 +27,7 @@ TRA-33's preliminary report is reviewable; do not mark a complete physical
 safety assessment based on this document.
 
 Reproducible software checks and stop conditions: [test protocol](test-protocol.md).
+
+## TRA-34 reference simulation
+
+ADR 0046 and session-32 provide a deterministic watchdog contract with hypothetical 100 ms deadline, fault latch and explicit healthy rearm. This is an in-process model; it does not provide an independent physical stop, sensor health monitor, or hardware timing evidence. The existing physical gates remain open.
