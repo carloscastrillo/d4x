@@ -10,10 +10,11 @@ From repository root, offline with the existing environment and no network calls
 
 ```powershell
 $env:PYTHONPATH='.'
-..\d4x\.venv\Scripts\python.exe experiments/session-33-watchdog-process/process_experiment.py experiments/session-33-watchdog-process/trace.json
-..\d4x\.venv\Scripts\python.exe experiments/session-33-watchdog-process/process_experiment.py experiments/session-33-watchdog-process/trace-repeat.json
+$runDir = Join-Path $env:TEMP ('d4x-watchdog-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $runDir | Out-Null
+..\d4x\.venv\Scripts\python.exe experiments/session-33-watchdog-process/process_experiment.py (Join-Path $runDir 'trace.json')
+..\d4x\.venv\Scripts\python.exe experiments/session-33-watchdog-process/process_experiment.py (Join-Path $runDir 'trace-repeat.json')
 ..\d4x\.venv\Scripts\python.exe -m pytest tests/test_watchdog.py tests/test_watchdog_process.py -q
 ```
 
 The 100 ms timeout is hypothetical. The 5 s observation limit is a test allowance, not a physical response guarantee. Python IPC and process separation on this host cannot establish scheduling bounds, host-failure protection, electrical cutoff, sensor health, physical stopping, or certification. No physical actuator was accessed. TRA-34 hardware acceptance remains open.
-
