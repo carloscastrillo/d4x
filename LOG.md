@@ -1044,3 +1044,7 @@ ADR0053 was published before implementation. In 25 fresh paired evaluation scene
 ## 2026-12-01 — TRA-34 simulated operator rearm
 
 ADR0051 was published as `5c71467` before implementation. A deterministic supervisor separates trusted operator rearm from policy commands and requires a separately supplied fresh same-session heartbeat; queued, stale, duplicate, wrong-provenance and old-session commands cannot become new output. Two Python-network-denied logical replays matched SHA-256 `b6877cd1820b901a306e4b055c5fb77b18d017a31f5b4e21e06d780628a4b903`; 7 focused tests, changed-file Ruff and configured mypy passed. See `experiments/session-34-operator-rearm/RESULTS.md`. This is not IPC authentication, a host-process demonstration or physical safety validation; TRA-34 remains open.
+
+## 2026-12-01 — TRA-63 two-tick exploration burst
+
+ADR0052 was published at c8aa4a7 before implementation or data. The gate failed in both curricula: 4/5 active seeds and 100%/98% coverage, but 41/76 calibrated contact steps (zero controls also 41/76). Matched-sigma full coverage was 78%/73%. Two full independent socket/DNS-denied runs matched 16 hashes; focused tests 11 passed, Ruff and mypy passed. See `experiments/session-34-exploration-burst/RESULTS.md` for controls, provenance and limits. TRA-63 remains open; no retuning or physical safety inference.
