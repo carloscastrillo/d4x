@@ -1082,3 +1082,10 @@ differed from Windows, while per-arm and per-seed summaries matched. The
 original cross-platform digest check remains failed. Evidence and limits are in
 `docs/privacy-offline.md`; TRA-35 remains open for target deployment checks.
 
+## 2026-12-02 — TRA-63 preventive advance
+
+ADR 0056 was published at `832228b19cd737b8f0b8168616b173e409566158`; source/tests frozen and published at `5c9ca9c3e0ce3c1dabc3a86c62e7cff1a9e3b33d` before nominal outcomes. Across 800 paired episodes, contact episodes fell 64 to 13 (79.6875%); stable success rose 291/790 to 297/790, with 60 intervened episodes and 448 forward-abstention ticks. No supervisor, zero or hold-motion violations; the fixed gate passes. Two Python-network-denied replays matched seven artifact hashes, five model hashes matched session 08, focused tests 13 passed, Ruff and mypy passed. See `experiments/session-36-preventive-advance/RESULTS.md` for matched counts, failed development test and limitations. This is ideal-ray simulation, not physical safety evidence; 13 guarded episodes still contacted.
+
+## 2026-12-02 — TRA-46 contact-ray coverage
+
+ADR 0057 published at `0e77f2668bd579b39e7b56f0f6632bc6bda6b2b5`; source frozen at `3d3ed23214379d8b7435f2cb1d719efd078124d7`. On 20 held-out scenes, both three and nine ideal rays detected 40/40 first-contact intervals; gain 0 pp, so the +10 pp gate failed. False interventions were 149/3001 and 150/3001, both under the common 5% cap; 0/0/20 scene wins/losses/ties. Two Python-network-denied replays matched all four hashes. Three focused tests, Ruff and mypy passed. Complete compact records, thresholds, hashes and limits: `experiments/session-36-contact-rays/RESULTS.md`. This fixed simulated trajectory study establishes no physical safety or active avoidance; TRA-46 remains open.
