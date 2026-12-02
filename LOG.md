@@ -1101,3 +1101,13 @@ ADR 0061 was preregistered as `a3e4a3049bb67e181131e28be7ee8de45beee8b7`. All 13
 ## 2026-12-03 — TRA-63 guarded burst learning
 
 ADR0060 published at `613318bde8c7f4cd1fa808f07f58cbad89958c24` and source frozen at `7e0bfe8c748c1582a5bb56bd0fa15efa9d33177c` before held-out evaluation. The gate failed: stable contact-free success 194/785 control versus 196/785 burst (+0.2548 pp; required +5 pp), 2/5 seed wins. Both arms trained 4,000 attempts of 40 ticks; 130 training contact episodes each but 563 versus 574 contact ticks. Both evaluation arms had 14 contact episodes and no zero, stop or hold-motion violations. Two offline-denied replays matched 23 canonical hashes; 9 focused tests, Ruff and mypy passed. See `experiments/session-37-guarded-burst-learning/RESULTS.md` for exact definitions, execution and limitations. TRA-63 remains open; no physical safety claim.
+
+## 2026-12-03 — TRA-35 durable supervised replay
+
+Published ADR 0063 at `940762b` before outcomes. Added a reusable command for
+the exact archived pipeline and Linux digest overlay. Two full blocked-namespace
+replays matched all 12 prior Linux hashes and recorded zero network syscalls;
+the separate local connection control returned `ENETUNREACH`. Raw traces and
+outputs persist in an ignored Windows directory. An initial setup failure and
+the unchanged Windows digest failure are documented in `docs/privacy-offline.md`.
+TRA-35 remains open pending target OS and physical radio checks.

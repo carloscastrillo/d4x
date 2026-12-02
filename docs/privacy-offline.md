@@ -90,6 +90,37 @@ were lost when WSL stopped; the compact evidence above is retained. Target OS
 traffic, storage controls and physical radio inspection remain outstanding.
 TRA-35 remains open.
 
+## Durable repeat command — 2026-12-03
+
+[ADR 0063](adr/0063-tra35-replay-command.md) was published as
+`940762b86f91ee082a9c77cd07c50f7457f94167` before this repeat. In Ubuntu
+WSL, prepare the same locked 3.12.10 environment and strace as described below;
+then run this command while those tools are available. The destination must
+not exist and should be a local ignored Windows directory that can retain the
+synthetic outputs and raw traces:
+
+```bash
+bash experiments/tra35-offline-replay.sh "$PYTHON" "$STRACE" "$NEW_OUTPUT_DIR"
+```
+
+The command archives exact scientific commit `25f5d32`, checks the lock and
+15 installed versions, and modifies only the ten documented Linux expected
+digests in its temporary archive. The default Windows manifest and original
+guard are intact. It verifies isolation and the separate failed local connect,
+then traces two full direct `run()` calls. It compares all 12 output hashes and
+rejects any non-exit trace record. Preparation may use network; the command
+itself does not download packages. A failed run leaves its destination intact
+for inspection; choose another absent destination for a repeat.
+
+Both runs completed with all 12 hashes matching each other and the Linux table
+above; each trace contains 16 successful exits and zero network syscall records.
+The positive control recorded `ENETUNREACH`. The earlier Windows hash failure
+remains; these repeats do not establish radio state, other OS activity or target
+deployment isolation. Raw traces, two hash manifests and all outputs were
+retained locally under ignored `experiments/runs/tra35-durable-20261203-3`.
+The first setup attempt stopped before measurement because resolving a Python
+symlink escaped the virtual environment; the command now preserves that path.
+
 TRA-35 / E00-05. Technical policy and source audit, 2026-11-26.
 This defines the deployment contract; it does not certify this development
 computer or a physical robot as disconnected. The original acceptance criteria
