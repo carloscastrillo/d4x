@@ -1061,6 +1061,27 @@ ADR 0055 was published as 8e2535b before implementation; source/tests frozen as 
 
 A deterministic known-scene regression applies supervisor output to GroundEnv across emitter loss, changed-payload duplicate, stale command after rearm and old-session command after restart. Held output continues only until its original lease expires; rejected orders do not extend it, and motion resumes only after trusted rearm and a fresh current-session command. Focused tests: 11 passed. This is a simulated contract regression, not physical safety validation; no nominal scenarios were rerun.
 
+## 2026-12-02 — TRA-35 supervised offline trace attempt
+
+Published ADR 0058 before measurement. Two isolated Linux attempts stopped on
+the existing first model hash guard; no nominal evaluation was executed. The
+positive control observed `ENETUNREACH` and the partial process-tree traces had
+zero network syscalls. The first model differed numerically from the verified
+Windows artifact; hashes, comparison and limits are in `docs/privacy-offline.md`.
+No complete audit or deployment acceptance is claimed. Next: decide a separately
+preregistered recovery without changing this negative result or the old gate.
+
+## 2026-12-02 — TRA-35 Linux-native supervised replay
+
+Published ADR 0059 as 50ec0cd before evaluation. Independently generated and
+froze ten Linux model hashes, then ran the unchanged full pipeline twice with
+those temporary expected hashes under kernel network tracing. Both completed,
+with 12/12 files identical between runs and zero network syscalls per process
+tree; a separate blocked connection control was observed. All twelve hashes
+differed from Windows, while per-arm and per-seed summaries matched. The
+original cross-platform digest check remains failed. Evidence and limits are in
+`docs/privacy-offline.md`; TRA-35 remains open for target deployment checks.
+
 ## 2026-12-02 — TRA-63 preventive advance
 
 ADR 0056 was published at `832228b19cd737b8f0b8168616b173e409566158`; source/tests frozen and published at `5c9ca9c3e0ce3c1dabc3a86c62e7cff1a9e3b33d` before nominal outcomes. Across 800 paired episodes, contact episodes fell 64 to 13 (79.6875%); stable success rose 291/790 to 297/790, with 60 intervened episodes and 448 forward-abstention ticks. No supervisor, zero or hold-motion violations; the fixed gate passes. Two Python-network-denied replays matched seven artifact hashes, five model hashes matched session 08, focused tests 13 passed, Ruff and mypy passed. See `experiments/session-36-preventive-advance/RESULTS.md` for matched counts, failed development test and limitations. This is ideal-ray simulation, not physical safety evidence; 13 guarded episodes still contacted.

@@ -1,5 +1,95 @@
 # Privacy and disconnected operation — policy v1
 
+## Supervised pipeline trace attempt — 2026-12-02
+
+The [TRA-35 preregistration](adr/0058-tra35-supervised-offline.md) was
+published as `ac033a47e8801176c46037467735e89c594a0bc6` before execution.
+Using the archived source `25f5d32e8941572ef6acce2e9cc224d236391360`,
+CPython 3.12.10 and frozen dependencies, two attempts stopped at the first
+regenerated model's existing hash check; no evaluation scenes ran. The isolated
+namespace had only loopback DOWN and no IPv4 or IPv6 routes. A separate local
+control produced a traced `connect` failure `ENETUNREACH`. Each partial process
+tree trace contained zero network syscalls and 16 exit records. This is not a
+complete pipeline audit.
+
+Both Linux attempts produced `model-progress-11.json` SHA-256
+`21a8c6e9936b1b7c883a48f1d623c8e93f594ee1804b50e2ab5400e74b528503`;
+the verified historical model is
+`79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50`.
+Both have 800 examples and identical field structure. Of 1,600 parameter
+values, 23 differ, maximum absolute difference 2.220446049250313e-16; of
+4,800 range values, 71 differ, maximum 1.887379141862766e-15. The difference
+is numerical, not solely serialization; its precise cause was not established.
+The original stop gate was not relaxed. At this stage full two-run evidence,
+target OS traffic and physical radio inspection remained outstanding.
+
+## Linux-native supervised replay — 2026-12-02
+
+[ADR 0059](adr/0059-tra35-linux-native-digests.md) was published as
+`50ec0cd8462f4e00a589359a511691f738f28967` before full evaluations. A separate
+recovery generated ten Linux model digests without evaluation and fixed them
+before either full replay. In the temporary archived source only, the expected
+manifest was overlaid with those ten values; a structural comparison confirmed
+that exactly those ten digest entries changed and nothing else. The unchanged
+`run(Path(target))` regenerated and checked all ten models in each run, then
+evaluated all five arms over the already-spent scenes and wrote twelve files.
+No production code, tracked inputs or historical evidence were changed.
+
+The environment used the frozen lock SHA-256
+`3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38`,
+CPython 3.12.10, Gymnasium 1.4.0, NumPy 2.5.5 and strace 6.19. The namespace
+had only loopback DOWN and no IPv4 or IPv6 routes; the separate local control
+observed `connect` returning `ENETUNREACH`. Two fresh runs took 24.31 and
+23.11 seconds. Each complete Python process-tree trace had zero network syscall
+records and 16 exit records. The twelve files were byte-identical across Linux
+runs, but all twelve differed from the historical Windows hashes in
+[session 35 verification](../experiments/session-35-supervised-reaching/verification.json).
+The original Windows-digest gate therefore remains failed. The per-arm and
+per-seed summaries, mean rates, five wins and reference gate result were equal
+to the historical report; the report's model hashes differed. The rates were
+untrained 89/775, random 94/775, heuristic 20/775, progress 235/775 and uniform
+241/775; each arm excluded 25 initially achieved cases.
+
+For reproduction, follow the private WSL preparation and namespace checks in
+the kernel trace section below, substituting source `25f5d32` and keeping the
+original manifest outside the measured process. Before either replay, call
+`load_protocol` on `experiments/reaching.toml` and the session-06 goals; for
+each original seed and each of `progress` and `uniform`, call
+`train(protocol, goals, seed, name, io.StringIO())`, then write
+`memory.export()` with `d4x.experiment.write_json`. Hash these ten files and
+overlay only their `artifacts_sha256` values in a temporary copy of the
+session-08 manifest. Compare the original and overlaid JSON structures after
+restoring those values, and require equality and exactly ten changed keys.
+Run the measured subprocess from the archived source under `strace -f -e
+trace=network` using `python -c 'from pathlib import Path; import sys; from
+d4x.supervised_reaching import run; run(Path(sys.argv[1]))' NEW_PATH` twice.
+Do not invoke the module CLI, which patches Python sockets. Count trace lines
+other than `+++ exited with ... +++` as network records; inspect any such line
+and compare every output hash against the table and historical verification.
+
+Linux SHA-256 values, also the independently frozen model pins:
+
+| Artifact | SHA-256 |
+|---|---|
+| episodes.json | `e9f7a98e8b91cf9ec2c55da818720408435ef4460bdd51e1b9fa4e1e445c9003` |
+| model-progress-11.json | `21a8c6e9936b1b7c883a48f1d623c8e93f594ee1804b50e2ab5400e74b528503` |
+| model-progress-22.json | `d4a0cfec0f920557eb743be2cca654f610247e61240f24e98e0cde6b1f905b24` |
+| model-progress-33.json | `8f3d03af03a1c3a5ad9d9c76b15705ff1ee2b39e028ede517c598201860d88d8` |
+| model-progress-44.json | `e790ca7bc54e74ae4e2ca397f1a9c66640e04beb7c4f984775a6716fda93f4f7` |
+| model-progress-55.json | `23fc27bd019b854ba1ca5cbe22d38aed7ee97b3dc20f1d256f10d65c58466484` |
+| model-uniform-11.json | `8872fa0c6bcfa82ca4ebc72f8eead90e97e255abf30b8f2decccbc4cd2bc0ede` |
+| model-uniform-22.json | `4637076df02b9475ff0a59ba1c554e58341c5e885fe1f9fb5c2f859523157108` |
+| model-uniform-33.json | `6a57ee93a24f0a0d5919710cbe3fb3e59c434640e5ef69d3f9860c590c1b755a` |
+| model-uniform-44.json | `6432f072e7abc5e89329a2c7fe5706eceb11c04f7f5d4a4924ea954edb4e186a` |
+| model-uniform-55.json | `6323eed4cf1ec96002b25a5bb01cd50cc7e90816684007064f6e6fe903d12e70` |
+| report.json | `c8719085187fc01fce2c441f879fae07c0f69b8667d0a98322312eb3ec73e825` |
+
+This observes only the exercised Linux process trees, not other OS processes,
+external packet traffic or physical radios. The temporary raw traces and outputs
+were lost when WSL stopped; the compact evidence above is retained. Target OS
+traffic, storage controls and physical radio inspection remain outstanding.
+TRA-35 remains open.
+
 TRA-35 / E00-05. Technical policy and source audit, 2026-11-26.
 This defines the deployment contract; it does not certify this development
 computer or a physical robot as disconnected. The original acceptance criteria
