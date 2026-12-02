@@ -1,0 +1,32 @@
+{
+  "adr_commit": "832228b19cd737b8f0b8168616b173e409566158",
+  "canonical_sha256": {
+    "episodes.json": "d4beccaac99229f0c516fd1d6894c4e044aa6e18a16dcd1e2733915c22805c21",
+    "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
+    "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
+    "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
+    "model-progress-44.json": "69e0ac0507ee2f186307589f99fa4e6991b85734042c95ee6a4af55c27814fe2",
+    "model-progress-55.json": "48ba7d5c09d3be2f1077edbfaa6216376370656d275455c3efb9557f06a5c6a9",
+    "report.json": "d2c1d95617572b59a674804f9812435871e496f044efd8e555eef5ef7cb098c2"
+  },
+  "equal": true,
+  "implementation_commit": "5c9ca9c3e0ce3c1dabc3a86c62e7cff1a9e3b33d",
+  "network": "Python socket creation, connect, connect_ex and getaddrinfo denied in entry point",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "runs": [
+    "experiments\\runs\\session36-preventive-1",
+    "experiments\\runs\\session36-preventive-2"
+  ],
+  "source_sha256": {
+    "d4x/operator_rearm.py": "355b89fd8a35123e3efa4e458c9470567324bede4bfd4dfeaf3a396ead9f874b",
+    "d4x/preventive_advance.py": "a1c576f82bdec3a90cc86fb808614d901a60a0ebd441268ec1f2259be1522829",
+    "d4x/reaching.py": "bdc95ab529a7e79f63ebabfc21267fbfab02f7bcf925214f0aabeaf2fda9b468",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "d4x/supervised_reaching.py": "5aaaf5717c8b000e96a087813ea2e435790e4d3000e7c9233095d1389bf9e9f6",
+    "docs/adr/0056-tra63-preventive-advance.md": "0945291307f511c497c9f29239a9bdfdc66567d9c321dc6bb0ba450d86ad65bd",
+    "experiments/reaching.toml": "481f53d46f75abc55a35db303f9a9539b3d75868e21156e97ef1f06d3f62eb1c",
+    "experiments/session-06-goals/goals.json": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+    "experiments/session-08-reaching/manifest.json": "fcff41f9c7f3c555e446d855b20984ac737b5bd06dd40ec15dd241514c72ec64"
+  }
+}
