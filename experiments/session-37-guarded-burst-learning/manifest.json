@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "episodes.json": "e80e7927c493e59a0265181174f28ebc69e36d049e518174da7f4c0a888982ac",
+    "model-burst-11.json": "ec98e1f89f3c6193068c54eae1f59af8ebb51fe0ad27e4eae120e0325e3c56fa",
+    "model-burst-22.json": "83d18832c6320634804139b0bdbc87bec9d0dfee50b7a1217efc0ae6165af77a",
+    "model-burst-33.json": "2547ac49082b61e0f7404c65dfc6e21aa07ede7ec2432f1b82cdd955b1dde61e",
+    "model-burst-44.json": "d4b7448f11ccd1c45d0772d7f9cb3a67ccb967c51cfd0a31b113a9252b1063a2",
+    "model-burst-55.json": "0905067bc8e5f6f6cd7c746a9327f40bdd33b52526e4cd122b03073b34dc9a1e",
+    "model-control-11.json": "7ad46454065b08d942c6a8b319198fae53daeb1ff7e79ccb7bacaacbcb849bf7",
+    "model-control-22.json": "cd448ece467e3838db3efdee841a4e955df6c5a793f887b2e59da0fcc6471b83",
+    "model-control-33.json": "98f038b62fe709277e83aa5565bf1bb404b2963bfafa71a79a380d0b58b9576d",
+    "model-control-44.json": "3c23c03c7c1a8cf05dbe53b8a78d086d5f43843afdb128dac5957ac02beeb772",
+    "model-control-55.json": "0905067bc8e5f6f6cd7c746a9327f40bdd33b52526e4cd122b03073b34dc9a1e",
+    "report.json": "94833c54f8655cc950fc95b3dec164667b185ce71050ac0fc62052dd6bdac088",
+    "training-burst-11.json": "5e4072f80f3b466129e14178864d7082147f7a19b4cba1d046eb4811ea74eef5",
+    "training-burst-22.json": "a8c65a4a9ea086cdc826d5f16e2c370da92eb91fef8f26a4085087ec20956402",
+    "training-burst-33.json": "03acfc5f941fd2f3f48002aa2d168e379b71151f9394da0d82c8d9b92edd6dde",
+    "training-burst-44.json": "805408d16f45a084dab416b72414f8a65ba3a60f9c297721027337f927826b20",
+    "training-burst-55.json": "4592f230dc4af9549fb676b69238edd796bbe840c63465a8cfa9318034a649b5",
+    "training-control-11.json": "35abfea1e581b8e574d758bce913a357a9637b2d69e48856dd67f2f8561455b6",
+    "training-control-22.json": "3c00472d7ab9e711ade638227ec8d51ca2cfe706f8189ae13603b34ab1e45e0e",
+    "training-control-33.json": "9f8b738ed25f046474d6373b936493c09c2f175c760fadb8bf0a3f0b8f7efa04",
+    "training-control-44.json": "394e984390fdc56561a6fe81c058a09a9ee9d96b336d9d5e61b2af4956dfaaa0",
+    "training-control-55.json": "4592f230dc4af9549fb676b69238edd796bbe840c63465a8cfa9318034a649b5"
+  },
+  "head": "7e0bfe8c748c1582a5bb56bd0fa15efa9d33177c",
+  "runtime": {
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "sources_lf_sha256": {
+    "d4x/experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "d4x/guarded_burst_learning.py": "50c52e045a8e0bfaf964ea8a8b8a6d89b3cfde53e0bff4bce337a40b42c1d9d1",
+    "d4x/operator_rearm.py": "355b89fd8a35123e3efa4e458c9470567324bede4bfd4dfeaf3a396ead9f874b",
+    "d4x/preventive_advance.py": "b65529de2d583143333ca25babb79635d93337a4533a7464339c31520cbf307c",
+    "d4x/reaching.py": "bdc95ab529a7e79f63ebabfc21267fbfab02f7bcf925214f0aabeaf2fda9b468",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "d4x/supervised_reaching.py": "606915634b08c6e44ca804a56d9406b78d142e66aa0d81e5afb016f204554b82",
+    "docs/adr/0060-tra63-guarded-burst-learning.md": "aac16db17738665dd81cf46837abdd52117832ab5d67ead7c7c0a237734c7c5e",
+    "experiments/reaching.toml": "481f53d46f75abc55a35db303f9a9539b3d75868e21156e97ef1f06d3f62eb1c",
+    "experiments/session-06-goals/goals.json": "ac69bca234a69a3ac363773de6bc3985c4e69521ecb9ae70d090836cbbfd4852",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  }
+}
