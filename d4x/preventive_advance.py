@@ -51,7 +51,10 @@ def guard_observation(observation: object, action: Action, now_s: object) -> Act
         assert isinstance(now_s, (int, float))
         if observation.time_s <= now_s <= observation.time_s + 0.1:
             return guard(observation, action)
-    return guard(Observation(0, (0, 0, 0), 1), action)
+    if action[0] + action[1] > 0:
+        turn = (action[0] - action[1]) / 2
+        return (turn, -turn)
+    return action
 
 
 def run(output: Path) -> dict[str, Any]:

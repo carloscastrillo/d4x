@@ -14,7 +14,7 @@ from d4x.experiment import write_json
 from d4x.operator_rearm import ZERO, Command, Supervisor
 from d4x.policies import RandomPolicy, heuristic
 from d4x.reaching import InverseMemory, error, load_protocol, train
-from d4x.sim import Action, Config, GroundEnv, Observation
+from d4x.sim import Action, Config, GroundEnv, Observation, Step
 
 
 class Route:
@@ -40,6 +40,7 @@ def attempt(
     policy: Callable[[Observation], Action],
     *,
     guard: Callable[[Observation, Action], Action] | None = None,
+    on_step: Callable[[int, Step], None] | None = None,
 ) -> dict[str, Any]:
     env = GroundEnv(Config(dt_s=0.05, max_steps=44))
     observation = env.reset(seed=scene)
@@ -77,6 +78,8 @@ def attempt(
         unexpected_stop |= route.supervisor.watchdog.latched
         zero_failed |= reached and applied != ZERO
         step = env.step(applied)
+        if on_step is not None:
+            on_step(tick, step)
         observation = step.observation
         contacts += int(step.collision)
         energy += step.energy_used_j

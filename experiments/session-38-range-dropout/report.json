@@ -1,0 +1,185 @@
+{
+  "arms": {
+    "absent": {
+      "contact_episode_direction": {
+        "forward": 0,
+        "reverse": 7,
+        "zero": 0
+      },
+      "contact_episodes": 7,
+      "contact_forward": 0,
+      "contact_reverse": 61,
+      "contact_zero": 0,
+      "eligible": 795,
+      "episodes": 800,
+      "gate": false,
+      "held_stale": 0,
+      "held_valid": 0,
+      "hold_motion": 0,
+      "interventions": 5873,
+      "invalid_positive": 0,
+      "matched": {
+        "contacts_False_False": 793,
+        "contacts_False_True": 0,
+        "contacts_True_False": 0,
+        "contacts_True_True": 7,
+        "success_False_False": 395,
+        "success_False_True": 18,
+        "success_True_False": 118,
+        "success_True_True": 269
+      },
+      "missing": 9186,
+      "per_seed": {
+        "11": {
+          "contact_episodes": 3,
+          "eligible": 159,
+          "success": 51
+        },
+        "22": {
+          "contact_episodes": 0,
+          "eligible": 159,
+          "success": 55
+        },
+        "33": {
+          "contact_episodes": 3,
+          "eligible": 159,
+          "success": 66
+        },
+        "44": {
+          "contact_episodes": 0,
+          "eligible": 159,
+          "success": 53
+        },
+        "55": {
+          "contact_episodes": 1,
+          "eligible": 159,
+          "success": 62
+        }
+      },
+      "success": 287,
+      "success_loss_pp": 12.57861635220126,
+      "unexpected_stop": 0,
+      "window": 9186,
+      "zero_failed": 0
+    },
+    "clean": {
+      "contact_episode_direction": {
+        "forward": 0,
+        "reverse": 7,
+        "zero": 0
+      },
+      "contact_episodes": 7,
+      "contact_forward": 0,
+      "contact_reverse": 61,
+      "contact_zero": 0,
+      "eligible": 795,
+      "episodes": 800,
+      "held_stale": 0,
+      "held_valid": 0,
+      "hold_motion": 0,
+      "interventions": 416,
+      "invalid_positive": 0,
+      "missing": 0,
+      "per_seed": {
+        "11": {
+          "contact_episodes": 3,
+          "eligible": 159,
+          "success": 70
+        },
+        "22": {
+          "contact_episodes": 0,
+          "eligible": 159,
+          "success": 65
+        },
+        "33": {
+          "contact_episodes": 3,
+          "eligible": 159,
+          "success": 93
+        },
+        "44": {
+          "contact_episodes": 0,
+          "eligible": 159,
+          "success": 78
+        },
+        "55": {
+          "contact_episodes": 1,
+          "eligible": 159,
+          "success": 81
+        }
+      },
+      "success": 387,
+      "unexpected_stop": 0,
+      "window": 0,
+      "zero_failed": 0
+    },
+    "held": {
+      "contact_episode_direction": {
+        "forward": 0,
+        "reverse": 7,
+        "zero": 0
+      },
+      "contact_episodes": 7,
+      "contact_forward": 0,
+      "contact_reverse": 61,
+      "contact_zero": 0,
+      "eligible": 795,
+      "episodes": 800,
+      "gate": false,
+      "held_stale": 6076,
+      "held_valid": 3078,
+      "hold_motion": 0,
+      "interventions": 3906,
+      "invalid_positive": 0,
+      "matched": {
+        "contacts_False_False": 793,
+        "contacts_False_True": 0,
+        "contacts_True_False": 0,
+        "contacts_True_True": 7,
+        "success_False_False": 398,
+        "success_False_True": 15,
+        "success_True_False": 68,
+        "success_True_True": 319
+      },
+      "missing": 0,
+      "per_seed": {
+        "11": {
+          "contact_episodes": 3,
+          "eligible": 159,
+          "success": 60
+        },
+        "22": {
+          "contact_episodes": 0,
+          "eligible": 159,
+          "success": 62
+        },
+        "33": {
+          "contact_episodes": 3,
+          "eligible": 159,
+          "success": 80
+        },
+        "44": {
+          "contact_episodes": 0,
+          "eligible": 159,
+          "success": 63
+        },
+        "55": {
+          "contact_episodes": 1,
+          "eligible": 159,
+          "success": 69
+        }
+      },
+      "success": 334,
+      "success_loss_pp": 6.666666666666665,
+      "unexpected_stop": 0,
+      "window": 9154,
+      "zero_failed": 0
+    }
+  },
+  "model_hashes": {
+    "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
+    "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
+    "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
+    "model-progress-44.json": "69e0ac0507ee2f186307589f99fa4e6991b85734042c95ee6a4af55c27814fe2",
+    "model-progress-55.json": "48ba7d5c09d3be2f1077edbfaa6216376370656d275455c3efb9557f06a5c6a9"
+  }
+}
