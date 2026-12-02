@@ -35,7 +35,11 @@ class Route:
 
 
 def attempt(
-    scene: int, goal: list[float], policy: Callable[[Observation], Action]
+    scene: int,
+    goal: list[float],
+    policy: Callable[[Observation], Action],
+    *,
+    guard: Callable[[Observation, Action], Action] | None = None,
 ) -> dict[str, Any]:
     env = GroundEnv(Config(dt_s=0.05, max_steps=44))
     observation = env.reset(seed=scene)
@@ -51,6 +55,7 @@ def attempt(
     unexpected_stop = False
     hold_ticks = 0
     action = ZERO
+    interventions = 0
     final_error = initial
     for tick in range(44):
         if tick % 2 == 0:
@@ -66,7 +71,9 @@ def attempt(
                 action = policy(observation)
         if reached and hold_ticks == 4:
             break
-        applied = route.tick(1 + 50 * tick, action)
+        proposal = guard(observation, action) if guard is not None else action
+        interventions += proposal != action
+        applied = route.tick(1 + 50 * tick, proposal)
         unexpected_stop |= route.supervisor.watchdog.latched
         zero_failed |= reached and applied != ZERO
         step = env.step(applied)
@@ -81,7 +88,7 @@ def attempt(
             break
     final_error = error([v / env.config.range_m for v in observation.ranges_m], goal)
     departed |= reached and final_error > 0.1
-    return {
+    result = {
         "initially_achieved": initial <= 0.1,
         "success": bool(
             initial > 0.1
@@ -106,6 +113,9 @@ def attempt(
         "unexpected_stop": unexpected_stop,
         "ticks": env.steps,
     }
+    if guard is not None:
+        result["interventions"] = interventions
+    return result
 
 
 def run(output: Path) -> dict[str, Any]:
