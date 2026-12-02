@@ -1056,3 +1056,7 @@ Preregistered ADR 0054 at 2746ce8a8536b6e462b1cab9920490e0e96d608a before implem
 ## 2026-12-02 — TRA-34 supervised sensory reaching
 
 ADR 0055 was published as 8e2535b before implementation; source/tests frozen as 14697ea before the independent block. The simulated reference gate passed: progress 30.323%, untrained 11.484%, random 12.129%, heuristic 2.581%, with 5/5 seed wins versus untrained; uniform 31.097% is descriptive. All ten regenerated memory hashes match session 08; two offline-denied runs matched all 12 artifacts. Development gate and 10 focused tests passed, Ruff and mypy passed. Contact episodes were 61/800 for progress; see `experiments/session-35-supervised-reaching/RESULTS.md` for all arms, denominators, hashes and limits. Logical timing and trusted-input simulation do not establish physical safety; TRA-34 remains open.
+
+## 2026-12-02 — TRA-34 integrated queued-order regression
+
+A deterministic known-scene regression applies supervisor output to GroundEnv across emitter loss, changed-payload duplicate, stale command after rearm and old-session command after restart. Held output continues only until its original lease expires; rejected orders do not extend it, and motion resumes only after trusted rearm and a fresh current-session command. Focused tests: 11 passed. This is a simulated contract regression, not physical safety validation; no nominal scenarios were rerun.
