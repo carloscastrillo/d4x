@@ -1,0 +1,17 @@
+{
+  "artifacts_sha256": {
+    "calibration.json": "6f1dc0643754960acd9e7beecfa059faf8068abe831bd04be489efc8a6b8fbfb",
+    "heldout.json": "0d0dbf094eb77ca2402c8f0a6eee8bc684a2d1cac831c74d8f022ecd420512a7",
+    "report.json": "8b472626c2236e9ee145f95a60b45a4d4d50193a81e590d5458eb68e1807d566"
+  },
+  "inputs_sha256_lf": {
+    "d4x/contact_rays.py": "fb284aa332bc8e3c58f098e9238d36f183cc260116d643502096a8825311248c",
+    "d4x/experiment.py": "961cc2d1a3800e6476cd81776a71c623523dd66d148998a3c64bff28e02edd30",
+    "d4x/sim.py": "54b9b30f3fec9585cd58f8e611626d57dd2b20535db01fe2d604f2c2de103eeb",
+    "d4x/vision.py": "0ab0d9c0eae31b9a1caf245cabd43f34931d75f8c4860889807d69ef08b36fe3",
+    "docs/adr/0057-tra46-contact-ray-coverage.md": "b3ab026bc73e2409fcc2dae90bc389dbfd1ff250fcad9b7c6e91e2c69d273b63",
+    "pyproject.toml": "a7054da960023833eeee063d1107eb54062fae0709e940ce3522de1d2c55bbc7",
+    "uv.lock": "3faf7ad1a69fec4908e33c5c28672dbd0461cb2a45540b833181738e8e640d38"
+  },
+  "python_version": "3.12.10"
+}

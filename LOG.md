@@ -1060,3 +1060,7 @@ ADR 0055 was published as 8e2535b before implementation; source/tests frozen as 
 ## 2026-12-02 — TRA-34 integrated queued-order regression
 
 A deterministic known-scene regression applies supervisor output to GroundEnv across emitter loss, changed-payload duplicate, stale command after rearm and old-session command after restart. Held output continues only until its original lease expires; rejected orders do not extend it, and motion resumes only after trusted rearm and a fresh current-session command. Focused tests: 11 passed. This is a simulated contract regression, not physical safety validation; no nominal scenarios were rerun.
+
+## 2026-12-02 — TRA-46 contact-ray coverage
+
+ADR 0057 published at `0e77f2668bd579b39e7b56f0f6632bc6bda6b2b5`; source frozen at `3d3ed23214379d8b7435f2cb1d719efd078124d7`. On 20 held-out scenes, both three and nine ideal rays detected 40/40 first-contact intervals; gain 0 pp, so the +10 pp gate failed. False interventions were 149/3001 and 150/3001, both under the common 5% cap; 0/0/20 scene wins/losses/ties. Two Python-network-denied replays matched all four hashes. Three focused tests, Ruff and mypy passed. Complete compact records, thresholds, hashes and limits: `experiments/session-36-contact-rays/RESULTS.md`. This fixed simulated trajectory study establishes no physical safety or active avoidance; TRA-46 remains open.
