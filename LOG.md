@@ -1052,3 +1052,7 @@ ADR0052 was published at c8aa4a7 before implementation or data. The gate failed 
 ## 2026-12-01 — TRA-61 two-command sequences
 
 Preregistered ADR 0054 at 2746ce8a8536b6e462b1cab9920490e0e96d608a before implementation and outcomes. Two offline-denied canonical replays matched byte-for-byte. The composed arm had mean held-out effect-target error 0.603164 versus 0.569126 repeated, winning 5/20 scenes; selected incidents were 0/120 in each arm. The >=10% and 16/20 gates failed; do not claim sequence learning or physical validation. Evidence, exact commands and limitations: `experiments/session-34-command-sequences/RESULTS.md`. Focused pytest: 6 passed; Ruff and mypy passed. Next: retain negative evidence and keep TRA-61 acceptance open.
+
+## 2026-12-02 — TRA-34 supervised sensory reaching
+
+ADR 0055 was published as 8e2535b before implementation; source/tests frozen as 14697ea before the independent block. The simulated reference gate passed: progress 30.323%, untrained 11.484%, random 12.129%, heuristic 2.581%, with 5/5 seed wins versus untrained; uniform 31.097% is descriptive. All ten regenerated memory hashes match session 08; two offline-denied runs matched all 12 artifacts. Development gate and 10 focused tests passed, Ruff and mypy passed. Contact episodes were 61/800 for progress; see `experiments/session-35-supervised-reaching/RESULTS.md` for all arms, denominators, hashes and limits. Logical timing and trusted-input simulation do not establish physical safety; TRA-34 remains open.
