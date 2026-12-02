@@ -1111,3 +1111,7 @@ the separate local connection control returned `ENETUNREACH`. Raw traces and
 outputs persist in an ignored Windows directory. An initial setup failure and
 the unchanged Windows digest failure are documented in `docs/privacy-offline.md`.
 TRA-35 remains open pending target OS and physical radio checks.
+
+## 2026-12-03 — TRA-34 range dropout robustness
+
+ADR 0064 was published at a0bccfbb0a751baedc2d489619ca0a403c6d564f, source frozen at 2e38c00ad3421fc428a00de4746e09a9b0922c41 before held-out outcomes. Both preregistered gates failed: stable contact-free success clean 387/795, absent 287/795 (12.579 pp loss), held 334/795 (6.667 pp loss), exceeding the 5 pp limit. Seven reverse contact episodes per arm; no invalid-sample positive motion, watchdog or hold violations. Two independent Python-network-denied replays matched seven files; five model hashes matched session 08. Focused 17 tests, Ruff and mypy passed. Details, exposure, compressed episode archive and limitations: experiments/session-38-range-dropout/RESULTS.md. This tests guard input only, not full sensor failure or hardware safety. Next: independently design and preregister any robustness improvement; do not retune on these scenes.
