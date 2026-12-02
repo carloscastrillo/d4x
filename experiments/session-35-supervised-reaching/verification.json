@@ -1,0 +1,20 @@
+{
+  "all_equal": true,
+  "run_1": "experiments\\runs\\session35-nominal-1",
+  "run_2": "experiments\\runs\\session35-nominal-2",
+  "sha256": {
+    "episodes.json": "fd8df488d2ca6ab9a3ef91c86c37bda3413d0d1f84bae54531a7b3653ccb2829",
+    "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
+    "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
+    "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
+    "model-progress-44.json": "69e0ac0507ee2f186307589f99fa4e6991b85734042c95ee6a4af55c27814fe2",
+    "model-progress-55.json": "48ba7d5c09d3be2f1077edbfaa6216376370656d275455c3efb9557f06a5c6a9",
+    "model-uniform-11.json": "cc5c9d8f96762b51aac8c0a86645dfe3b5500d8333aec5ea02a4b243a134a0f0",
+    "model-uniform-22.json": "fb0c0a9864a02b5fa496cd778cb4ca7f99c25b579e34f0b187d741d40f9eb3ab",
+    "model-uniform-33.json": "f0af6dfc0162abef68283160556ad8d0b5f4cb13b9a107c34a33104fc0461004",
+    "model-uniform-44.json": "209d11a0ffdb4a719cb3406554ef43d73d8f1a9b346c06cb992a5aefc9f676f9",
+    "model-uniform-55.json": "bbae6c7a152ec38a950494af19ae6a1897cdbfa74ecb6236b6a049cc58db1f72",
+    "report.json": "29da7ba79d5464cbc450c01fa9b90ad3d4edcf53901627343433f65f92bb2031"
+  },
+  "source_commit": "14697ea6bc827333a89ffc2b91f3b897b4c3334c"
+}
