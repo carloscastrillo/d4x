@@ -3,11 +3,14 @@
 import argparse
 import hashlib
 import json
+import platform
 import random
 import socket
 import subprocess
 from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 from d4x.experiment import write_json
 from d4x.preventive_advance import guard
@@ -185,7 +188,7 @@ def run(output: Path) -> dict[str, Any]:
     write_json(output / "report.json", report)
     files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(output.iterdir())}
     sources = {
-        str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+        p.as_posix(): hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         for p in (
             Path("d4x/guarded_burst_learning.py"),
             Path("d4x/preventive_advance.py"),
@@ -193,10 +196,27 @@ def run(output: Path) -> dict[str, Any]:
             Path("d4x/reaching.py"),
             Path("d4x/sim.py"),
             Path("d4x/operator_rearm.py"),
+            Path("d4x/experiment.py"),
+            Path("experiments/reaching.toml"),
+            Path("experiments/session-06-goals/goals.json"),
+            Path("uv.lock"),
+            Path("docs/adr/0060-tra63-guarded-burst-learning.md"),
         )
     }
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    write_json(output / "manifest.json", {"head": head, "sources": sources, "artifacts": files})
+    write_json(
+        output / "manifest.json",
+        {
+            "head": head,
+            "sources_lf_sha256": sources,
+            "artifacts": files,
+            "runtime": {
+                "python": platform.python_version(),
+                "numpy": np.__version__,
+                "platform": platform.platform(),
+            },
+        },
+    )
     return report
 
 
