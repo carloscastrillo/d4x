@@ -1,5 +1,28 @@
 # Privacy and disconnected operation — policy v1
 
+## Supervised pipeline trace attempt — 2026-12-02
+
+The [TRA-35 preregistration](adr/0058-tra35-supervised-offline.md) was
+published as `ac033a47e8801176c46037467735e89c594a0bc6` before execution.
+Using the archived source `25f5d32e8941572ef6acce2e9cc224d236391360`,
+CPython 3.12.10 and frozen dependencies, two attempts stopped at the first
+regenerated model's existing hash check; no evaluation scenes ran. The isolated
+namespace had only loopback DOWN and no IPv4 or IPv6 routes. A separate local
+control produced a traced `connect` failure `ENETUNREACH`. Each partial process
+tree trace contained zero network syscalls and 16 exit records. This is not a
+complete pipeline audit.
+
+Both Linux attempts produced `model-progress-11.json` SHA-256
+`21a8c6e9936b1b7c883a48f1d623c8e93f594ee1804b50e2ab5400e74b528503`;
+the verified historical model is
+`79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50`.
+Both have 800 examples and identical field structure. Of 1,600 parameter
+values, 23 differ, maximum absolute difference 2.220446049250313e-16; of
+4,800 range values, 71 differ, maximum 1.887379141862766e-15. The difference
+is numerical, not solely serialization; its precise cause was not established.
+The original stop gate was not relaxed. Full two-run evidence, target OS traffic
+and physical radio inspection remain outstanding; TRA-35 remains open.
+
 TRA-35 / E00-05. Technical policy and source audit, 2026-11-26.
 This defines the deployment contract; it does not certify this development
 computer or a physical robot as disconnected. The original acceptance criteria

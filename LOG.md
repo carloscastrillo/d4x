@@ -1060,3 +1060,14 @@ ADR 0055 was published as 8e2535b before implementation; source/tests frozen as 
 ## 2026-12-02 — TRA-34 integrated queued-order regression
 
 A deterministic known-scene regression applies supervisor output to GroundEnv across emitter loss, changed-payload duplicate, stale command after rearm and old-session command after restart. Held output continues only until its original lease expires; rejected orders do not extend it, and motion resumes only after trusted rearm and a fresh current-session command. Focused tests: 11 passed. This is a simulated contract regression, not physical safety validation; no nominal scenarios were rerun.
+
+## 2026-12-02 — TRA-35 supervised offline trace attempt
+
+Published ADR 0058 before measurement. Two isolated Linux attempts stopped on
+the existing first model hash guard; no nominal evaluation was executed. The
+positive control observed `ENETUNREACH` and the partial process-tree traces had
+zero network syscalls. The first model differed numerically from the verified
+Windows artifact; hashes, comparison and limits are in `docs/privacy-offline.md`.
+No complete audit or deployment acceptance is claimed. Next: decide a separately
+preregistered recovery without changing this negative result or the old gate.
+
