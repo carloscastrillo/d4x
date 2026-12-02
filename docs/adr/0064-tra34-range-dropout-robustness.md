@@ -15,3 +15,7 @@ Publish this registration before development. Deterministic known-scene tests mu
 ## Alternatives and limitations
 
 A whole-system perception failure would change the policy and goal evaluator, which this bounded guard integration does not test. These fixed fault windows and ideal simulated rays cannot establish physical safety, real-time guarantees or fault prevalence. Reverse and rotation remain permitted and contacts are classified from applied center motion.
+
+## Preregistered development amendment
+
+Before nominal outcomes, a known action (0.9, 0.3) showed the invalid-sample guard's independent wheel subtractions could leave a positive 5.55e-17 wheel sum. The invalid-only path will instead compute one half-differential and return (turn, -turn), making cancellation exact while retaining the existing near-surface guard for valid samples and leaving reverse/rotation unchanged. This corrects the strict zero-positive gate, without changing its threshold or the age bound. A development regression is required before source publication.
