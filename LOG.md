@@ -1093,3 +1093,7 @@ ADR 0057 published at `0e77f2668bd579b39e7b56f0f6632bc6bda6b2b5`; source frozen 
 ## 2026-12-03 — TRA-34 guarded observation loss
 
 ADR 0062 was preregistered and published at `f5f4918b63b30ffc069695e33a46a7be1febd913`. The explicit logical-clock guard cancels positive advance for absent, stale, future or invalid range samples while preserving the original guard and watchdog. Known-scene integrated tests cover position, pose, zero and emitter loss with sensor recovery and trusted rearm; 15 focused tests passed, Ruff check/format and configured mypy passed. No nominal scenes were run. Simulation does not establish hardware safety; next test integrated transient interruptions and delays without retuning this contract.
+
+## 2026-12-03 — TRA-46 residual guarded contact diagnostic
+
+ADR 0061 was preregistered as `a3e4a3049bb67e181131e28be7ee8de45beee8b7`. All 13 previously recorded guarded contact episodes replayed exactly, with 138 contact ticks and zero interventions. All first contacts involved reverse commands; neither three nor nine front rays crossed 0.18 m at those ticks, nor did nine earlier in those trajectories. The 13 matched noncontact controls had zero crossings at matched ticks. Pre-contact geometry supports wall contact; this is post-hoc simulator evidence, not a policy or physical-safety test. Two Python-network-denied trace hashes match; three focused tests, changed-file Ruff and configured mypy passed. See `experiments/session-37-residual-contacts/RESULTS.md` for evidence and limitations. TRA-46 remains open.
