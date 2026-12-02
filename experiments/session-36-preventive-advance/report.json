@@ -1,0 +1,438 @@
+{
+  "contact_reduction": 0.796875,
+  "gate": true,
+  "model_hashes": {
+    "model-progress-11.json": "79a7455def789bc3fa6ceeadcab30e8a0f363515cb33c516bbf306ec0a415c50",
+    "model-progress-22.json": "fc8c85989801c47bf9fbcff8d773302834866454d002dddd29f5e3836e79cce8",
+    "model-progress-33.json": "8a0ed78939c91c9e10bdb3e98d930c5a607fc3e04b34dca2d342a63580800bab",
+    "model-progress-44.json": "69e0ac0507ee2f186307589f99fa4e6991b85734042c95ee6a4af55c27814fe2",
+    "model-progress-55.json": "48ba7d5c09d3be2f1077edbfaa6216376370656d275455c3efb9557f06a5c6a9"
+  },
+  "paired_scenes": [
+    {
+      "baseline": {
+        "contact_episodes": 0,
+        "intervened_episodes": 0,
+        "success": 19
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 0,
+        "success": 19
+      },
+      "scene": 65100
+    },
+    {
+      "baseline": {
+        "contact_episodes": 0,
+        "intervened_episodes": 0,
+        "success": 11
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 0,
+        "success": 11
+      },
+      "scene": 65101
+    },
+    {
+      "baseline": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 11
+      },
+      "guarded": {
+        "contact_episodes": 1,
+        "intervened_episodes": 2,
+        "success": 12
+      },
+      "scene": 65102
+    },
+    {
+      "baseline": {
+        "contact_episodes": 1,
+        "intervened_episodes": 0,
+        "success": 11
+      },
+      "guarded": {
+        "contact_episodes": 1,
+        "intervened_episodes": 0,
+        "success": 11
+      },
+      "scene": 65103
+    },
+    {
+      "baseline": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 10
+      },
+      "guarded": {
+        "contact_episodes": 1,
+        "intervened_episodes": 2,
+        "success": 11
+      },
+      "scene": 65104
+    },
+    {
+      "baseline": {
+        "contact_episodes": 4,
+        "intervened_episodes": 0,
+        "success": 9
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 5,
+        "success": 9
+      },
+      "scene": 65105
+    },
+    {
+      "baseline": {
+        "contact_episodes": 9,
+        "intervened_episodes": 0,
+        "success": 21
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 10,
+        "success": 23
+      },
+      "scene": 65106
+    },
+    {
+      "baseline": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 32
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 3,
+        "success": 32
+      },
+      "scene": 65107
+    },
+    {
+      "baseline": {
+        "contact_episodes": 0,
+        "intervened_episodes": 0,
+        "success": 34
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 3,
+        "success": 31
+      },
+      "scene": 65108
+    },
+    {
+      "baseline": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 6
+      },
+      "guarded": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 6
+      },
+      "scene": 65109
+    },
+    {
+      "baseline": {
+        "contact_episodes": 1,
+        "intervened_episodes": 0,
+        "success": 13
+      },
+      "guarded": {
+        "contact_episodes": 1,
+        "intervened_episodes": 0,
+        "success": 13
+      },
+      "scene": 65110
+    },
+    {
+      "baseline": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 13
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 4,
+        "success": 13
+      },
+      "scene": 65111
+    },
+    {
+      "baseline": {
+        "contact_episodes": 10,
+        "intervened_episodes": 0,
+        "success": 3
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 10,
+        "success": 3
+      },
+      "scene": 65112
+    },
+    {
+      "baseline": {
+        "contact_episodes": 1,
+        "intervened_episodes": 0,
+        "success": 10
+      },
+      "guarded": {
+        "contact_episodes": 1,
+        "intervened_episodes": 0,
+        "success": 10
+      },
+      "scene": 65113
+    },
+    {
+      "baseline": {
+        "contact_episodes": 7,
+        "intervened_episodes": 0,
+        "success": 8
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 8,
+        "success": 8
+      },
+      "scene": 65114
+    },
+    {
+      "baseline": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 18
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 3,
+        "success": 19
+      },
+      "scene": 65115
+    },
+    {
+      "baseline": {
+        "contact_episodes": 4,
+        "intervened_episodes": 0,
+        "success": 28
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 5,
+        "success": 32
+      },
+      "scene": 65116
+    },
+    {
+      "baseline": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 11
+      },
+      "guarded": {
+        "contact_episodes": 3,
+        "intervened_episodes": 0,
+        "success": 11
+      },
+      "scene": 65117
+    },
+    {
+      "baseline": {
+        "contact_episodes": 2,
+        "intervened_episodes": 0,
+        "success": 6
+      },
+      "guarded": {
+        "contact_episodes": 2,
+        "intervened_episodes": 0,
+        "success": 6
+      },
+      "scene": 65118
+    },
+    {
+      "baseline": {
+        "contact_episodes": 4,
+        "intervened_episodes": 0,
+        "success": 17
+      },
+      "guarded": {
+        "contact_episodes": 0,
+        "intervened_episodes": 5,
+        "success": 17
+      },
+      "scene": 65119
+    }
+  ],
+  "success_loss_points": -0.7594936708860744,
+  "summaries": {
+    "baseline": {
+      "11": {
+        "contact_episodes": 12,
+        "contacts": 77,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 0,
+        "interventions": 0,
+        "success": 50,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "22": {
+        "contact_episodes": 13,
+        "contacts": 82,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 0,
+        "interventions": 0,
+        "success": 57,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "33": {
+        "contact_episodes": 18,
+        "contacts": 173,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 0,
+        "interventions": 0,
+        "success": 60,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "44": {
+        "contact_episodes": 12,
+        "contacts": 86,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 0,
+        "interventions": 0,
+        "success": 57,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "55": {
+        "contact_episodes": 9,
+        "contacts": 70,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 0,
+        "interventions": 0,
+        "success": 67,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      }
+    },
+    "guarded": {
+      "11": {
+        "contact_episodes": 2,
+        "contacts": 16,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 13,
+        "interventions": 83,
+        "success": 51,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "22": {
+        "contact_episodes": 3,
+        "contacts": 21,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 10,
+        "interventions": 75,
+        "success": 58,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "33": {
+        "contact_episodes": 6,
+        "contacts": 95,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 17,
+        "interventions": 94,
+        "success": 61,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "44": {
+        "contact_episodes": 0,
+        "contacts": 0,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 13,
+        "interventions": 120,
+        "success": 58,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "55": {
+        "contact_episodes": 2,
+        "contacts": 6,
+        "eligible": 158,
+        "episodes": 160,
+        "excluded": 2,
+        "hold_motion": 0,
+        "intervened_episodes": 7,
+        "interventions": 76,
+        "success": 69,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      }
+    }
+  },
+  "totals": {
+    "baseline": {
+      "contact_episodes": 64,
+      "contacts": 488,
+      "eligible": 790,
+      "episodes": 800,
+      "excluded": 10,
+      "hold_motion": 0,
+      "intervened_episodes": 0,
+      "interventions": 0,
+      "success": 291,
+      "unexpected_stop": 0,
+      "zero_failed": 0
+    },
+    "guarded": {
+      "contact_episodes": 13,
+      "contacts": 138,
+      "eligible": 790,
+      "episodes": 800,
+      "excluded": 10,
+      "hold_motion": 0,
+      "intervened_episodes": 60,
+      "interventions": 448,
+      "success": 297,
+      "unexpected_stop": 0,
+      "zero_failed": 0
+    }
+  }
+}
