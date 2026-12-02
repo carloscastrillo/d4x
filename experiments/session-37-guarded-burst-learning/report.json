@@ -1,0 +1,296 @@
+{
+  "advantage": 0.002547770700636942,
+  "aggregate": {
+    "burst": {
+      "contact_episodes": 14,
+      "contacts": 112,
+      "departed": 0,
+      "eligible": 785,
+      "episodes": 800,
+      "excluded": 15,
+      "hold_motion": 0,
+      "rate": 0.24968152866242038,
+      "success": 196,
+      "unexpected_stop": 0,
+      "zero_failed": 0
+    },
+    "control": {
+      "contact_episodes": 14,
+      "contacts": 112,
+      "departed": 0,
+      "eligible": 785,
+      "episodes": 800,
+      "excluded": 15,
+      "hold_motion": 0,
+      "rate": 0.24713375796178344,
+      "success": 194,
+      "unexpected_stop": 0,
+      "zero_failed": 0
+    }
+  },
+  "gate": false,
+  "results": {
+    "burst": {
+      "11": {
+        "contact_episodes": 5,
+        "contacts": 24,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.31210191082802546,
+        "success": 49,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "22": {
+        "contact_episodes": 3,
+        "contacts": 8,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.3184713375796178,
+        "success": 50,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "33": {
+        "contact_episodes": 6,
+        "contacts": 80,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.17197452229299362,
+        "success": 27,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "44": {
+        "contact_episodes": 0,
+        "contacts": 0,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.19745222929936307,
+        "success": 31,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "55": {
+        "contact_episodes": 0,
+        "contacts": 0,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.2484076433121019,
+        "success": 39,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      }
+    },
+    "control": {
+      "11": {
+        "contact_episodes": 5,
+        "contacts": 24,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.28662420382165604,
+        "success": 45,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "22": {
+        "contact_episodes": 3,
+        "contacts": 8,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.31210191082802546,
+        "success": 49,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "33": {
+        "contact_episodes": 6,
+        "contacts": 80,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.1910828025477707,
+        "success": 30,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "44": {
+        "contact_episodes": 0,
+        "contacts": 0,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.19745222929936307,
+        "success": 31,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      },
+      "55": {
+        "contact_episodes": 0,
+        "contacts": 0,
+        "departed": 0,
+        "eligible": 157,
+        "episodes": 160,
+        "excluded": 3,
+        "hold_motion": 0,
+        "rate": 0.2484076433121019,
+        "success": 39,
+        "unexpected_stop": 0,
+        "zero_failed": 0
+      }
+    }
+  },
+  "training": {
+    "burst-11": {
+      "applied_changed": 636,
+      "attempts": 800,
+      "changed_proposals": 3200,
+      "contact_episodes": 25,
+      "contact_ticks": 62,
+      "executions": 32000,
+      "guard_interventions": 636,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "burst-22": {
+      "applied_changed": 1400,
+      "attempts": 800,
+      "changed_proposals": 3200,
+      "contact_episodes": 48,
+      "contact_ticks": 112,
+      "executions": 32000,
+      "guard_interventions": 1400,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "burst-33": {
+      "applied_changed": 151,
+      "attempts": 800,
+      "changed_proposals": 3200,
+      "contact_episodes": 48,
+      "contact_ticks": 350,
+      "executions": 32000,
+      "guard_interventions": 151,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "burst-44": {
+      "applied_changed": 503,
+      "attempts": 800,
+      "changed_proposals": 3200,
+      "contact_episodes": 3,
+      "contact_ticks": 15,
+      "executions": 32000,
+      "guard_interventions": 503,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "burst-55": {
+      "applied_changed": 967,
+      "attempts": 800,
+      "changed_proposals": 0,
+      "contact_episodes": 6,
+      "contact_ticks": 35,
+      "executions": 32000,
+      "guard_interventions": 967,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "control-11": {
+      "applied_changed": 450,
+      "attempts": 800,
+      "changed_proposals": 0,
+      "contact_episodes": 25,
+      "contact_ticks": 62,
+      "executions": 32000,
+      "guard_interventions": 450,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "control-22": {
+      "applied_changed": 1360,
+      "attempts": 800,
+      "changed_proposals": 0,
+      "contact_episodes": 48,
+      "contact_ticks": 100,
+      "executions": 32000,
+      "guard_interventions": 1360,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "control-33": {
+      "applied_changed": 153,
+      "attempts": 800,
+      "changed_proposals": 0,
+      "contact_episodes": 48,
+      "contact_ticks": 352,
+      "executions": 32000,
+      "guard_interventions": 153,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "control-44": {
+      "applied_changed": 512,
+      "attempts": 800,
+      "changed_proposals": 0,
+      "contact_episodes": 3,
+      "contact_ticks": 14,
+      "executions": 32000,
+      "guard_interventions": 512,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    },
+    "control-55": {
+      "applied_changed": 967,
+      "attempts": 800,
+      "changed_proposals": 0,
+      "contact_episodes": 6,
+      "contact_ticks": 35,
+      "executions": 32000,
+      "guard_interventions": 967,
+      "proposals": 32000,
+      "ticks": 32000,
+      "updates": 800
+    }
+  },
+  "training_contact_episodes": {
+    "burst": 130,
+    "control": 130
+  },
+  "violations": 0,
+  "wins": 2
+}

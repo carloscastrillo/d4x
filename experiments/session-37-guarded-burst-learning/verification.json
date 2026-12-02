@@ -1,0 +1,30 @@
+{
+  "artifacts_sha256": {
+    "episodes.json": "e80e7927c493e59a0265181174f28ebc69e36d049e518174da7f4c0a888982ac",
+    "manifest.json": "8a43a8968436a44ea9ce9a654ba8aacb956c2eb90a92c5a286dfc12fd07f15ac",
+    "model-burst-11.json": "ec98e1f89f3c6193068c54eae1f59af8ebb51fe0ad27e4eae120e0325e3c56fa",
+    "model-burst-22.json": "83d18832c6320634804139b0bdbc87bec9d0dfee50b7a1217efc0ae6165af77a",
+    "model-burst-33.json": "2547ac49082b61e0f7404c65dfc6e21aa07ede7ec2432f1b82cdd955b1dde61e",
+    "model-burst-44.json": "d4b7448f11ccd1c45d0772d7f9cb3a67ccb967c51cfd0a31b113a9252b1063a2",
+    "model-burst-55.json": "0905067bc8e5f6f6cd7c746a9327f40bdd33b52526e4cd122b03073b34dc9a1e",
+    "model-control-11.json": "7ad46454065b08d942c6a8b319198fae53daeb1ff7e79ccb7bacaacbcb849bf7",
+    "model-control-22.json": "cd448ece467e3838db3efdee841a4e955df6c5a793f887b2e59da0fcc6471b83",
+    "model-control-33.json": "98f038b62fe709277e83aa5565bf1bb404b2963bfafa71a79a380d0b58b9576d",
+    "model-control-44.json": "3c23c03c7c1a8cf05dbe53b8a78d086d5f43843afdb128dac5957ac02beeb772",
+    "model-control-55.json": "0905067bc8e5f6f6cd7c746a9327f40bdd33b52526e4cd122b03073b34dc9a1e",
+    "report.json": "94833c54f8655cc950fc95b3dec164667b185ce71050ac0fc62052dd6bdac088",
+    "training-burst-11.json": "5e4072f80f3b466129e14178864d7082147f7a19b4cba1d046eb4811ea74eef5",
+    "training-burst-22.json": "a8c65a4a9ea086cdc826d5f16e2c370da92eb91fef8f26a4085087ec20956402",
+    "training-burst-33.json": "03acfc5f941fd2f3f48002aa2d168e379b71151f9394da0d82c8d9b92edd6dde",
+    "training-burst-44.json": "805408d16f45a084dab416b72414f8a65ba3a60f9c297721027337f927826b20",
+    "training-burst-55.json": "4592f230dc4af9549fb676b69238edd796bbe840c63465a8cfa9318034a649b5",
+    "training-control-11.json": "35abfea1e581b8e574d758bce913a357a9637b2d69e48856dd67f2f8561455b6",
+    "training-control-22.json": "3c00472d7ab9e711ade638227ec8d51ca2cfe706f8189ae13603b34ab1e45e0e",
+    "training-control-33.json": "9f8b738ed25f046474d6373b936493c09c2f175c760fadb8bf0a3f0b8f7efa04",
+    "training-control-44.json": "394e984390fdc56561a6fe81c058a09a9ee9d96b336d9d5e61b2af4956dfaaa0",
+    "training-control-55.json": "4592f230dc4af9549fb676b69238edd796bbe840c63465a8cfa9318034a649b5"
+  },
+  "first_head": "7e0bfe8c748c1582a5bb56bd0fa15efa9d33177c",
+  "identical": true,
+  "second_head": "7e0bfe8c748c1582a5bb56bd0fa15efa9d33177c"
+}
