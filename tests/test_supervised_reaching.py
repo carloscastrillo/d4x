@@ -63,3 +63,37 @@ def test_all_arms_use_route() -> None:
     ):
         result = attempt(2, goal, policy)
         assert result["ticks"] > 0 and not result["unexpected_stop"]
+
+
+def test_queued_orders_cannot_extend_integrated_lease() -> None:
+    route = Route()
+    env = GroundEnv(Config(dt_s=0.05, max_steps=30))
+    env.reset(seed=1)
+    s = route.supervisor
+    assert env.step(route.tick(1, (0.5, 0.5))).distance_m > 0
+    route.live = False
+    duplicate = s.step(50, command=Command(1, 1, 0, 50, (-1, -1)))
+    assert duplicate == (0.5, 0.5)
+    assert env.step(duplicate).distance_m > 0  # Old output remains leased; no new payload.
+    assert s.step(100) == (0.5, 0.5)
+    pose = (env.x, env.y, env.theta)
+    assert env.step(route.tick(101, (1, 1))).executed == ZERO
+    assert (env.x, env.y, env.theta) == pose and s.watchdog.latched
+    assert s.step(102, operator_token=1, operator_session=1, heartbeat=(1, 1, 102)) == ZERO
+    stale = s.step(114, command=Command(1, 2, 1, 103, (1, 1)))
+    assert env.step(stale).executed == ZERO
+    assert s.step(201) == ZERO and not s.watchdog.latched
+    assert s.step(202) == ZERO and s.watchdog.latched  # Stale did not renew rearm lease.
+    assert (env.x, env.y, env.theta) == pose
+
+    from d4x.operator_rearm import Supervisor
+
+    restarted = Supervisor(2)
+    assert restarted.step(0, operator_token=0, operator_session=2, heartbeat=(2, 0, 0)) == ZERO
+    old = restarted.step(1, command=Command(1, 1, 99, 1, (1, 1)))
+    assert env.step(old).executed == ZERO and (env.x, env.y, env.theta) == pose
+    assert restarted.step(99) == ZERO and not restarted.watchdog.latched
+    assert restarted.step(100) == ZERO and restarted.watchdog.latched
+    assert restarted.step(101, operator_token=1, operator_session=2, heartbeat=(2, 1, 101)) == ZERO
+    fresh = restarted.step(102, command=Command(2, 2, 0, 102, (0.5, 0.5)))
+    assert env.step(fresh).distance_m > 0
