@@ -11,3 +11,7 @@ Before any fresh nominal scenes, exercise deterministic known development data t
 ## Alternatives and consequences
 
 Silently treating missing readings as clear permits blind advance; changing the watchdog or adding a sensor interface broadens this simulation contract without evidence. This does not establish physical braking, full collision avoidance, timing guarantees or sensor authenticity. The 100 ms sample age is a logical simulation bound, not a measured hardware limit; reverse and rotation remain permitted.
+
+## Development outcome
+
+On known scene 1, focused tests exercised real Route -> GroundEnv motion, absent, malformed, nonfinite, negative, future and stale observations, and zero/pose preservation. The inclusive age boundary is specifically Python floating-point `now_s <= time_s + 0.1`; tests cover that representable endpoint and its next representable successor. Independent emitter loss retained the old lease at 99 ms, latched zero at 100 ms, and a recovered sample did not rearm; trusted rearm returned zero before a fresh command moved. No nominal scenes were run. Focused watchdog, rearm, supervised and guard suite: 15 passed; Ruff check and format for d4x/tests passed; configured mypy passed. These checks cover logical simulation only, not physical braking, timing or sensor reliability.
