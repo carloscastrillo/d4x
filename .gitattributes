@@ -33,3 +33,4 @@ experiments/session-28-geometry-transfer/*.json text eol=lf
 docs/adr/0040-causal-fourth-action.md text eol=lf
 experiments/session-30-fourth-action/*.json text eol=lf
 experiments/session-34-operator-rearm/replay-*.json text eol=lf
+experiments/tra35-offline-replay.sh text eol=lf
