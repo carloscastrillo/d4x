@@ -1071,3 +1071,14 @@ Windows artifact; hashes, comparison and limits are in `docs/privacy-offline.md`
 No complete audit or deployment acceptance is claimed. Next: decide a separately
 preregistered recovery without changing this negative result or the old gate.
 
+## 2026-12-02 — TRA-35 Linux-native supervised replay
+
+Published ADR 0059 as 50ec0cd before evaluation. Independently generated and
+froze ten Linux model hashes, then ran the unchanged full pipeline twice with
+those temporary expected hashes under kernel network tracing. Both completed,
+with 12/12 files identical between runs and zero network syscalls per process
+tree; a separate blocked connection control was observed. All twelve hashes
+differed from Windows, while per-arm and per-seed summaries matched. The
+original cross-platform digest check remains failed. Evidence and limits are in
+`docs/privacy-offline.md`; TRA-35 remains open for target deployment checks.
+
