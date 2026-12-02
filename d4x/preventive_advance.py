@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 import socket
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,37 @@ def guard(observation: Observation, action: Action) -> Action:
     if velocity > 0 and min(observation.ranges_m) <= 0.18:
         return (action[0] - velocity, action[1] - velocity)
     return action
+
+
+def guard_observation(observation: object, action: Action, now_s: object) -> Action:
+    """Guard a sample using independent logical seconds and an inclusive 0.1 s age bound.
+
+    Compare against timestamp + 0.1 in Python floating-point arithmetic; callers
+    must supply both times on the same logical clock, independently of delivery.
+    """
+
+    def finite_nonnegative(value: object) -> bool:
+        if type(value) not in (int, float):
+            return False
+        try:
+            return math.isfinite(value) and value >= 0  # type: ignore[arg-type, operator]
+        except OverflowError:
+            return False
+
+    valid = (
+        isinstance(observation, Observation)
+        and finite_nonnegative(now_s)
+        and finite_nonnegative(observation.time_s)
+        and isinstance(observation.ranges_m, tuple)
+        and len(observation.ranges_m) == 3
+        and all(finite_nonnegative(value) for value in observation.ranges_m)
+    )
+    if valid:
+        assert isinstance(observation, Observation)
+        assert isinstance(now_s, (int, float))
+        if observation.time_s <= now_s <= observation.time_s + 0.1:
+            return guard(observation, action)
+    return guard(Observation(0, (0, 0, 0), 1), action)
 
 
 def run(output: Path) -> dict[str, Any]:
