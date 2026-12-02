@@ -1089,3 +1089,7 @@ ADR 0056 was published at `832228b19cd737b8f0b8168616b173e409566158`; source/tes
 ## 2026-12-02 — TRA-46 contact-ray coverage
 
 ADR 0057 published at `0e77f2668bd579b39e7b56f0f6632bc6bda6b2b5`; source frozen at `3d3ed23214379d8b7435f2cb1d719efd078124d7`. On 20 held-out scenes, both three and nine ideal rays detected 40/40 first-contact intervals; gain 0 pp, so the +10 pp gate failed. False interventions were 149/3001 and 150/3001, both under the common 5% cap; 0/0/20 scene wins/losses/ties. Two Python-network-denied replays matched all four hashes. Three focused tests, Ruff and mypy passed. Complete compact records, thresholds, hashes and limits: `experiments/session-36-contact-rays/RESULTS.md`. This fixed simulated trajectory study establishes no physical safety or active avoidance; TRA-46 remains open.
+
+## 2026-12-03 — TRA-34 guarded observation loss
+
+ADR 0062 was preregistered and published at `f5f4918b63b30ffc069695e33a46a7be1febd913`. The explicit logical-clock guard cancels positive advance for absent, stale, future or invalid range samples while preserving the original guard and watchdog. Known-scene integrated tests cover position, pose, zero and emitter loss with sensor recovery and trusted rearm; 15 focused tests passed, Ruff check/format and configured mypy passed. No nominal scenes were run. Simulation does not establish hardware safety; next test integrated transient interruptions and delays without retuning this contract.
